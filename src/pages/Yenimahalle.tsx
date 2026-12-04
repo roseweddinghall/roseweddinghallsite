@@ -85,7 +85,7 @@ const Yenimahalle: React.FC = () => {
                   </div>
                   <div>
                     <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-1 sm:mb-2">Maksimum Kapasite</h3>
-                    <p className="text-sm sm:text-base text-gray-600">800 kişi</p>
+                    <p className="text-sm sm:text-base text-gray-600">850 kişi</p>
                   </div>
                 </div>
               </div>

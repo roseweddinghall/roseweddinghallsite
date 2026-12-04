@@ -197,13 +197,13 @@ Bu rezervasyon talebi Rose Wedding Hall web sitesinden gönderilmiştir.
                       {formData.branch === 'eryaman' && (
                         <>
                           <option value="angel-eryaman">Angel Salon (660 kişi)</option>
-                          <option value="amore-eryaman">Amore Salon (220 kişi)</option>
+                          <option value="amore-eryaman">Amore Salon (200 kişi)</option>
                         </>
                       )}
                       {formData.branch === 'ivedik' && (
                         <>
-                          <option value="angel-ivedik">Angel Salon (800 kişi)</option>
-                          <option value="amore-ivedik">Amore Salon (600 kişi)</option>
+                          <option value="angel-ivedik">Angel Salon (850 kişi)</option>
+                          <option value="amore-ivedik">Amore Salon (650 kişi)</option>
                         </>
                       )}
                     </select>
@@ -227,6 +227,7 @@ Bu rezervasyon talebi Rose Wedding Hall web sitesinden gönderilmiştir.
                     <option value="500-600">500-600</option>
                     <option value="600-700">600-700</option>
                     <option value="700-800">700-800</option>
+                    <option value="800-850">800-850</option>
                   </select>
                 </div>
               </div>

@@ -21,7 +21,7 @@ const Branches: React.FC = () => {
       phone: "+90 553 394 92 00",
       email: "roseweddingivedik@gmail.com",
       capacity: "650 kişi / 850 kişilik iki farklı salon",
-      features: ["Merdivenli Gelin Damat Girişi", "7 Metre Tavan Yüksekliği", "Kolonsuz Mimari", "Geniş Pist", "Bride Odası", "Çocuk Oyun Alanı", "Gelişmiş İklimlendirme Sistemi", "Geniş Teras Alanı"],
+      features: ["Merdivenli Gelin Damat Girişi", "Kolonsuz Mimari", "7.5 Metre Tavan Yüksekliği", "Geniş Pist", "Geniş Teras Alanı", "Çocuk Oyun Alanı", "Gelişmiş İklimlendirme Sistemi"],
       link: "/yenimahalle",
       mapSrc: "https://www.google.com/maps?q=1439.+Sokak+Rose+Wedding+Hall+İvedik&output=embed&zoom=17"
     }

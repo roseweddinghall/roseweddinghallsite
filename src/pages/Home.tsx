@@ -163,7 +163,7 @@ const Home: React.FC = () => {
                   geleneksel sıcaklığı kaybetmeden sizlere şık, konforlu ve unutulmaz bir deneyim sunar.
                 </p>
                 <div className="flex items-center justify-between border-t border-gray-100 pt-4 mt-auto">
-                  <span className="text-sm font-iso text-gray-500">Maksimum Kapasite: 600 kişi</span>
+                  <span className="text-sm font-iso text-gray-500">Maksimum Kapasite: 660 kişi</span>
                   <IsoButton to="/etimesgut" size="sm" className="btn-ghost-gradient text-gradient font-bold">
                     DETAYLAR
                   </IsoButton>
@@ -195,7 +195,7 @@ const Home: React.FC = () => {
                   zarafetin özgünlük ile harmanı...
                 </p>
                 <div className="flex items-center justify-between border-t border-gray-100 pt-4 mt-auto">
-                  <span className="text-sm font-iso text-gray-500">Maksimum Kapasite: 800 kişi</span>
+                  <span className="text-sm font-iso text-gray-500">Maksimum Kapasite: 850 kişi</span>
                   <IsoButton to="/yenimahalle" size="sm" className="btn-ghost-gradient text-gradient font-bold">
                     DETAYLAR
                   </IsoButton>
