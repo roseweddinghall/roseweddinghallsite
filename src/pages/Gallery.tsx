@@ -14,13 +14,12 @@ const SIRA: [string, string][] = [
   ['ilk-dans-9', 'İlk Dans'],
   ['2', 'İlk Dans'],
   ['ikinci-dans', 'İkinci Dans'],
-  // 2) Pist: zeybek, halay, seğmenler, lazer show
+  // 2) Pist: zeybek, halay, seğmenler
   ['zeybek', 'Zeybek'],
   ['zeybek-2', 'Zeybek'],
   ['halay-1', 'Halay'],
   ['halay-2', 'Halay'],
   ['segmenler', 'Seğmenler'],
-  ['lazer-show', 'Lazer Show'],
   // 3) Kına
   ...Array.from({ length: 14 }, (_, i) => [`kina${i + 1}`, 'Kına Gecesi'] as [string, string]),
   // 4) Pasta ve after party
