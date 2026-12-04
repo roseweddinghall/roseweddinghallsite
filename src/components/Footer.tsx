@@ -58,7 +58,7 @@ const Footer: React.FC = () => {
             </h3>
             <div className="space-y-6">
               <div>
-                <p className="text-gray-900 font-iso text-sm font-medium mb-2">Eryaman Şubesi</p>
+                <p className="text-gray-900 font-iso text-sm font-medium mb-2">Etimesgut Şubesi</p>
                 <p className="text-gray-600 font-iso text-sm leading-relaxed">
                   Yeşilova, 4016. Cad. B Blok No:2/2/13<br />
                   06796 Etimesgut/Ankara
@@ -66,7 +66,7 @@ const Footer: React.FC = () => {
                 <p className="text-gray-500 font-iso text-sm mt-2">+90 538 622 30 50</p>
               </div>
               <div>
-                <p className="text-gray-900 font-iso text-sm font-medium mb-2">İvedik Şubesi</p>
+                <p className="text-gray-900 font-iso text-sm font-medium mb-2">Yenimahalle Şubesi</p>
                 <p className="text-gray-600 font-iso text-sm leading-relaxed">
                   İvedik OSB, 1439. Sk. No: 1<br />
                   İç Kapı: 121, 06378 Yenimahalle/Ankara

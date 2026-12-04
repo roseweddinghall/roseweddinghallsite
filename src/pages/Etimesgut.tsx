@@ -2,18 +2,18 @@ import React, { useState } from 'react';
 import OptimizedImage from '../components/OptimizedImage';
 
 const galleryImages = [
-  { id: 1, src: '/images/Angel0.jpg', alt: 'Etimesgut salon görüntüsü 1' },
-  { id: 2, src: '/images/Angel1.jpg', alt: 'Etimesgut salon görüntüsü 2' },
-  { id: 3, src: '/images/Angel2.jpg', alt: 'Etimesgut salon görüntüsü 3' },
-  { id: 4, src: '/images/Angel3.jpg', alt: 'Etimesgut salon görüntüsü 4' },
-  { id: 5, src: '/images/Angel4.jpg', alt: 'Etimesgut salon görüntüsü 5' },
-  { id: 6, src: '/images/Angel5.jpg', alt: 'Etimesgut salon görüntüsü 6' },
-  { id: 7, src: '/images/Angel6.jpeg.jpg', alt: 'Etimesgut salon görüntüsü 7' },
-  { id: 8, src: '/images/Angel7.jpg', alt: 'Etimesgut salon görüntüsü 8' },
-  { id: 9, src: '/images/Angel8.jpg', alt: 'Etimesgut salon görüntüsü 9' },
-  { id: 10, src: '/images/Angel9.jpg', alt: 'Etimesgut salon görüntüsü 10' },
-  { id: 11, src: '/images/Angel10.jpg', alt: 'Etimesgut salon görüntüsü 11' },
-  { id: 12, src: '/images/Angel11.jpg', alt: 'Etimesgut salon görüntüsü 12' }
+  { id: 1, src: '/images/opt/angel0.webp', alt: 'Etimesgut salon görüntüsü 1' },
+  { id: 2, src: '/images/opt/angel1.webp', alt: 'Etimesgut salon görüntüsü 2' },
+  { id: 3, src: '/images/opt/angel2.webp', alt: 'Etimesgut salon görüntüsü 3' },
+  { id: 4, src: '/images/opt/angel3.webp', alt: 'Etimesgut salon görüntüsü 4' },
+  { id: 5, src: '/images/opt/angel4.webp', alt: 'Etimesgut salon görüntüsü 5' },
+  { id: 6, src: '/images/opt/angel5.webp', alt: 'Etimesgut salon görüntüsü 6' },
+  { id: 7, src: '/images/opt/angel6.webp', alt: 'Etimesgut salon görüntüsü 7' },
+  { id: 8, src: '/images/opt/angel7.webp', alt: 'Etimesgut salon görüntüsü 8' },
+  { id: 9, src: '/images/opt/angel8.webp', alt: 'Etimesgut salon görüntüsü 9' },
+  { id: 10, src: '/images/opt/angel9.webp', alt: 'Etimesgut salon görüntüsü 10' },
+  { id: 11, src: '/images/opt/angel10.webp', alt: 'Etimesgut salon görüntüsü 11' },
+  { id: 12, src: '/images/opt/angel11.webp', alt: 'Etimesgut salon görüntüsü 12' }
 ];
 
 const Etimesgut: React.FC = () => {
@@ -230,7 +230,7 @@ const Etimesgut: React.FC = () => {
                   allowFullScreen
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  title="Eryaman Şubesi Konumu"
+                  title="Etimesgut Şubesi Konumu"
                 ></iframe>
               </div>
               <div className="p-4 sm:p-5 md:p-6">

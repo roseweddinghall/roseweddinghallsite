@@ -69,52 +69,11 @@ export async function preloadImages(
  * Kritik görselleri hemen preload eder (sayfa yüklenir yüklenmez)
  */
 export function preloadCriticalImages(): void {
-  // Ana sayfa hero slide görselleri
-  const heroImages = [
-    '/images/hero/hero-slide-1.jpg.JPG',
-    '/images/galeri/slider2-b.webp',
-    '/images/hero/hero-slide-3.jpg.jpg',
-  ];
-
-  // Ana sayfa salon görselleri
-  const salonImages = [
-    '/images/angel.JPG',
-    '/images/galeri/yenimahalle-kapak-b.webp',
-  ];
-
-  // Ana sayfa galeri görselleri (ilk 12 görsel - üstte görünenler)
-  const galleryImages = [
-    '/images/Angel0.jpg',
-    '/images/Angel1.jpg',
-    '/images/Angel2.jpg',
-    '/images/Angel3.jpg',
-    '/images/amore1.JPG',
-    '/images/amore2.JPG',
-    '/images/IMG_5499.JPG',
-    '/images/IMG_5500.JPG',
-    '/images/IMG_5501.JPG',
-    '/images/IMG_5502.JPG',
-    '/images/5A6A0494.JPG',
-    '/images/5A6A0498.JPG',
-  ];
-
-  // Tüm kritik görselleri birleştir
-  const criticalImages = [
-    ...heroImages,
-    ...salonImages,
-    ...galleryImages,
-  ];
-
-  // Yüksek öncelikle preload et
-  preloadImages(criticalImages, {
-    priority: 'high',
-    onLoad: (src) => {
-      console.log('✓ Preloaded:', src);
-    },
-    onError: (src) => {
-      console.warn('✗ Failed to preload:', src);
-    },
-  });
+  // Sadece ana sayfanın en üstünde ilk görünen slider görseli öncelikli yüklenir.
+  // Diğer görseller ekrana yaklaştıkça kendiliğinden (lazy) yüklenir; böylece
+  // sayfa açılışında gereksiz veri indirilmez.
+  if (window.location.pathname !== '/') return;
+  preloadImages(['/images/opt/hero-slide-1.webp'], { priority: 'high' });
 }
 
 /**
@@ -129,9 +88,4 @@ export function initImagePreloader(): void {
     preloadCriticalImages();
   }
 
-  // Ayrıca window load event'inde de başlat (yedek)
-  window.addEventListener('load', () => {
-    // Eğer hala yüklenmemiş görseller varsa onları da yükle
-    preloadCriticalImages();
-  });
 }

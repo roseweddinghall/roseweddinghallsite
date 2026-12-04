@@ -216,7 +216,7 @@ const Yenimahalle: React.FC = () => {
                   allowFullScreen
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  title="İvedik Şubesi Konumu"
+                  title="Yenimahalle Şubesi Konumu"
                 ></iframe>
               </div>
               <div className="p-4 sm:p-5 md:p-6">

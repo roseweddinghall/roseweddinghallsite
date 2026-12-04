@@ -45,7 +45,7 @@ const Home: React.FC = () => {
 
   const heroSlides = [
     {
-      image: "/images/hero/hero-slide-1.jpg.JPG",
+      image: "/images/opt/hero-slide-1.webp",
       title: "Sizin Hikayeniz,",
       subtitle: "Bizim Sahnemiz"
     },
@@ -55,7 +55,7 @@ const Home: React.FC = () => {
       alt: "Profesyonel ekibimiz"
     },
     {
-      image: "/images/hero/hero-slide-3.jpg.jpg",
+      image: "/images/opt/hero-slide-3.webp",
       title: "",
       alt: "Modern salonlarımız"
     }
@@ -67,8 +67,8 @@ const Home: React.FC = () => {
     { src: "/images/galeri/kina1-pembe-b.webp", alt: "Kına gecesi gösterisi", layout: 'small' as const, overlap: 'none' as const },
     { src: "/images/galeri/lazer-show-b.webp", alt: "Lazer show", layout: 'small' as const, overlap: 'none' as const },
     { src: "/images/galeri/pasta2-b.webp", alt: "Pasta kesimi", layout: 'small' as const, overlap: 'none' as const },
-    { src: "/images/images1.jpg.JPG", alt: "Düğün görseli 1", layout: 'wide' as const, overlap: 'none' as const },
-    { src: "/images/images2.jpg.JPG", alt: "Düğün görseli 2", layout: 'wide' as const, overlap: 'none' as const },
+    { src: "/images/opt/images1.webp", alt: "Düğün görseli 1", layout: 'wide' as const, overlap: 'none' as const },
+    { src: "/images/opt/images2.webp", alt: "Düğün görseli 2", layout: 'wide' as const, overlap: 'none' as const },
   ];
 
   const stats = [
@@ -143,7 +143,7 @@ const Home: React.FC = () => {
             <div className="group relative overflow-hidden rounded-lg border border-iso-border bg-white transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl">
               <div className="aspect-[4/3] overflow-hidden">
                 <img
-                  src="/images/angel.JPG"
+                  src="/images/opt/angel.webp"
                   alt="Etimesgut Salon"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
@@ -152,7 +152,7 @@ const Home: React.FC = () => {
                 <div className="flex items-center gap-2 mb-3">
                   <span className="w-2 h-2 bg-mint-400 rounded-sm"></span>
                   <span className="text-xs font-iso font-medium uppercase tracking-wider text-gray-600">
-                    ERYAMAN
+                    ETİMESGUT
                   </span>
                 </div>
                 <h3 className="text-2xl lg:text-3xl font-display font-medium mb-3 text-gradient transition-all duration-300">
@@ -184,7 +184,7 @@ const Home: React.FC = () => {
                 <div className="flex items-center gap-2 mb-3">
                   <span className="w-2 h-2 bg-mint-400 rounded-sm"></span>
                   <span className="text-xs font-iso font-medium uppercase tracking-wider text-gray-600">
-                    İVEDİK
+                    YENİMAHALLE
                   </span>
                 </div>
                 <h3 className="text-2xl lg:text-3xl font-display font-medium mb-3 text-gradient transition-all duration-300">

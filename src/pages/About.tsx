@@ -63,7 +63,7 @@ const About: React.FC = () => {
             <div className="relative">
               <div className="aspect-square rounded-2xl overflow-hidden border border-iso-border shadow-xl">
                 <OptimizedImage
-                  src="/images/about-story.jpg.JPG"
+                  src="/images/opt/about-story.webp"
                   alt="Hikayemiz"
                   className="w-full h-full"
                   objectFit="cover"

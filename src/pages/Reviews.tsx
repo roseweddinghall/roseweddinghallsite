@@ -47,12 +47,12 @@ const Reviews: React.FC = () => {
           {
             query: 'Rose Wedding Hall Eryaman',
             address: 'Yeşilova, 4016. Cad. B Blok No:2/2/13, 06796 Etimesgut/Ankara',
-            name: 'Eryaman Şubesi'
+            name: 'Etimesgut Şubesi'
           },
           {
             query: 'Rose Wedding Hall İvedik',
             address: 'İvedik OSB, 1439. Sk. No: 1 İç Kapı: 121, 06378 Yenimahalle/Ankara',
-            name: 'İvedik Şubesi'
+            name: 'Yenimahalle Şubesi'
           }
         ];
 
@@ -138,7 +138,7 @@ const Reviews: React.FC = () => {
         // Eğer mapping yoksa ve envPlaceIds varsa, branch isimlerini index'e göre ata
         if (Object.keys(branchMapping).length === 0 && placeIds.length > 0) {
           branchMapping = placeIds.reduce((acc, placeId, index) => {
-            acc[placeId] = index === 0 ? 'Eryaman Şubesi' : 'İvedik Şubesi';
+            acc[placeId] = index === 0 ? 'Etimesgut Şubesi' : 'Yenimahalle Şubesi';
             return acc;
           }, {} as Record<string, string>);
         }
@@ -153,7 +153,7 @@ const Reviews: React.FC = () => {
             const data: GoogleReviewsResponse = await response.json();
 
             // Branch bilgisini ekle (mapping'den veya index'e göre)
-            const branchName = branchMapping[placeId] || (index === 0 ? 'Eryaman Şubesi' : 'İvedik Şubesi');
+            const branchName = branchMapping[placeId] || (index === 0 ? 'Etimesgut Şubesi' : 'Yenimahalle Şubesi');
             return data.reviews.map(review => ({
               ...review,
               branch: branchName
