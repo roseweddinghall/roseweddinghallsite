@@ -86,10 +86,9 @@ const Home: React.FC = () => {
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 pt-32 pb-16 lg:pt-48 lg:pb-24">
             {/* Left Content */}
             <div className="lg:col-span-5 flex flex-col justify-center">
-              <h1 className="text-4xl sm:text-5xl lg:text-5xl xl:text-6xl font-display font-medium leading-tight mb-6 text-gradient">
-                Hayalinizdeki Düğün
-                <br />
-                Burada Başlıyor
+              <h1 className="text-4xl sm:text-5xl lg:text-[2.5rem] xl:text-5xl font-display font-medium leading-snug pb-2 mb-4 text-gradient">
+                <span className="block whitespace-nowrap pb-1">Hayalinizdeki Düğün</span>
+                <span className="block whitespace-nowrap pb-2">Burada Başlıyor</span>
               </h1>
 
               <p className="text-gray-600 text-base sm:text-lg leading-relaxed mb-8 max-w-lg">
@@ -165,7 +164,7 @@ const Home: React.FC = () => {
                 </p>
                 <div className="flex items-center justify-between border-t border-gray-100 pt-4 mt-auto">
                   <span className="text-sm font-iso text-gray-500">Maksimum Kapasite: 600 kişi</span>
-                  <IsoButton to="/eryaman" size="sm" className="btn-ghost-gradient text-gradient font-bold">
+                  <IsoButton to="/etimesgut" size="sm" className="btn-ghost-gradient text-gradient font-bold">
                     DETAYLAR
                   </IsoButton>
                 </div>
@@ -197,7 +196,7 @@ const Home: React.FC = () => {
                 </p>
                 <div className="flex items-center justify-between border-t border-gray-100 pt-4 mt-auto">
                   <span className="text-sm font-iso text-gray-500">Maksimum Kapasite: 800 kişi</span>
-                  <IsoButton to="/ivedik" size="sm" className="btn-ghost-gradient text-gradient font-bold">
+                  <IsoButton to="/yenimahalle" size="sm" className="btn-ghost-gradient text-gradient font-bold">
                     DETAYLAR
                   </IsoButton>
                 </div>

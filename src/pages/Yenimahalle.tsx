@@ -1,24 +1,6 @@
-import React, { useState } from 'react';
-import OptimizedImage from '../components/OptimizedImage';
+import React from 'react';
 
-const galleryImages = [
-  { id: 1, src: '/images/Angel0.jpg', alt: 'Etimesgut salon görüntüsü 1' },
-  { id: 2, src: '/images/Angel1.jpg', alt: 'Etimesgut salon görüntüsü 2' },
-  { id: 3, src: '/images/Angel2.jpg', alt: 'Etimesgut salon görüntüsü 3' },
-  { id: 4, src: '/images/Angel3.jpg', alt: 'Etimesgut salon görüntüsü 4' },
-  { id: 5, src: '/images/Angel4.jpg', alt: 'Etimesgut salon görüntüsü 5' },
-  { id: 6, src: '/images/Angel5.jpg', alt: 'Etimesgut salon görüntüsü 6' },
-  { id: 7, src: '/images/Angel6.jpeg.jpg', alt: 'Etimesgut salon görüntüsü 7' },
-  { id: 8, src: '/images/Angel7.jpg', alt: 'Etimesgut salon görüntüsü 8' },
-  { id: 9, src: '/images/Angel8.jpg', alt: 'Etimesgut salon görüntüsü 9' },
-  { id: 10, src: '/images/Angel9.jpg', alt: 'Etimesgut salon görüntüsü 10' },
-  { id: 11, src: '/images/Angel10.jpg', alt: 'Etimesgut salon görüntüsü 11' },
-  { id: 12, src: '/images/Angel11.jpg', alt: 'Etimesgut salon görüntüsü 12' }
-];
-
-const Etimesgut: React.FC = () => {
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
-
+const Yenimahalle: React.FC = () => {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
@@ -35,11 +17,11 @@ const Etimesgut: React.FC = () => {
               </span>
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-medium text-gradient leading-tight mb-6">
-              Etimesgut Şubesi
+              Yenimahalle Şubesi
             </h1>
             <p className="text-lg text-gray-600 leading-relaxed max-w-2xl">
-              <span className="font-medium text-gray-900">Modern mimarisi ve geniş alanıyla </span>
-              düğününüzün en özel anlarını yaşayacağınız Etimesgut şubemiz.
+              <span className="font-medium text-gray-900">Geniş pisti ve özel girişiyle </span>
+              düğününüzün en özel anlarını yaşayacağınız Yenimahalle şubemiz.
             </p>
           </div>
         </div>
@@ -51,10 +33,10 @@ const Etimesgut: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 md:gap-12 items-center">
             {/* Sol Taraf - Bilgiler */}
             <div className="order-2 lg:order-1">
-              <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4 sm:mb-5 md:mb-6">Etimesgut Şubesi</h2>
+              <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4 sm:mb-5 md:mb-6">Yenimahalle Şubesi</h2>
               <p className="text-sm sm:text-base md:text-lg text-gray-600 mb-6 sm:mb-7 md:mb-8">
-                Etimesgut şubemiz, modern mimarisi ve geniş alanıyla düğün organizasyonlarınız için ideal bir mekan sunar.
-                Yüksek tavanı ve kolonsuz mimarisi sayesinde ferah bir atmosfer yaratır.
+                Yenimahalle şubemiz, geniş pisti ve özel girişiyle düğün organizasyonlarınız için ideal bir mekan sunar.
+                Kolonsuz mimarisi ve geniş alanı sayesinde konforlu bir atmosfer yaratır.
               </p>
 
               <div className="space-y-4 sm:space-y-5 md:space-y-6">
@@ -67,7 +49,7 @@ const Etimesgut: React.FC = () => {
                   </div>
                   <div>
                     <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-1 sm:mb-2">Adres</h3>
-                    <p className="text-sm sm:text-base text-gray-600 break-words">Yeşilova, 4016. Cad. B Blok No:2/2/13, 06796 Etimesgut/Ankara</p>
+                    <p className="text-sm sm:text-base text-gray-600 break-words">İvedik OSB, 1439. Sk. No: 1 İç Kapı: 121, 06378 Yenimahalle/Ankara</p>
                   </div>
                 </div>
 
@@ -79,7 +61,7 @@ const Etimesgut: React.FC = () => {
                   </div>
                   <div>
                     <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-1 sm:mb-2">Telefon</h3>
-                    <p className="text-sm sm:text-base text-gray-600 break-all">+90 538 622 30 50</p>
+                    <p className="text-sm sm:text-base text-gray-600 break-all">+90 553 394 92 00</p>
                   </div>
                 </div>
 
@@ -91,7 +73,7 @@ const Etimesgut: React.FC = () => {
                   </div>
                   <div>
                     <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-1 sm:mb-2">E-posta</h3>
-                    <p className="text-sm sm:text-base text-gray-600 break-all">roseweddinghall06@gmail.com</p>
+                    <p className="text-sm sm:text-base text-gray-600 break-all">roseweddingivedik@gmail.com</p>
                   </div>
                 </div>
 
@@ -103,7 +85,7 @@ const Etimesgut: React.FC = () => {
                   </div>
                   <div>
                     <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-1 sm:mb-2">Maksimum Kapasite</h3>
-                    <p className="text-sm sm:text-base text-gray-600">660 kişi</p>
+                    <p className="text-sm sm:text-base text-gray-600">800 kişi</p>
                   </div>
                 </div>
               </div>
@@ -117,7 +99,7 @@ const Etimesgut: React.FC = () => {
                   <svg className="w-4 h-4 sm:w-5 sm:h-5 text-primary mr-2 sm:mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
-                  <span className="text-sm sm:text-base text-gray-700">Yüksek Tavan</span>
+                  <span className="text-sm sm:text-base text-gray-700">Merdivenli Özel Gelin Damat Giriş Yolu</span>
                 </div>
                 <div className="flex items-center">
                   <svg className="w-4 h-4 sm:w-5 sm:h-5 text-primary mr-2 sm:mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -129,19 +111,67 @@ const Etimesgut: React.FC = () => {
                   <svg className="w-4 h-4 sm:w-5 sm:h-5 text-primary mr-2 sm:mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
-                  <span className="text-sm sm:text-base text-gray-700">Açık / Kapalı Otopark</span>
+                  <span className="text-sm sm:text-base text-gray-700">Geniş Pist</span>
+                </div>
+                <div className="flex items-center">
+                  <svg className="w-4 h-4 sm:w-5 sm:h-5 text-primary mr-2 sm:mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span className="text-sm sm:text-base text-gray-700">Bride Odası</span>
+                </div>
+                <div className="flex items-center">
+                  <svg className="w-4 h-4 sm:w-5 sm:h-5 text-primary mr-2 sm:mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span className="text-sm sm:text-base text-gray-700">7.5 Metre Tavan Yüksekliği</span>
+                </div>
+                <div className="flex items-center">
+                  <svg className="w-4 h-4 sm:w-5 sm:h-5 text-primary mr-2 sm:mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span className="text-sm sm:text-base text-gray-700">VIP Süit Gelin Damat Odası</span>
+                </div>
+                <div className="flex items-center">
+                  <svg className="w-4 h-4 sm:w-5 sm:h-5 text-primary mr-2 sm:mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span className="text-sm sm:text-base text-gray-700">Geniş Teras Alanı</span>
+                </div>
+                <div className="flex items-center">
+                  <svg className="w-4 h-4 sm:w-5 sm:h-5 text-primary mr-2 sm:mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span className="text-sm sm:text-base text-gray-700">Mescit</span>
+                </div>
+                <div className="flex items-center">
+                  <svg className="w-4 h-4 sm:w-5 sm:h-5 text-primary mr-2 sm:mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span className="text-sm sm:text-base text-gray-700">Palyaçolu Çocuk Oyun Alanı</span>
+                </div>
+                <div className="flex items-center">
+                  <svg className="w-4 h-4 sm:w-5 sm:h-5 text-primary mr-2 sm:mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span className="text-sm sm:text-base text-gray-700">Bebek Bakım Odası</span>
+                </div>
+                <div className="flex items-center">
+                  <svg className="w-4 h-4 sm:w-5 sm:h-5 text-primary mr-2 sm:mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span className="text-sm sm:text-base text-gray-700">Gelişmiş İklimlendirme Sistemi</span>
                 </div>
               </div>
 
-              <div className="mt-6 sm:mt-7 md:mt-8">
-                <h4 className="text-base sm:text-lg font-semibold text-gray-900 mb-3 sm:mb-4">Hizmetlerimiz</h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 md:gap-4">
-                  <div className="text-xs sm:text-sm text-gray-600">• Düğün Organizasyonu</div>
-                  <div className="text-xs sm:text-sm text-gray-600">• Nikah Töreni</div>
-                  <div className="text-xs sm:text-sm text-gray-600">• Sünnet Düğünü</div>
-                  <div className="text-xs sm:text-sm text-gray-600">• Doğum Günü</div>
-                  <div className="text-xs sm:text-sm text-gray-600">• Kurumsal Etkinlik</div>
-                  <div className="text-xs sm:text-sm text-gray-600">• Toplantı & Seminer</div>
+              <div className="mt-8">
+                <h4 className="text-lg font-semibold text-gray-900 mb-4">Hizmetlerimiz</h4>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="text-sm text-gray-600">• Düğün Organizasyonu</div>
+                  <div className="text-sm text-gray-600">• Nikah Töreni</div>
+                  <div className="text-sm text-gray-600">• Sünnet Düğünü</div>
+                  <div className="text-sm text-gray-600">• Doğum Günü</div>
+                  <div className="text-sm text-gray-600">• Kurumsal Etkinlik</div>
+                  <div className="text-sm text-gray-600">• Toplantı & Seminer</div>
                 </div>
               </div>
             </div>
@@ -153,47 +183,21 @@ const Etimesgut: React.FC = () => {
       <section className="py-8 sm:py-12 md:py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-6 sm:mb-8 md:mb-12">
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">Etimesgut Şubesi Galerisi</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">Yenimahalle Şubesi Galerisi</h2>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2 sm:gap-3 md:gap-4">
-            {galleryImages.map((image) => (
-              <button
-                key={image.id}
-                type="button"
-                onClick={() => setSelectedImage(image.src)}
-                className="relative group aspect-square rounded-3xl overflow-hidden transition-all duration-700 bg-gradient-to-br from-primary-softest/30 via-primary-softer/20 to-primary-soft/30"
-                style={{
-                  boxShadow: '0 8px 30px -8px rgba(164, 88, 90, 0.15), 0 4px 12px -4px rgba(164, 88, 90, 0.1)',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.boxShadow = '0 16px 50px -12px rgba(164, 88, 90, 0.25), 0 8px 20px -8px rgba(164, 88, 90, 0.15)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.boxShadow = '0 8px 30px -8px rgba(164, 88, 90, 0.15), 0 4px 12px -4px rgba(164, 88, 90, 0.1)';
-                }}
-              >
-                <OptimizedImage
-                  src={image.src}
-                  alt={image.alt}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  objectFit="cover"
-                  loading="lazy"
-                  placeholder="empty"
-                />
-                {/* Isomorphic Labs tarzı yumuşak gradient overlay */}
-                <div
-                  className="absolute inset-0 pointer-events-none"
-                  style={{
-                    background: 'radial-gradient(circle at 50% 50%, rgba(164, 88, 90, 0.08) 0%, transparent 60%)',
-                  }}
-                ></div>
-                {/* Alt kısımda soluk fade */}
-                <div className="absolute inset-0 bg-gradient-to-t from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
-                {/* Kenarlarda soluk glow */}
-                <div className="absolute inset-0 ring-1 ring-primary/5 group-hover:ring-primary/20 transition-all duration-700 rounded-3xl"></div>
-              </button>
-            ))}
+          <div className="bg-rose-50/30 rounded-3xl border-2 border-rose-100/50 border-dashed p-12 sm:p-20 text-center">
+            <div className="bg-rose-100/30 w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+              <svg className="w-8 h-8 sm:w-10 sm:h-10 text-rose-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 className="text-xl sm:text-2xl font-display font-medium text-rose-400 mb-2">
+              Görseller yakında burada olacak
+            </h3>
+            <p className="text-gray-500 max-w-md mx-auto">
+              Şubemizin en güncel ve en özel fotoğrafları hazırlanmaktadır. Çok yakında buradan inceleyebilirsiniz.
+            </p>
           </div>
         </div>
       </section>
@@ -203,7 +207,7 @@ const Etimesgut: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-6 sm:mb-8 md:mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2 sm:mb-3 md:mb-4">Konumumuz ve İletişim</h2>
-            <p className="text-base sm:text-lg md:text-xl text-gray-600 px-4">Etimesgut şubemizin konumunu haritada görüntüleyebilir ve bizimle iletişime geçebilirsiniz</p>
+            <p className="text-base sm:text-lg md:text-xl text-gray-600 px-4">Yenimahalle şubemizin konumunu haritada görüntüleyebilir ve bizimle iletişime geçebilirsiniz</p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 md:gap-8">
@@ -211,21 +215,21 @@ const Etimesgut: React.FC = () => {
             <div className="bg-white rounded-3xl shadow-lg overflow-hidden" style={{ boxShadow: '0 8px 30px -8px rgba(164, 88, 90, 0.12), 0 4px 12px -4px rgba(164, 88, 90, 0.08)' }}>
               <div className="h-64 sm:h-80 md:h-96">
                 <iframe
-                  src="https://www.google.com/maps?q=Rose+Wedding+Hall+Etimesgut&output=embed&zoom=17&markers=color:red|Rose+Wedding+Hall+Etimesgut"
+                  src="https://www.google.com/maps?q=1439.+Sokak+Rose+Wedding+Hall+İvedik&output=embed&zoom=17&markers=color:red|Rose+Wedding+Hall+İvedik"
                   width="100%"
                   height="100%"
                   style={{ border: 0 }}
                   allowFullScreen
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  title="Eryaman Şubesi Konumu"
+                  title="İvedik Şubesi Konumu"
                 ></iframe>
               </div>
               <div className="p-4 sm:p-5 md:p-6">
-                <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-2">Etimesgut Şubesi</h3>
-                <p className="text-sm sm:text-base text-gray-600 mb-3 sm:mb-4 break-words">Yeşilova, 4016. Cad. B Blok No:2/2/13, 06796 Etimesgut/Ankara</p>
+                <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-2">Yenimahalle Şubesi</h3>
+                <p className="text-sm sm:text-base text-gray-600 mb-3 sm:mb-4 break-words">İvedik OSB, 1439. Sk. No: 1 İç Kapı: 121, 06378 Yenimahalle/Ankara</p>
                 <a
-                  href="https://share.google/s73VdxD4h4IF37TVJ"
+                  href="https://share.google/UXXnXgOAlStYZRLgc"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center bg-primary text-white px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-lg text-sm sm:text-base font-semibold hover:bg-primary-700 transition-colors duration-300"
@@ -252,8 +256,8 @@ const Etimesgut: React.FC = () => {
                     </svg>
                   </div>
                   <h4 className="text-base sm:text-lg font-semibold text-gray-900 mb-1 sm:mb-2">Telefon</h4>
-                  <a href="tel:+905386223050" className="text-sm sm:text-base text-gray-600 hover:text-primary transition-colors break-all">
-                    +90 538 622 30 50
+                  <a href="tel:+905533949200" className="text-sm sm:text-base text-gray-600 hover:text-primary transition-colors break-all">
+                    +90 553 394 92 00
                   </a>
                 </div>
 
@@ -264,8 +268,8 @@ const Etimesgut: React.FC = () => {
                     </svg>
                   </div>
                   <h4 className="text-base sm:text-lg font-semibold text-gray-900 mb-1 sm:mb-2">E-posta</h4>
-                  <a href="mailto:roseweddinghall06@gmail.com" className="text-sm sm:text-base text-gray-600 hover:text-primary transition-colors break-all">
-                    roseweddinghall06@gmail.com
+                  <a href="mailto:roseweddingivedik@gmail.com" className="text-sm sm:text-base text-gray-600 hover:text-primary transition-colors break-all">
+                    roseweddingivedik@gmail.com
                   </a>
                 </div>
 
@@ -277,7 +281,7 @@ const Etimesgut: React.FC = () => {
                     </svg>
                   </div>
                   <h4 className="text-lg font-semibold text-gray-900 mb-2">Adres</h4>
-                  <p className="text-gray-600">Yeşilova, 4016. Cad. B Blok No:2/2/13, 06796 Etimesgut/Ankara</p>
+                  <p className="text-gray-600">İvedik OSB, 1439. Sk. No: 1 İç Kapı: 121, 06378 Yenimahalle/Ankara</p>
                 </div>
               </div>
             </div>
@@ -285,35 +289,8 @@ const Etimesgut: React.FC = () => {
         </div>
       </section>
 
-      {selectedImage && (
-        <div
-          className="fixed inset-0 z-[9999] bg-black/80 backdrop-blur-sm flex items-center justify-center p-6"
-          onClick={() => setSelectedImage(null)}
-        >
-          <div className="relative max-w-5xl w-full" onClick={(e) => e.stopPropagation()}>
-            <button
-              type="button"
-              onClick={() => setSelectedImage(null)}
-              className="absolute -top-10 right-0 text-white hover:text-primary transition-colors"
-              aria-label="Kapat"
-            >
-              <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-            <OptimizedImage
-              src={selectedImage}
-              alt="Etimesgut salon görseli"
-              className="w-full h-full rounded-3xl shadow-2xl"
-              objectFit="contain"
-              loading="eager"
-              placeholder="blur"
-            />
-          </div>
-        </div>
-      )}
     </div>
   );
 };
 
-export default Etimesgut;
+export default Yenimahalle;

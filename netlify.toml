@@ -9,6 +9,31 @@
   directory = "netlify/functions"
   node_bundler = "esbuild"
 
+# Eski şube adresleri -> yeni adresler (kalıcı 301, SEO değeri aktarılır)
+[[redirects]]
+  from = "/eryaman"
+  to = "/etimesgut"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/eryaman/*"
+  to = "/etimesgut"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ivedik"
+  to = "/yenimahalle"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ivedik/*"
+  to = "/yenimahalle"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
