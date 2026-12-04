@@ -11,7 +11,6 @@ const SIRA: [string, string][] = [
   ['ilk-dans-kuru-buz', 'İlk Dans'],
   ['giris2', 'Gelin Damat Girişi'],
   ['ilk-dans-1', 'İlk Dans'],
-  ['ilk-dans-9', 'İlk Dans'],
   ['2', 'İlk Dans'],
   ['ikinci-dans', 'İkinci Dans'],
   // 2) Pist: zeybek, halay, seğmenler
