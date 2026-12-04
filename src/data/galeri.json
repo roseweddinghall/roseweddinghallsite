@@ -179,6 +179,12 @@
   "w": 900,
   "h": 1202
  },
+ "lazer-show": {
+  "k": "/images/galeri/lazer-show-k.webp",
+  "b": "/images/galeri/lazer-show-b.webp",
+  "w": 900,
+  "h": 1597
+ },
  "pasta-1": {
   "k": "/images/galeri/pasta-1-k.webp",
   "b": "/images/galeri/pasta-1-b.webp",
