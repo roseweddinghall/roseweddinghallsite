@@ -50,7 +50,7 @@ const Home: React.FC = () => {
       subtitle: "Bizim Sahnemiz"
     },
     {
-      image: "/images/hero/hero-slide-2.jpg.JPG",
+      image: "/images/galeri/slider2-b.webp",
       title: "Unutulmaz Anların Mimari",
       subtitle: "Profesyonel Ekibimiz"
     },
@@ -67,8 +67,8 @@ const Home: React.FC = () => {
     { src: "/images/images5.jpg.PNG", alt: "Düğün görseli 5", layout: 'small' as const, overlap: 'none' as const },
     { src: "/images/images6.jpg.PNG", alt: "Düğün görseli 6", layout: 'small' as const, overlap: 'none' as const },
     { src: "/images/images7.jpg.PNG", alt: "Düğün görseli 7", layout: 'small' as const, overlap: 'none' as const },
-    { src: "/images/images3.jpg.jpeg", alt: "Düğün görseli 3", layout: 'wide' as const, overlap: 'none' as const },
-    { src: "/images/images4.jpg.png", alt: "Düğün görseli 4", layout: 'wide' as const, overlap: 'none' as const },
+    { src: "/images/galeri/ilk-dans-kuru-buz-b.webp", alt: "Kuru buz eşliğinde ilk dans", layout: 'wide' as const, overlap: 'none' as const },
+    { src: "/images/galeri/giris-b.webp", alt: "Gelin damat girişi", layout: 'wide' as const, overlap: 'none' as const },
   ];
 
   const stats = [
@@ -175,7 +175,7 @@ const Home: React.FC = () => {
             <div className="group relative overflow-hidden rounded-lg border border-iso-border bg-white transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl">
               <div className="aspect-[4/3] overflow-hidden">
                 <img
-                  src="/images/salon-angel-ivedik.jpg.JPG"
+                  src="/images/galeri/yenimahalle-kapak-b.webp"
                   alt="Yenimahalle Salon"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
