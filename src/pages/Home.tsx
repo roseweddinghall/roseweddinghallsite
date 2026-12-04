@@ -65,7 +65,7 @@ const Home: React.FC = () => {
     { src: "/images/images1.jpg.JPG", alt: "Düğün görseli 1", layout: 'wide' as const, overlap: 'none' as const },
     { src: "/images/images2.jpg.JPG", alt: "Düğün görseli 2", layout: 'wide' as const, overlap: 'none' as const },
     { src: "/images/galeri/kina1-pembe-b.webp", alt: "Kına gecesi gösterisi", layout: 'small' as const, overlap: 'none' as const },
-    { src: "/images/images6.jpg.PNG", alt: "Düğün görseli 6", layout: 'small' as const, overlap: 'none' as const },
+    { src: "/images/galeri/lazer-show-b.webp", alt: "Lazer show", layout: 'small' as const, overlap: 'none' as const },
     { src: "/images/galeri/pasta2-b.webp", alt: "Pasta kesimi", layout: 'small' as const, overlap: 'none' as const },
     { src: "/images/galeri/ilk-dans-kuru-buz-b.webp", alt: "Kuru buz eşliğinde ilk dans", layout: 'wide' as const, overlap: 'none' as const },
     { src: "/images/galeri/giris-b.webp", alt: "Gelin damat girişi", layout: 'wide' as const, overlap: 'none' as const },

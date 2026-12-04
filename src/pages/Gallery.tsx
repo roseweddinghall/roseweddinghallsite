@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import galeri from '../data/galeri.json';
 
 type GaleriKaydi = { k: string; b: string; w: number; h: number };
@@ -6,29 +6,28 @@ const kayitlar = galeri as Record<string, GaleriKaydi>;
 
 // Görsellerin galerideki sırası ve açıklaması (dosya adı -> açıklama)
 const SIRA: [string, string][] = [
+  // 1) İlk dans ve girişler
   ['giris', 'Gelin Damat Girişi'],
-  ['giris2', 'Gelin Damat Girişi'],
   ['ilk-dans-kuru-buz', 'İlk Dans'],
+  ['giris2', 'Gelin Damat Girişi'],
   ['ilk-dans-1', 'İlk Dans'],
   ['ilk-dans-9', 'İlk Dans'],
   ['2', 'İlk Dans'],
   ['ikinci-dans', 'İkinci Dans'],
+  // 2) Pist: zeybek, halay, seğmenler, lazer show
+  ['zeybek', 'Zeybek'],
+  ['zeybek-2', 'Zeybek'],
+  ['halay-1', 'Halay'],
+  ['halay-2', 'Halay'],
+  ['segmenler', 'Seğmenler'],
+  ['lazer-show', 'Lazer Show'],
+  // 3) Kına
+  ...Array.from({ length: 14 }, (_, i) => [`kina${i + 1}`, 'Kına Gecesi'] as [string, string]),
+  // 4) Pasta ve after party
   ['pasta-1', 'Pasta Kesimi'],
   ['pasta2', 'Pasta Kesimi'],
   ['pasta3', 'Pasta Kesimi'],
-  ['halay-1', 'Halay'],
-  ['halay-2', 'Halay'],
-  ['zeybek', 'Zeybek'],
-  ['zeybek-2', 'Zeybek'],
-  ['segmenler', 'Seğmenler'],
-  ['after1', 'After Party'],
-  ['after2', 'After Party'],
-  ['after3', 'After Party'],
-  ['after4', 'After Party'],
-  ['after5', 'After Party'],
-  ['after6', 'After Party'],
-  ['after7', 'After Party'],
-  ...Array.from({ length: 14 }, (_, i) => [`kina${i + 1}`, 'Kına Gecesi'] as [string, string]),
+  ...Array.from({ length: 7 }, (_, i) => [`after${i + 1}`, 'After Party'] as [string, string]),
 ];
 
 const galleryImages = SIRA.filter(([ad]) => kayitlar[ad]).map(([ad, aciklama]) => ({
@@ -65,6 +64,28 @@ const Gallery: React.FC = () => {
     };
   }, [secili, kapat, onceki, sonraki]);
 
+  // Sütun sayısı ekran genişliğine göre (mobil 1, tablet 2, masaüstü 3)
+  const sutunSayisiHesapla = () =>
+    typeof window === 'undefined' ? 3 : window.innerWidth >= 1024 ? 3 : window.innerWidth >= 640 ? 2 : 1;
+  const [sutunSayisi, setSutunSayisi] = useState(sutunSayisiHesapla);
+  useEffect(() => {
+    const boyut = () => setSutunSayisi(sutunSayisiHesapla());
+    window.addEventListener('resize', boyut);
+    return () => window.removeEventListener('resize', boyut);
+  }, []);
+
+  // Görselleri sırayla en kısa sütuna yerleştir: sıralama soldan sağa, yukarıdan aşağı okunur
+  const sutunlar = useMemo(() => {
+    const cols: { image: (typeof galleryImages)[number]; index: number }[][] = Array.from({ length: sutunSayisi }, () => []);
+    const yukseklik = new Array(sutunSayisi).fill(0);
+    galleryImages.forEach((image, index) => {
+      const hedef = yukseklik.indexOf(Math.min(...yukseklik));
+      cols[hedef].push({ image, index });
+      yukseklik[hedef] += image.h / image.w;
+    });
+    return cols;
+  }, [sutunSayisi]);
+
   const aktif = secili !== null ? galleryImages[secili] : null;
 
   return (
@@ -92,29 +113,33 @@ const Gallery: React.FC = () => {
       {/* Gallery Section */}
       <section className="py-8 lg:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="columns-1 sm:columns-2 lg:columns-3 gap-4 lg:gap-6">
-            {galleryImages.map((image, index) => (
-              <button
-                key={image.k}
-                type="button"
-                onClick={() => setSecili(index)}
-                className="relative group block w-full mb-4 lg:mb-6 break-inside-avoid rounded-lg overflow-hidden border border-iso-border hover:shadow-xl transition-shadow duration-500 bg-rose-50/40"
-                aria-label={`${image.aciklama} görselini büyüt`}
-              >
-                <img
-                  src={image.k}
-                  alt={image.alt}
-                  width={image.w}
-                  height={image.h}
-                  loading={index < 3 ? 'eager' : 'lazy'}
-                  decoding="async"
-                  className="w-full h-auto block group-hover:scale-105 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                <p className="absolute bottom-0 left-0 right-0 p-4 text-left text-white text-sm font-iso font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                  {image.aciklama}
-                </p>
-              </button>
+          <div className="flex gap-4 lg:gap-6 items-start">
+            {sutunlar.map((sutun, si) => (
+              <div key={si} className="flex-1 min-w-0 flex flex-col gap-4 lg:gap-6">
+                {sutun.map(({ image, index }) => (
+                  <button
+                    key={image.k}
+                    type="button"
+                    onClick={() => setSecili(index)}
+                    className="relative group block w-full rounded-lg overflow-hidden border border-iso-border hover:shadow-xl transition-shadow duration-500 bg-rose-50/40"
+                    aria-label={`${image.aciklama} görselini büyüt`}
+                  >
+                    <img
+                      src={image.k}
+                      alt={image.alt}
+                      width={image.w}
+                      height={image.h}
+                      loading={index < 6 ? 'eager' : 'lazy'}
+                      decoding="async"
+                      className="w-full h-auto block group-hover:scale-105 transition-transform duration-700"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <p className="absolute bottom-0 left-0 right-0 p-4 text-left text-white text-sm font-iso font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                      {image.aciklama}
+                    </p>
+                  </button>
+                ))}
+              </div>
             ))}
           </div>
         </div>
