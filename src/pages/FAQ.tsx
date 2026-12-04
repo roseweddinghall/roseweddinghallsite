@@ -10,7 +10,7 @@ const FAQ: React.FC = () => {
   const faqData = [
     {
       question: "Salon kapasiteniz nedir?",
-      answer: "4 farklı konseptteki salonlarımızda, 300 kişiden başlayarak 800 kişiye kadar misafir ağırlama kapasitesine sahibiz."
+      answer: "4 farklı konseptteki salonlarımızda, 200 kişiden başlayarak 850 kişiye kadar misafir ağırlama kapasitesine sahibiz."
     },
     {
       question: "Menü seçenekleriniz neler?",

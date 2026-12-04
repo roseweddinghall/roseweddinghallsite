@@ -9,9 +9,9 @@ const Branches: React.FC = () => {
       address: "Yeşilova, 4016. Cad. B Blok No:2/2/13, 06796 Etimesgut/Ankara",
       phone: "+90 538 622 30 50",
       email: "roseweddinghall06@gmail.com",
-      capacity: "660",
-      features: ["Yüksek Tavan", "Kolonsuz Mimari", "Açık / Kapalı Otopark", "Gelişmiş İklimlendirme Sistemi"],
-      link: "/eryaman",
+      capacity: "200 kişi / 660 kişilik iki farklı konsept salon",
+      features: ["Kına / Nişan Salonu", "Kolonsuz Mimari", "Açık / Kapalı Otopark", "Gelişmiş İklimlendirme Sistemi"],
+      link: "/etimesgut",
       mapSrc: "https://www.google.com/maps?q=Rose+Wedding+Hall+Etimesgut&output=embed&zoom=17"
     },
     {
@@ -20,9 +20,9 @@ const Branches: React.FC = () => {
       address: "İvedik OSB, 1439. Sk. No: 1 İç Kapı: 121, 06378 Yenimahalle/Ankara",
       phone: "+90 553 394 92 00",
       email: "roseweddingivedik@gmail.com",
-      capacity: "800",
-      features: ["Özel Giriş Yolu", "7 Metre Tavan Yüksekliği", "Kolonsuz Mimari", "Geniş Pist", "Bride Odası", "Çocuk Oyun Alanı", "Gelişmiş İklimlendirme Sistemi"],
-      link: "/ivedik",
+      capacity: "650 kişi / 850 kişilik iki farklı salon",
+      features: ["Merdivenli Gelin Damat Girişi", "Kolonsuz Mimari", "7.5 Metre Tavan Yüksekliği", "Geniş Pist", "Geniş Teras Alanı", "Çocuk Oyun Alanı", "Gelişmiş İklimlendirme Sistemi"],
+      link: "/yenimahalle",
       mapSrc: "https://www.google.com/maps?q=1439.+Sokak+Rose+Wedding+Hall+İvedik&output=embed&zoom=17"
     }
   ];
@@ -71,7 +71,7 @@ const Branches: React.FC = () => {
                   <div className="space-y-4 mb-6">
                     <p className="text-gray-600">{branch.address}</p>
                     <p className="text-gray-900 font-medium">
-                      Kapasite: <span className="text-gray-600">{branch.capacity} kişi</span>
+                      Kapasite: <span className="text-gray-600">{branch.capacity}</span>
                     </p>
                     <div>
                       <a href={`tel:${branch.phone.replace(/\s/g, '')}`} className="text-gray-600 hover:text-gray-900 transition-colors">

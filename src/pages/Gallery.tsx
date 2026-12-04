@@ -1,43 +1,90 @@
-import React, { useState } from 'react';
-import OptimizedImage from '../components/OptimizedImage';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import galeri from '../data/galeri.json';
 
-interface GalleryImage {
-  id: number;
-  src: string;
-  alt: string;
-  branch: string;
-  salon: string;
-  layout?: 'small' | 'medium' | 'large' | 'wide' | 'tall';
-}
+type GaleriKaydi = { k: string; b: string; w: number; h: number };
+const kayitlar = galeri as Record<string, GaleriKaydi>;
+
+// Görsellerin galerideki sırası ve açıklaması (dosya adı -> açıklama)
+const SIRA: [string, string][] = [
+  // 1) İlk dans ve girişler
+  ['giris', 'Gelin Damat Girişi'],
+  ['ilk-dans-kuru-buz', 'İlk Dans'],
+  ['giris2', 'Gelin Damat Girişi'],
+  ['ilk-dans-1', 'İlk Dans'],
+  ['2', 'İlk Dans'],
+  ['ikinci-dans', 'İkinci Dans'],
+  // 2) Pist: zeybek, halay, seğmenler
+  ['zeybek', 'Zeybek'],
+  ['zeybek-2', 'Zeybek'],
+  ['halay-1', 'Halay'],
+  ['halay-2', 'Halay'],
+  ['segmenler', 'Seğmenler'],
+  // 3) Kına
+  ...Array.from({ length: 14 }, (_, i) => [`kina${i + 1}`, 'Kına Gecesi'] as [string, string]),
+  // 4) Pasta ve after party
+  ['pasta-1', 'Pasta Kesimi'],
+  ['pasta2', 'Pasta Kesimi'],
+  ['pasta3', 'Pasta Kesimi'],
+  ...Array.from({ length: 7 }, (_, i) => [`after${i + 1}`, 'After Party'] as [string, string]),
+];
+
+const galleryImages = SIRA.filter(([ad]) => kayitlar[ad]).map(([ad, aciklama]) => ({
+  ...kayitlar[ad],
+  alt: `Rose Wedding Hall - ${aciklama}`,
+  aciklama,
+}));
 
 const Gallery: React.FC = () => {
-  const [selectedImage, setSelectedImage] = useState<GalleryImage | null>(null);
+  const [secili, setSecili] = useState<number | null>(null);
 
-  // Galeri görselleri - Buraya görsellerinizi ekleyebilirsiniz
-  const galleryImages: GalleryImage[] = [
-    // Örnek: Görsellerinizi buraya ekleyin
-    // { id: 1, src: '/images/Gallery/etimesgutangel1.jpg', alt: 'Etimesgut Angel Salon', branch: 'Etimesgut', salon: 'Angel', layout: 'large' },
-  ];
+  const kapat = useCallback(() => setSecili(null), []);
+  const onceki = useCallback(
+    () => setSecili((i) => (i === null ? i : (i - 1 + galleryImages.length) % galleryImages.length)),
+    []
+  );
+  const sonraki = useCallback(
+    () => setSecili((i) => (i === null ? i : (i + 1) % galleryImages.length)),
+    []
+  );
 
-  const getLayoutClasses = (layout: string = 'medium'): string => {
-    switch (layout) {
-      case 'small': return 'col-span-1';
-      case 'medium': return 'col-span-1 md:col-span-2';
-      case 'large': return 'col-span-1 md:col-span-3';
-      case 'wide': return 'col-span-1 md:col-span-3';
-      case 'tall': return 'col-span-1 md:col-span-2 md:row-span-2';
-      default: return 'col-span-1 md:col-span-2';
-    }
-  };
+  useEffect(() => {
+    if (secili === null) return;
+    const tus = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') kapat();
+      if (e.key === 'ArrowLeft') onceki();
+      if (e.key === 'ArrowRight') sonraki();
+    };
+    document.addEventListener('keydown', tus);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', tus);
+      document.body.style.overflow = '';
+    };
+  }, [secili, kapat, onceki, sonraki]);
 
-  const getAspectRatio = (layout: string = 'medium'): string => {
-    switch (layout) {
-      case 'small': return 'aspect-square';
-      case 'wide': return 'aspect-[2/1]';
-      case 'tall': return 'aspect-[1/2]';
-      default: return 'aspect-square';
-    }
-  };
+  // Sütun sayısı ekran genişliğine göre (mobil 1, tablet 2, masaüstü 3)
+  const sutunSayisiHesapla = () =>
+    typeof window === 'undefined' ? 3 : window.innerWidth >= 1024 ? 3 : window.innerWidth >= 640 ? 2 : 1;
+  const [sutunSayisi, setSutunSayisi] = useState(sutunSayisiHesapla);
+  useEffect(() => {
+    const boyut = () => setSutunSayisi(sutunSayisiHesapla());
+    window.addEventListener('resize', boyut);
+    return () => window.removeEventListener('resize', boyut);
+  }, []);
+
+  // Görselleri sırayla en kısa sütuna yerleştir: sıralama soldan sağa, yukarıdan aşağı okunur
+  const sutunlar = useMemo(() => {
+    const cols: { image: (typeof galleryImages)[number]; index: number }[][] = Array.from({ length: sutunSayisi }, () => []);
+    const yukseklik = new Array(sutunSayisi).fill(0);
+    galleryImages.forEach((image, index) => {
+      const hedef = yukseklik.indexOf(Math.min(...yukseklik));
+      cols[hedef].push({ image, index });
+      yukseklik[hedef] += image.h / image.w;
+    });
+    return cols;
+  }, [sutunSayisi]);
+
+  const aktif = secili !== null ? galleryImages[secili] : null;
 
   return (
     <div className="min-h-screen bg-white font-iso">
@@ -62,98 +109,90 @@ const Gallery: React.FC = () => {
       </section>
 
       {/* Gallery Section */}
-      <section className="py-4 lg:py-8">
+      <section className="py-8 lg:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {galleryImages.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6">
-              {galleryImages.map((image) => {
-                const layoutClasses = getLayoutClasses(image.layout);
-                const aspectRatio = getAspectRatio(image.layout);
-
-                return (
+          <div className="flex gap-4 lg:gap-6 items-start">
+            {sutunlar.map((sutun, si) => (
+              <div key={si} className="flex-1 min-w-0 flex flex-col gap-4 lg:gap-6">
+                {sutun.map(({ image, index }) => (
                   <button
-                    key={image.id}
+                    key={image.k}
                     type="button"
-                    onClick={() => setSelectedImage(image)}
-                    className={`${layoutClasses} ${aspectRatio} relative group rounded-lg overflow-hidden border border-iso-border hover:border-gray-300 transition-all duration-500 hover:shadow-xl`}
+                    onClick={() => setSecili(index)}
+                    className="relative group block w-full rounded-lg overflow-hidden border border-iso-border hover:shadow-xl transition-shadow duration-500 bg-rose-50/40"
+                    aria-label={`${image.aciklama} görselini büyüt`}
                   >
-                    <OptimizedImage
-                      src={image.src}
+                    <img
+                      src={image.k}
                       alt={image.alt}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                      objectFit="cover"
-                      loading="lazy"
-                      placeholder="empty"
+                      width={image.w}
+                      height={image.h}
+                      loading={index < 6 ? 'eager' : 'lazy'}
+                      decoding="async"
+                      className="w-full h-auto block group-hover:scale-105 transition-transform duration-700"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                    <div className="absolute bottom-0 left-0 right-0 p-4 transform translate-y-full group-hover:translate-y-0 transition-transform duration-500">
-                      <p className="text-white text-sm font-iso font-medium">
-                        {image.branch} / {image.salon}
-                      </p>
-                    </div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <p className="absolute bottom-0 left-0 right-0 p-4 text-left text-white text-sm font-iso font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                      {image.aciklama}
+                    </p>
                   </button>
-                );
-              })}
-            </div>
-          ) : (
-            <div className="text-center py-6 lg:py-10 animate-fade-in">
-              <div className="bg-iso-light border border-iso-border rounded-lg p-12 lg:p-16 max-w-2xl mx-auto flex flex-col items-center">
-                <div className="w-20 h-20 mb-8 relative">
-                  <div className="absolute inset-0 bg-primary/20 rounded-full opacity-20 animate-ping"></div>
-                  <div className="relative w-full h-full bg-white border border-iso-border rounded-2xl flex items-center justify-center shadow-lg">
-                    <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
-                  </div>
-                </div>
-                <h2 className="text-2xl lg:text-3xl font-display font-medium text-gradient mb-4">
-                  Galeri Görselleri Hazırlanıyor
-                </h2>
-                <p className="text-gray-500 max-w-sm mx-auto leading-relaxed">
-                  En özel anlardan derlediğimiz seçkimiz çok yakında tüm detaylarıyla burada olacak.
-                </p>
-                <div className="mt-8 flex gap-2">
-                  <div className="w-1.5 h-1.5 bg-primary/40 rounded-full animate-bounce" style={{ animationDelay: '0s' }}></div>
-                  <div className="w-1.5 h-1.5 bg-primary/40 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
-                  <div className="w-1.5 h-1.5 bg-primary/40 rounded-full animate-bounce" style={{ animationDelay: '0.4s' }}></div>
-                </div>
+                ))}
               </div>
-            </div>
-          )}
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Lightbox Modal */}
-      {selectedImage && (
+      {/* Lightbox */}
+      {aktif && (
         <div
-          className="fixed inset-0 z-[9999] bg-black/95 backdrop-blur-sm flex items-center justify-center p-4"
-          onClick={() => setSelectedImage(null)}
+          className="fixed inset-0 z-[9999] bg-black/95 flex items-center justify-center p-4"
+          onClick={kapat}
+          role="dialog"
+          aria-modal="true"
         >
-          <div className="relative max-w-6xl w-full max-h-[90vh]" onClick={(e) => e.stopPropagation()}>
-            <button
-              type="button"
-              onClick={() => setSelectedImage(null)}
-              className="absolute -top-12 right-0 w-10 h-10 flex items-center justify-center border border-white/20 text-white hover:bg-white/10 transition-colors"
-              aria-label="Kapat"
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-            <div className="rounded-lg overflow-hidden">
-              <OptimizedImage
-                src={selectedImage.src}
-                alt={selectedImage.alt}
-                className="w-full h-full object-contain max-h-[85vh]"
-                objectFit="contain"
-                loading="eager"
-                placeholder="empty"
-              />
-              <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 to-transparent">
-                <p className="text-white text-lg font-iso font-medium">
-                  {selectedImage.branch} / {selectedImage.salon}
-                </p>
-              </div>
-            </div>
-          </div>
+          <button
+            type="button"
+            onClick={kapat}
+            className="absolute top-4 right-4 w-11 h-11 flex items-center justify-center rounded-full border border-white/20 text-white hover:bg-white/10 transition-colors"
+            aria-label="Kapat"
+          >
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            onClick={(e) => { e.stopPropagation(); onceki(); }}
+            className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-black/40 border border-white/20 text-white hover:bg-white/10 transition-colors"
+            aria-label="Önceki görsel"
+          >
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            onClick={(e) => { e.stopPropagation(); sonraki(); }}
+            className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-black/40 border border-white/20 text-white hover:bg-white/10 transition-colors"
+            aria-label="Sonraki görsel"
+          >
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+          <figure className="max-w-6xl w-full flex flex-col items-center" onClick={(e) => e.stopPropagation()}>
+            <img
+              key={aktif.b}
+              src={aktif.b}
+              alt={aktif.alt}
+              className="max-w-full max-h-[85vh] w-auto h-auto object-contain rounded-lg"
+              style={{ backgroundImage: `url(${aktif.k})`, backgroundSize: 'contain', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }}
+            />
+            <figcaption className="mt-3 text-white/80 text-sm font-iso">
+              {aktif.aciklama} · {secili! + 1} / {galleryImages.length}
+            </figcaption>
+          </figure>
         </div>
       )}
     </div>

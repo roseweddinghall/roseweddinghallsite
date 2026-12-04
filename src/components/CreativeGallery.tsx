@@ -46,8 +46,8 @@ const CreativeGallery: React.FC<CreativeGalleryProps> = ({ images }) => {
 
     imageRefs.current.forEach((ref, index) => {
       if (!ref) return;
-      // İlk 12 görsel zaten görünür, observer'a gerek yok
-      if (index < 12) return;
+      // İlk 6 görsel zaten görünür (yukarıdaki başlangıç değeri), observer'a gerek yok
+      if (index < 6) return;
 
       const observer = new IntersectionObserver(
         (entries) => {

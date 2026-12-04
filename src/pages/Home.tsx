@@ -50,29 +50,29 @@ const Home: React.FC = () => {
       subtitle: "Bizim Sahnemiz"
     },
     {
-      image: "/images/hero/hero-slide-2.jpg.JPG",
-      title: "Unutulmaz Anların Mimari",
-      subtitle: "Profesyonel Ekibimiz"
+      image: "/images/galeri/slider2-b.webp",
+      title: "",
+      alt: "Profesyonel ekibimiz"
     },
     {
       image: "/images/hero/hero-slide-3.jpg.jpg",
-      title: "Farklı Konseptler",
-      subtitle: "Modern Salonlar"
+      title: "",
+      alt: "Modern salonlarımız"
     }
   ];
 
   const galleryImages = [
+    { src: "/images/galeri/giris-b.webp", alt: "Gelin damat girişi", layout: 'wide' as const, overlap: 'none' as const },
+    { src: "/images/galeri/ilk-dans-kuru-buz-b.webp", alt: "Kuru buz eşliğinde ilk dans", layout: 'wide' as const, overlap: 'none' as const },
+    { src: "/images/galeri/kina1-pembe-b.webp", alt: "Kına gecesi gösterisi", layout: 'small' as const, overlap: 'none' as const },
+    { src: "/images/galeri/lazer-show-b.webp", alt: "Lazer show", layout: 'small' as const, overlap: 'none' as const },
+    { src: "/images/galeri/pasta2-b.webp", alt: "Pasta kesimi", layout: 'small' as const, overlap: 'none' as const },
     { src: "/images/images1.jpg.JPG", alt: "Düğün görseli 1", layout: 'wide' as const, overlap: 'none' as const },
     { src: "/images/images2.jpg.JPG", alt: "Düğün görseli 2", layout: 'wide' as const, overlap: 'none' as const },
-    { src: "/images/images5.jpg.PNG", alt: "Düğün görseli 5", layout: 'small' as const, overlap: 'none' as const },
-    { src: "/images/images6.jpg.PNG", alt: "Düğün görseli 6", layout: 'small' as const, overlap: 'none' as const },
-    { src: "/images/images7.jpg.PNG", alt: "Düğün görseli 7", layout: 'small' as const, overlap: 'none' as const },
-    { src: "/images/images3.jpg.jpeg", alt: "Düğün görseli 3", layout: 'wide' as const, overlap: 'none' as const },
-    { src: "/images/images4.jpg.png", alt: "Düğün görseli 4", layout: 'wide' as const, overlap: 'none' as const },
   ];
 
   const stats = [
-    { number: "300+", label: "MUTLU DÜĞÜN" },
+    { number: "450+", label: "MUTLU DÜĞÜN" },
     { number: "2", label: "ŞUBE" },
     { number: "8+", label: "YILLIK DENEYİM" },
     { number: "92%", label: "MÜŞTERİ MEMNUNİYETİ" }
@@ -86,10 +86,9 @@ const Home: React.FC = () => {
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 pt-32 pb-16 lg:pt-48 lg:pb-24">
             {/* Left Content */}
             <div className="lg:col-span-5 flex flex-col justify-center">
-              <h1 className="text-4xl sm:text-5xl lg:text-5xl xl:text-6xl font-display font-medium leading-tight mb-6 text-gradient">
-                Hayalinizdeki Düğün
-                <br />
-                Burada Başlıyor
+              <h1 className="text-4xl sm:text-5xl lg:text-[2.5rem] xl:text-5xl font-display font-medium leading-snug pb-2 mb-4 text-gradient">
+                <span className="block whitespace-nowrap pb-1">Hayalinizdeki Düğün</span>
+                <span className="block whitespace-nowrap pb-2">Burada Başlıyor</span>
               </h1>
 
               <p className="text-gray-600 text-base sm:text-lg leading-relaxed mb-8 max-w-lg">
@@ -164,8 +163,8 @@ const Home: React.FC = () => {
                   geleneksel sıcaklığı kaybetmeden sizlere şık, konforlu ve unutulmaz bir deneyim sunar.
                 </p>
                 <div className="flex items-center justify-between border-t border-gray-100 pt-4 mt-auto">
-                  <span className="text-sm font-iso text-gray-500">Maksimum Kapasite: 600 kişi</span>
-                  <IsoButton to="/eryaman" size="sm" className="btn-ghost-gradient text-gradient font-bold">
+                  <span className="text-sm font-iso text-gray-500">Maksimum Kapasite: 660 kişi</span>
+                  <IsoButton to="/etimesgut" size="sm" className="btn-ghost-gradient text-gradient font-bold">
                     DETAYLAR
                   </IsoButton>
                 </div>
@@ -176,7 +175,7 @@ const Home: React.FC = () => {
             <div className="group relative overflow-hidden rounded-lg border border-iso-border bg-white transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl">
               <div className="aspect-[4/3] overflow-hidden">
                 <img
-                  src="/images/salon-angel-ivedik.jpg.JPG"
+                  src="/images/galeri/yenimahalle-kapak-b.webp"
                   alt="Yenimahalle Salon"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
@@ -196,8 +195,8 @@ const Home: React.FC = () => {
                   zarafetin özgünlük ile harmanı...
                 </p>
                 <div className="flex items-center justify-between border-t border-gray-100 pt-4 mt-auto">
-                  <span className="text-sm font-iso text-gray-500">Maksimum Kapasite: 800 kişi</span>
-                  <IsoButton to="/ivedik" size="sm" className="btn-ghost-gradient text-gradient font-bold">
+                  <span className="text-sm font-iso text-gray-500">Maksimum Kapasite: 850 kişi</span>
+                  <IsoButton to="/yenimahalle" size="sm" className="btn-ghost-gradient text-gradient font-bold">
                     DETAYLAR
                   </IsoButton>
                 </div>
@@ -315,19 +314,34 @@ const Home: React.FC = () => {
                 Bizi takip edin
               </h3>
               <p className="text-gray-600 mb-6">
-                Düğünlerimizden, salonlarımızdan ve özel anlarımızdan kareleri Instagram hesabımızda paylaşıyoruz.
+                Düğünlerimizden, salonlarımızdan ve özel anlarımızdan kareleri şubelerimizin Instagram hesaplarında paylaşıyoruz.
               </p>
-              <a
-                href="https://www.instagram.com/rose_weddinghall"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-600 text-white text-sm font-iso font-medium uppercase tracking-wider hover:from-pink-600 hover:to-purple-700 transition-all duration-300 rounded-full"
-              >
-                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-                </svg>
-                TAKİP ET
-              </a>
+              <div className="flex flex-col gap-3">
+                {[
+                  { sube: 'Etimesgut Şubesi', kullanici: '@rose_weddinghall', link: 'https://www.instagram.com/rose_weddinghall' },
+                  { sube: 'Yenimahalle Şubesi', kullanici: '@roseweddinghall_ivedik', link: 'https://www.instagram.com/roseweddinghall_ivedik/' },
+                ].map((hesap) => (
+                  <a
+                    key={hesap.link}
+                    href={hesap.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center gap-3 px-5 py-3 bg-gradient-to-r from-pink-500 to-purple-600 text-white rounded-full hover:from-pink-600 hover:to-purple-700 hover:shadow-lg transition-all duration-300"
+                    aria-label={`${hesap.sube} Instagram hesabı`}
+                  >
+                    <svg className="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                    </svg>
+                    <span className="flex flex-col leading-tight min-w-0">
+                      <span className="text-sm font-iso font-semibold uppercase tracking-wider">{hesap.sube}</span>
+                      <span className="text-xs font-iso text-white/80 truncate">{hesap.kullanici}</span>
+                    </span>
+                    <svg className="w-4 h-4 ml-auto flex-shrink-0 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </div>

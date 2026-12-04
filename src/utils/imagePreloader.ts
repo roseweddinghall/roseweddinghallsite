@@ -72,14 +72,14 @@ export function preloadCriticalImages(): void {
   // Ana sayfa hero slide görselleri
   const heroImages = [
     '/images/hero/hero-slide-1.jpg.JPG',
-    '/images/hero/hero-slide-2.jpg.JPG',
+    '/images/galeri/slider2-b.webp',
     '/images/hero/hero-slide-3.jpg.jpg',
   ];
 
   // Ana sayfa salon görselleri
   const salonImages = [
     '/images/angel.JPG',
-    '/images/salon-angel-ivedik.jpg',
+    '/images/galeri/yenimahalle-kapak-b.webp',
   ];
 
   // Ana sayfa galeri görselleri (ilk 12 görsel - üstte görünenler)

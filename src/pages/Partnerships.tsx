@@ -31,7 +31,7 @@ const Partnerships: React.FC = () => {
       id: 9,
       name: "Batuhan Ağca",
       category: "Fotoğraf / Video",
-      description: "Amore Salon'un ev sahipliği yaptığı coşkudan dış çekimin büyüleyici atmosferine kadar; en mutlu gününüzü sinematik düğün klipleri ve eşsiz karelerle ölümsüzleştiren profesyonel bir bakış.",
+      description: "Yenimahalle Şubemizin anlaşmalı fotoğrafçısı. Salondaki coşkudan dış çekimin büyüleyici atmosferine kadar; en mutlu gününüzü sinematik düğün klipleri ve eşsiz karelerle ölümsüzleştiren profesyonel bir bakış.",
       phone: "0545 761 60 96",
       website: "",
       instagram: "@batuhanagcaphotographer",
@@ -100,7 +100,7 @@ const Partnerships: React.FC = () => {
       id: 12,
       name: "Move Medya",
       category: "Fotoğraf / Video",
-      description: "Angel Salon’un seçkin ambiyansında gerçekleşen davetlerde, her detayı incelikle işleyen, yüksek görüntü kalitesi ve estetik bir dille kurgulanmış görsel bir şölen. En özel anların, hassasiyet ve ustalıkla ebedi birer sanat eserine dönüştüğü, Move Medya kalitesiyle sunulan prestijli bir hizmet.",
+      description: "Etimesgut Şubemizin anlaşmalı fotoğrafçısı. Salonumuzun seçkin ambiyansında gerçekleşen davetlerde, her detayı incelikle işleyen, yüksek görüntü kalitesi ve estetik bir dille kurgulanmış görsel bir şölen. En özel anların, hassasiyet ve ustalıkla ebedi birer sanat eserine dönüştüğü, Move Medya kalitesiyle sunulan prestijli bir hizmet.",
       phone: "0542 359 93 43",
       website: "",
       instagram: "@move.medya",
@@ -125,16 +125,6 @@ const Partnerships: React.FC = () => {
       website: "",
       instagram: "@suhedaakaratas",
       logo: "/images/partners/suhedaakaratas.jpg.jpeg"
-    },
-    {
-      id: 10,
-      name: "Taşyürek Organizasyon",
-      category: "Müzik / Dans",
-      description: "Sahne enerjisiyle geceye ritim katan orkestra ve bando ekibinin yanı sıra; tasavvuf ve halk oyunlarıyla geleneklerimizi en güzel şekilde yaşatan Taşyürek Organizasyon ile eşsiz bir atmosfer.",
-      phone: "0501 331 72 71",
-      website: "",
-      instagram: "@tasyurek_organizasyon",
-      logo: "/images/partners/tasyurekorganizasyon.jpg"
     }
   ];
 

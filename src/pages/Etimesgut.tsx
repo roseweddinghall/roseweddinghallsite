@@ -54,7 +54,7 @@ const Etimesgut: React.FC = () => {
               <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4 sm:mb-5 md:mb-6">Etimesgut Şubesi</h2>
               <p className="text-sm sm:text-base md:text-lg text-gray-600 mb-6 sm:mb-7 md:mb-8">
                 Etimesgut şubemiz, modern mimarisi ve geniş alanıyla düğün organizasyonlarınız için ideal bir mekan sunar.
-                Yüksek tavanı ve kolonsuz mimarisi sayesinde ferah bir atmosfer yaratır.
+                Kolonsuz mimarisi sayesinde ferah bir atmosfer yaratır.
               </p>
 
               <div className="space-y-4 sm:space-y-5 md:space-y-6">
@@ -117,7 +117,7 @@ const Etimesgut: React.FC = () => {
                   <svg className="w-4 h-4 sm:w-5 sm:h-5 text-primary mr-2 sm:mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
-                  <span className="text-sm sm:text-base text-gray-700">Yüksek Tavan</span>
+                  <span className="text-sm sm:text-base text-gray-700">Kına / Nişan Salonu</span>
                 </div>
                 <div className="flex items-center">
                   <svg className="w-4 h-4 sm:w-5 sm:h-5 text-primary mr-2 sm:mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -130,6 +130,18 @@ const Etimesgut: React.FC = () => {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
                   <span className="text-sm sm:text-base text-gray-700">Açık / Kapalı Otopark</span>
+                </div>
+                <div className="flex items-center">
+                  <svg className="w-4 h-4 sm:w-5 sm:h-5 text-primary mr-2 sm:mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span className="text-sm sm:text-base text-gray-700">Konforlu Gelin Damat Odası</span>
+                </div>
+                <div className="flex items-center">
+                  <svg className="w-4 h-4 sm:w-5 sm:h-5 text-primary mr-2 sm:mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span className="text-sm sm:text-base text-gray-700">Gelişmiş İklimlendirme Sistemi</span>
                 </div>
               </div>
 

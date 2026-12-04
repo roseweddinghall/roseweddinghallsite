@@ -5,6 +5,7 @@ interface Slide {
   image: string;
   title: string;
   subtitle?: string;
+  alt?: string;
 }
 
 interface HeroSliderProps {
@@ -103,7 +104,7 @@ const HeroSlider: React.FC<HeroSliderProps> = ({
           {/* Background Image */}
           <OptimizedImage
             src={slide.image}
-            alt={slide.title}
+            alt={slide.alt || slide.title}
             className="absolute inset-0 w-full h-full z-0"
             objectFit="cover"
             priority={true}
