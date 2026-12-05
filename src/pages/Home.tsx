@@ -38,6 +38,21 @@ const Home: React.FC = () => {
     createObserver(statsSectionRef, 'animate-fade-in-up');
     createObserver(cardsSectionRef, 'animate-fade-in-up');
 
+    // Kaydırdıkça beliren şube kartları vb. (.reveal)
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
+    );
+    document.querySelectorAll('main .reveal:not(.is-visible)').forEach((el) => revealObserver.observe(el));
+    observers.push(revealObserver);
+
     return () => {
       observers.forEach((obs) => obs.disconnect());
     };
@@ -46,29 +61,34 @@ const Home: React.FC = () => {
   const heroSlides = [
     {
       image: "/images/opt/hero-slide-1.webp",
+      imageMobile: "/images/opt/hero-slide-1-m.webp",
       title: "Sizin Hikayeniz,",
       subtitle: "Bizim Sahnemiz"
     },
     {
       image: "/images/galeri/slider2-b.webp",
-      title: "",
-      alt: "Profesyonel ekibimiz"
+      imageMobile: "/images/galeri/slider2-m.webp",
+      title: "Unutulmaz Anların Mimarı",
+      subtitle: "Profesyonel Ekibimiz",
+      position: "top-right" as const
     },
     {
       image: "/images/opt/hero-slide-3.webp",
-      title: "",
-      alt: "Modern salonlarımız"
+      imageMobile: "/images/opt/hero-slide-3-m.webp",
+      title: "Farklı Konseptler",
+      subtitle: "Farklı Salonlar",
+      position: "bottom-left" as const
     }
   ];
 
   const galleryImages = [
-    { src: "/images/galeri/giris-b.webp", alt: "Gelin damat girişi", layout: 'wide' as const, overlap: 'none' as const },
-    { src: "/images/galeri/ilk-dans-kuru-buz-b.webp", alt: "Kuru buz eşliğinde ilk dans", layout: 'wide' as const, overlap: 'none' as const },
-    { src: "/images/galeri/kina1-pembe-b.webp", alt: "Kına gecesi gösterisi", layout: 'small' as const, overlap: 'none' as const },
-    { src: "/images/galeri/lazer-show-b.webp", alt: "Lazer show", layout: 'small' as const, overlap: 'none' as const },
-    { src: "/images/galeri/pasta2-b.webp", alt: "Pasta kesimi", layout: 'small' as const, overlap: 'none' as const },
-    { src: "/images/opt/images1.webp", alt: "Düğün görseli 1", layout: 'wide' as const, overlap: 'none' as const },
-    { src: "/images/opt/images2.webp", alt: "Düğün görseli 2", layout: 'wide' as const, overlap: 'none' as const },
+    { src: "/images/galeri/giris-b.webp", srcMobile: "/images/galeri/giris-m.webp", alt: "Gelin damat girişi", layout: 'wide' as const, overlap: 'none' as const },
+    { src: "/images/galeri/ilk-dans-kuru-buz-b.webp", srcMobile: "/images/galeri/ilk-dans-kuru-buz-m.webp", alt: "Kuru buz eşliğinde ilk dans", layout: 'wide' as const, overlap: 'none' as const },
+    { src: "/images/galeri/kina1-pembe-b.webp", srcMobile: "/images/galeri/kina1-pembe-m.webp", alt: "Kına gecesi gösterisi", layout: 'small' as const, overlap: 'none' as const },
+    { src: "/images/galeri/lazer-show-b.webp", srcMobile: "/images/galeri/lazer-show-m.webp", alt: "Lazer show", layout: 'small' as const, overlap: 'none' as const },
+    { src: "/images/galeri/pasta2-b.webp", srcMobile: "/images/galeri/pasta2-m.webp", alt: "Pasta kesimi", layout: 'small' as const, overlap: 'none' as const },
+    { src: "/images/opt/images1.webp", srcMobile: "/images/opt/images1-m.webp", alt: "Düğün görseli 1", layout: 'wide' as const, overlap: 'none' as const },
+    { src: "/images/opt/images2.webp", srcMobile: "/images/opt/images2-m.webp", alt: "Düğün görseli 2", layout: 'wide' as const, overlap: 'none' as const },
   ];
 
   const stats = [
@@ -139,24 +159,27 @@ const Home: React.FC = () => {
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
-            {/* Etimesgut Salon */}
-            <div className="group relative overflow-hidden rounded-lg border border-iso-border bg-white transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl">
-              <div className="aspect-[4/3] overflow-hidden">
+            {/* Eryaman Salon */}
+            <div className="reveal reveal-left group relative overflow-hidden rounded-lg border border-iso-border bg-white transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl">
+              <div className="aspect-[4/3] overflow-hidden slow-zoom">
                 <img
                   src="/images/opt/angel.webp"
-                  alt="Etimesgut Salon"
+                  srcSet="/images/opt/angel-m.webp 1200w, /images/opt/angel.webp 2560w"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  loading="lazy"
+                  alt="Eryaman Salon"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
               </div>
               <div className="p-6 lg:p-8">
                 <div className="flex items-center gap-2 mb-3">
                   <span className="w-2 h-2 bg-mint-400 rounded-sm"></span>
-                  <span className="text-xs font-iso font-medium uppercase tracking-wider text-gray-600">
-                    ETİMESGUT
+                  <span className="text-sm font-iso font-medium tracking-wider text-gray-600">
+                    Etimesgut
                   </span>
                 </div>
                 <h3 className="text-2xl lg:text-3xl font-display font-medium mb-3 text-gradient transition-all duration-300">
-                  Etimesgut
+                  ERYAMAN
                 </h3>
                 <p className="text-gray-600 mb-4">
                   Modern tasarımın güçlü çizgileriyle dikkat çeken ferah ve aydınlık salonlarımız,
@@ -164,31 +187,34 @@ const Home: React.FC = () => {
                 </p>
                 <div className="flex items-center justify-between border-t border-gray-100 pt-4 mt-auto">
                   <span className="text-sm font-iso text-gray-500">Maksimum Kapasite: 660 kişi</span>
-                  <IsoButton to="/etimesgut" size="sm" className="btn-ghost-gradient text-gradient font-bold">
+                  <IsoButton to="/eryaman" size="sm" className="btn-ghost-gradient text-gradient font-bold">
                     DETAYLAR
                   </IsoButton>
                 </div>
               </div>
             </div>
 
-            {/* Yenimahalle Salon */}
-            <div className="group relative overflow-hidden rounded-lg border border-iso-border bg-white transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl">
-              <div className="aspect-[4/3] overflow-hidden">
+            {/* Batıkent Salon */}
+            <div className="reveal reveal-right group relative overflow-hidden rounded-lg border border-iso-border bg-white transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl">
+              <div className="aspect-[4/3] overflow-hidden slow-zoom">
                 <img
                   src="/images/galeri/yenimahalle-kapak-b.webp"
-                  alt="Yenimahalle Salon"
+                  srcSet="/images/galeri/yenimahalle-kapak-m.webp 1200w, /images/galeri/yenimahalle-kapak-b.webp 2560w"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  loading="lazy"
+                  alt="Batıkent Salon"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
               </div>
               <div className="p-6 lg:p-8">
                 <div className="flex items-center gap-2 mb-3">
                   <span className="w-2 h-2 bg-mint-400 rounded-sm"></span>
-                  <span className="text-xs font-iso font-medium uppercase tracking-wider text-gray-600">
-                    YENİMAHALLE
+                  <span className="text-sm font-iso font-medium tracking-wider text-gray-600">
+                    Yenimahalle
                   </span>
                 </div>
                 <h3 className="text-2xl lg:text-3xl font-display font-medium mb-3 text-gradient transition-all duration-300">
-                  Yenimahalle
+                  BATIKENT
                 </h3>
                 <p className="text-gray-600 mb-4">
                   Modern, antik ve bohem tarzların bir araya geldiği konseptlerimiz ile
@@ -196,7 +222,7 @@ const Home: React.FC = () => {
                 </p>
                 <div className="flex items-center justify-between border-t border-gray-100 pt-4 mt-auto">
                   <span className="text-sm font-iso text-gray-500">Maksimum Kapasite: 850 kişi</span>
-                  <IsoButton to="/yenimahalle" size="sm" className="btn-ghost-gradient text-gradient font-bold">
+                  <IsoButton to="/batikent" size="sm" className="btn-ghost-gradient text-gradient font-bold">
                     DETAYLAR
                   </IsoButton>
                 </div>
@@ -318,8 +344,8 @@ const Home: React.FC = () => {
               </p>
               <div className="flex flex-col gap-3">
                 {[
-                  { sube: 'Etimesgut Şubesi', kullanici: '@rose_weddinghall', link: 'https://www.instagram.com/rose_weddinghall' },
-                  { sube: 'Yenimahalle Şubesi', kullanici: '@roseweddinghall_ivedik', link: 'https://www.instagram.com/roseweddinghall_ivedik/' },
+                  { sube: 'Eryaman Şubesi', kullanici: '@rose_weddinghall', link: 'https://www.instagram.com/rose_weddinghall' },
+                  { sube: 'Batıkent Şubesi', kullanici: '@roseweddinghall_ivedik', link: 'https://www.instagram.com/roseweddinghall_ivedik/' },
                 ].map((hesap) => (
                   <a
                     key={hesap.link}

@@ -3,9 +3,12 @@ import OptimizedImage from './OptimizedImage';
 
 interface Slide {
   image: string;
+  imageMobile?: string; // Telefonda yüklenecek küçük sürüm
   title: string;
   subtitle?: string;
   alt?: string;
+  // Yazının konumu: varsayılan sağ üst
+  position?: 'top-right' | 'top-left' | 'bottom-left';
 }
 
 interface HeroSliderProps {
@@ -26,18 +29,20 @@ const HeroSlider: React.FC<HeroSliderProps> = ({
     if (slides.length === 0) return;
 
     // Sadece ilk 2 görseli hemen preload et
-    slides.slice(0, 2).forEach((slide, index) => {
+    const kucukEkran = window.innerWidth < 1024;
+    slides.slice(0, 2).forEach((slide) => {
+      const kaynak = kucukEkran && slide.imageMobile ? slide.imageMobile : slide.image;
       const link = document.createElement('link');
       link.rel = 'preload';
       link.as = 'image';
-      link.href = slide.image;
+      link.href = kaynak;
       if ('fetchPriority' in link) {
         (link as any).fetchPriority = 'high';
       }
       document.head.appendChild(link);
 
       const img = new Image();
-      img.src = slide.image;
+      img.src = kaynak;
       if ('fetchPriority' in img) {
         (img as any).fetchPriority = 'high';
       }
@@ -53,7 +58,8 @@ const HeroSlider: React.FC<HeroSliderProps> = ({
     const nextSlideIndex = (currentSlide + 1) % slides.length;
     if (!preloadedSlides.has(nextSlideIndex)) {
       const img = new Image();
-      img.src = slides[nextSlideIndex].image;
+      const sonraki = slides[nextSlideIndex];
+      img.src = window.innerWidth < 1024 && sonraki.imageMobile ? sonraki.imageMobile : sonraki.image;
       setPreloadedSlides((prev) => {
         const newSet = new Set(Array.from(prev));
         newSet.add(nextSlideIndex);
@@ -104,8 +110,10 @@ const HeroSlider: React.FC<HeroSliderProps> = ({
           {/* Background Image */}
           <OptimizedImage
             src={slide.image}
+            srcSet={slide.imageMobile ? `${slide.imageMobile} 1200w, ${slide.image} 2560w` : undefined}
+            sizes="(max-width: 1024px) 100vw, 50vw"
             alt={slide.alt || slide.title}
-            className="absolute inset-0 w-full h-full z-0"
+            className={`absolute inset-0 w-full h-full z-0 ${index === currentSlide ? 'ken-burns' : ''}`}
             objectFit="cover"
             priority={true}
             loading="eager"
@@ -115,22 +123,40 @@ const HeroSlider: React.FC<HeroSliderProps> = ({
             }}
           />
 
-          {/* Subtle overlay */}
+          {/* Yazının okunması için konuma göre karartma */}
           <div
             className="absolute inset-0 pointer-events-none z-[1]"
             style={{
-              background: 'linear-gradient(to top, rgba(0,0,0,0.4) 0%, transparent 50%)',
+              background:
+                slide.title && slide.position === 'bottom-left'
+                  ? 'linear-gradient(to top, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.3) 32%, transparent 60%)'
+                  : slide.title && slide.position === 'top-right'
+                  ? 'linear-gradient(200deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.15) 35%, transparent 55%), linear-gradient(to top, rgba(0,0,0,0.3) 0%, transparent 40%)'
+                  : slide.title && slide.position === 'top-left'
+                  ? 'linear-gradient(160deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 35%, transparent 55%), linear-gradient(to top, rgba(0,0,0,0.3) 0%, transparent 40%)'
+                  : 'linear-gradient(to top, rgba(0,0,0,0.4) 0%, transparent 50%)',
             }}
           ></div>
 
           {/* Slide Content */}
           {slide.title && (
-            <div className="absolute top-8 left-8 right-8 z-[2] text-right">
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-medium text-white mb-1">
+            <div
+              className={`absolute z-[2] ${
+                slide.position === 'bottom-left'
+                  ? 'bottom-14 left-6 sm:left-8 right-20 text-left'
+                  : slide.position === 'top-left'
+                  ? 'top-6 sm:top-8 left-6 sm:left-8 right-20 text-left'
+                  : slide.position === 'top-right'
+                  ? 'top-6 sm:top-8 right-4 sm:right-8 max-w-[40%] lg:max-w-[36%] text-right'
+                  : 'top-8 left-8 right-8 text-right'
+              }`}
+              style={{ textShadow: '0 2px 12px rgba(0,0,0,0.45)' }}
+            >
+              <h2 className={`${slide.position ? 'text-xl' : 'text-2xl'} sm:text-3xl lg:text-4xl font-display font-medium text-white mb-1 leading-tight`}>
                 {slide.title}
               </h2>
               {slide.subtitle && (
-                <p className="text-lg font-iso text-white/80">
+                <p className={`${slide.position ? 'text-sm' : 'text-lg'} sm:text-lg font-iso text-white/90`}>
                   {slide.subtitle}
                 </p>
               )}

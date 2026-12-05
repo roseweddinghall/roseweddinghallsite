@@ -11,26 +11,38 @@
 
 # Eski şube adresleri -> yeni adresler (kalıcı 301, SEO değeri aktarılır)
 [[redirects]]
-  from = "/eryaman"
-  to = "/etimesgut"
+  from = "/etimesgut"
+  to = "/eryaman"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/eryaman/*"
-  to = "/etimesgut"
+  from = "/etimesgut/*"
+  to = "/eryaman"
   status = 301
   force = true
 
 [[redirects]]
   from = "/ivedik"
-  to = "/yenimahalle"
+  to = "/batikent"
   status = 301
   force = true
 
 [[redirects]]
   from = "/ivedik/*"
-  to = "/yenimahalle"
+  to = "/batikent"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/yenimahalle"
+  to = "/batikent"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/yenimahalle/*"
+  to = "/batikent"
   status = 301
   force = true
 

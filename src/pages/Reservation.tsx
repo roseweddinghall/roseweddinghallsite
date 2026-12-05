@@ -179,8 +179,8 @@ Bu rezervasyon talebi Rose Wedding Hall web sitesinden gönderilmiştir.
                       className={inputClasses}
                     >
                       <option value="">Şube Seçiniz</option>
-                      <option value="eryaman">Etimesgut Şubesi</option>
-                      <option value="ivedik">Yenimahalle Şubesi</option>
+                      <option value="eryaman">Eryaman Şubesi</option>
+                      <option value="ivedik">Batıkent Şubesi</option>
                     </select>
                   </div>
                   <div>
@@ -266,13 +266,13 @@ Bu rezervasyon talebi Rose Wedding Hall web sitesinden gönderilmiştir.
             </h3>
             <div className="grid md:grid-cols-2 gap-6 text-center">
               <div>
-                <p className="text-gray-900 font-medium mb-1">Etimesgut Şubesi</p>
+                <p className="text-gray-900 font-medium mb-1">Eryaman Şubesi</p>
                 <a href="tel:+905386223050" className="text-gray-600 hover:text-gray-900 transition-colors">
                   +90 538 622 30 50
                 </a>
               </div>
               <div>
-                <p className="text-gray-900 font-medium mb-1">Yenimahalle Şubesi</p>
+                <p className="text-gray-900 font-medium mb-1">Batıkent Şubesi</p>
                 <a href="tel:+905466242595" className="text-gray-600 hover:text-gray-900 transition-colors">
                   +90 546 624 25 95
                 </a>

@@ -1,5 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect } from 'react';
 import OptimizedImage from './OptimizedImage';
+import useReveal from '../hooks/useReveal';
 
 interface GalleryImage {
   src: string;
@@ -7,6 +8,7 @@ interface GalleryImage {
   layout?: 'small' | 'medium' | 'large' | 'wide' | 'tall';
   overlap?: 'none' | 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
   rotation?: number;
+  srcMobile?: string; // Telefonda yüklenecek küçük sürüm
 }
 
 interface CreativeGalleryProps {
@@ -14,60 +16,27 @@ interface CreativeGalleryProps {
 }
 
 const CreativeGallery: React.FC<CreativeGalleryProps> = ({ images }) => {
-  // İlk 6 görseli hemen görünür yap (bant genişliğini korumak için azaltıldı)
-  const [visibleImages, setVisibleImages] = useState<Set<number>>(
-    new Set(images.slice(0, 6).map((_, i) => i))
-  );
-  const imageRefs = useRef<(HTMLDivElement | null)[]>([]);
-
   // Sadece ilk 3 görseli preload et
   useEffect(() => {
-    images.slice(0, 3).forEach((image, index) => {
+    const kucukEkran = window.innerWidth < 768;
+    images.slice(0, 3).forEach((image) => {
+      const kaynak = kucukEkran && image.srcMobile ? image.srcMobile : image.src;
       const link = document.createElement('link');
       link.rel = 'preload';
       link.as = 'image';
-      link.href = image.src;
+      link.href = kaynak;
       if ('fetchPriority' in link) {
         (link as any).fetchPriority = 'high';
       }
       document.head.appendChild(link);
 
       const img = new Image();
-      img.src = image.src;
+      img.src = kaynak;
       if ('fetchPriority' in img) {
         (img as any).fetchPriority = 'high';
       }
       img.decode().catch(() => { });
     });
-  }, [images]);
-
-  useEffect(() => {
-    const observers: IntersectionObserver[] = [];
-
-    imageRefs.current.forEach((ref, index) => {
-      if (!ref) return;
-      // İlk 6 görsel zaten görünür (yukarıdaki başlangıç değeri), observer'a gerek yok
-      if (index < 6) return;
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              setVisibleImages((prev) => new Set([...Array.from(prev), index]));
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.01, rootMargin: '300px 0px' } // Daha erken yükleme
-      );
-
-      observer.observe(ref);
-      observers.push(observer);
-    });
-
-    return () => {
-      observers.forEach((obs) => obs.disconnect());
-    };
   }, [images]);
 
   const getLayoutClasses = (layout: string = 'small', index: number): string => {
@@ -143,67 +112,68 @@ const CreativeGallery: React.FC<CreativeGalleryProps> = ({ images }) => {
           gridAutoRows: 'minmax(200px, auto)',
         }}
       >
-        {images.map((image, index) => {
-          const isVisible = visibleImages.has(index);
-          const rotation = getRotation(image.rotation, index);
-          const overlapStyle = getOverlapStyle(image.overlap, index);
-          const layoutClasses = getLayoutClasses(image.layout, index);
-          const aspectRatio = getAspectRatio(image.layout);
+        {images.map((image, index) => (
+          <GalleryItem
+            key={index}
+            image={image}
+            index={index}
+            layoutClasses={getLayoutClasses(image.layout, index)}
+            aspectRatio={getAspectRatio(image.layout)}
+            rotation={getRotation(image.rotation, index)}
+            overlapStyle={getOverlapStyle(image.overlap, index)}
+          />
+        ))}
+      </div>
+    </div>
+  );
+};
 
-          return (
-            <div
-              key={index}
-              ref={(el) => {
-                imageRefs.current[index] = el;
-              }}
-              className={`${layoutClasses} ${aspectRatio}`}
-              style={{
-                transform: isVisible
-                  ? `translateY(0) rotate(${rotation}deg)`
-                  : `translateY(40px) rotate(${rotation}deg)`,
-                opacity: isVisible ? 1 : 0,
-                transition: `transform 0.8s cubic-bezier(0.4, 0, 0.2, 1) ${index * 0.05}s, opacity 0.8s ease-out ${index * 0.05}s`,
-                ...overlapStyle,
-              }}
-            >
-              <div
-                className="relative w-full h-full rounded-2xl overflow-hidden transition-all duration-700 bg-white"
-                style={{
-                  boxShadow: '0 10px 30px -5px rgba(164, 88, 90, 0.2), 0 8px 10px -6px rgba(164, 88, 90, 0.1)',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.boxShadow = '0 25px 50px -12px rgba(164, 88, 90, 0.3), 0 12px 20px -8px rgba(164, 88, 90, 0.2)';
-                  e.currentTarget.style.transform = 'translateY(-5px)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.boxShadow = '0 10px 30px -5px rgba(164, 88, 90, 0.2), 0 8px 10px -6px rgba(164, 88, 90, 0.1)';
-                  e.currentTarget.style.transform = 'translateY(0)';
-                }}
-              >
-                <OptimizedImage
-                  src={image.src}
-                  alt={image.alt}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  objectFit="cover"
-                  loading={index < 7 ? 'eager' : 'lazy'}
-                  priority={index < 3}
-                  placeholder="empty"
-                />
-                {/* Isomorphic Labs tarzı yumuşak gradient overlay - soluk geçiş */}
-                <div
-                  className="absolute inset-0 pointer-events-none"
-                  style={{
-                    background: 'radial-gradient(circle at 50% 50%, rgba(164, 88, 90, 0.08) 0%, transparent 60%)',
-                  }}
-                ></div>
-                {/* Alt kısımda soluk fade */}
-                <div className="absolute inset-0 bg-gradient-to-t from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
-                {/* Kenarlarda soluk glow */}
-                <div className="absolute inset-0 ring-1 ring-primary/5 group-hover:ring-primary/20 transition-all duration-700 rounded-3xl"></div>
-              </div>
-            </div>
-          );
-        })}
+interface GalleryItemProps {
+  image: GalleryImage;
+  index: number;
+  layoutClasses: string;
+  aspectRatio: string;
+  rotation: number;
+  overlapStyle: React.CSSProperties;
+}
+
+const GalleryItem: React.FC<GalleryItemProps> = ({ image, index, layoutClasses, aspectRatio, rotation, overlapStyle }) => {
+  const ref = useReveal<HTMLDivElement>(0.12);
+  // Telefonda sırayla soldan / sağdan kayarak gelir, geniş görseller aşağıdan yükselir
+  const yon = image.layout === 'wide' ? 'reveal-up' : index % 2 === 0 ? 'reveal-left' : 'reveal-right';
+
+  return (
+    <div
+      ref={ref}
+      className={`${layoutClasses} ${aspectRatio} reveal ${yon}`}
+      style={{ transitionDelay: `${(index % 3) * 0.08}s`, ...overlapStyle }}
+    >
+      <div
+        className="relative w-full h-full rounded-2xl overflow-hidden transition-all duration-700 bg-white hover:-translate-y-1"
+        style={{
+          transform: rotation ? `rotate(${rotation}deg)` : undefined,
+          boxShadow: '0 10px 30px -5px rgba(164, 88, 90, 0.2), 0 8px 10px -6px rgba(164, 88, 90, 0.1)',
+        }}
+      >
+        <div className="w-full h-full slow-zoom">
+          <OptimizedImage
+            src={image.src}
+            srcSet={image.srcMobile ? `${image.srcMobile} 1200w, ${image.src} 2560w` : undefined}
+            sizes={image.layout === 'wide' ? '(max-width: 768px) 100vw, 50vw' : '(max-width: 768px) 100vw, 33vw'}
+            alt={image.alt}
+            className="w-full h-full object-cover"
+            objectFit="cover"
+            loading={index < 3 ? 'eager' : 'lazy'}
+            placeholder="empty"
+          />
+        </div>
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: 'radial-gradient(circle at 50% 50%, rgba(164, 88, 90, 0.08) 0%, transparent 60%)',
+          }}
+        ></div>
+        <div className="absolute inset-0 ring-1 ring-primary/5 group-hover:ring-primary/20 transition-all duration-700 rounded-3xl pointer-events-none"></div>
       </div>
     </div>
   );

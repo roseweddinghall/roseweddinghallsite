@@ -21,9 +21,9 @@ const Footer: React.FC = () => {
           <div className="lg:col-span-2 text-center">
             <Link to="/" className="inline-block mb-6">
               <img
-                src="/logo.png.png"
+                src="/logo-footer.png"
                 alt="Rose Wedding Hall"
-                className="h-32 w-auto object-contain opacity-90 scale-125"
+                className="h-28 md:h-36 w-auto object-contain"
               />
             </Link>
             <p className="text-gray-600 font-iso text-sm leading-relaxed max-w-md mx-auto mt-4">
@@ -58,7 +58,7 @@ const Footer: React.FC = () => {
             </h3>
             <div className="space-y-6">
               <div>
-                <p className="text-gray-900 font-iso text-sm font-medium mb-2">Etimesgut Şubesi</p>
+                <p className="text-gray-900 font-iso text-sm font-medium mb-2">Eryaman Şubesi</p>
                 <p className="text-gray-600 font-iso text-sm leading-relaxed">
                   Yeşilova, 4016. Cad. B Blok No:2/2/13<br />
                   06796 Etimesgut/Ankara
@@ -66,7 +66,7 @@ const Footer: React.FC = () => {
                 <p className="text-gray-500 font-iso text-sm mt-2">+90 538 622 30 50</p>
               </div>
               <div>
-                <p className="text-gray-900 font-iso text-sm font-medium mb-2">Yenimahalle Şubesi</p>
+                <p className="text-gray-900 font-iso text-sm font-medium mb-2">Batıkent Şubesi</p>
                 <p className="text-gray-600 font-iso text-sm leading-relaxed">
                   İvedik OSB, 1439. Sk. No: 1<br />
                   İç Kapı: 121, 06378 Yenimahalle/Ankara
@@ -83,7 +83,7 @@ const Footer: React.FC = () => {
         <div className="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-gray-500 font-iso text-xs">
-              © 2025 Rose Wedding Hall. Tüm hakları saklıdır.
+              © 2027 Rose Wedding Hall. Tüm hakları saklıdır.
             </p>
             <div className="flex items-center gap-4">
               <a
@@ -91,7 +91,7 @@ const Footer: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-400 hover:text-gray-900 transition-colors duration-200"
-                aria-label="Instagram - Etimesgut Şubesi"
+                aria-label="Instagram - Eryaman Şubesi"
               >
                 <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
@@ -102,7 +102,7 @@ const Footer: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-400 hover:text-gray-900 transition-colors duration-200"
-                aria-label="Instagram - Yenimahalle Şubesi"
+                aria-label="Instagram - Batıkent Şubesi"
               >
                 <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />

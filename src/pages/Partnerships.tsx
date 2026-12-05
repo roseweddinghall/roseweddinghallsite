@@ -31,7 +31,7 @@ const Partnerships: React.FC = () => {
       id: 9,
       name: "Batuhan Ağca",
       category: "Fotoğraf / Video",
-      description: "Yenimahalle Şubemizin anlaşmalı fotoğrafçısı. Salondaki coşkudan dış çekimin büyüleyici atmosferine kadar; en mutlu gününüzü sinematik düğün klipleri ve eşsiz karelerle ölümsüzleştiren profesyonel bir bakış.",
+      description: "Batıkent Şubemizin anlaşmalı fotoğrafçısı. Salondaki coşkudan dış çekimin büyüleyici atmosferine kadar; en mutlu gününüzü sinematik düğün klipleri ve eşsiz karelerle ölümsüzleştiren profesyonel bir bakış.",
       phone: "0545 761 60 96",
       website: "",
       instagram: "@batuhanagcaphotographer",
@@ -68,6 +68,15 @@ const Partnerships: React.FC = () => {
       logo: "/images/partners/dinaorganizasyon.jpg"
     },
     {
+      id: 13,
+      name: "Doramore Design",
+      category: "Hediyelik",
+      description: "Nişan, kına, nikah ve düğün gibi özel günleriniz için kişiye özel, özenle tasarlanmış hediyelikler... Sevdiklerinize o günün mutluluğunu her baktıklarında hatırlatacak, unutulmaz hatıralar bırakın.",
+      website: "",
+      instagram: "@doramoreventdesigns",
+      logo: "/images/partners/doramore.jpg"
+    },
+    {
       id: 1,
       name: "Duygu Gelinlik",
       category: "Gelinlik",
@@ -94,13 +103,23 @@ const Partnerships: React.FC = () => {
       phone: "0 532 450 14 84",
       website: "https://www.flexakademi.com",
       instagram: "@flexakademi",
-      logo: "images/partners/flexakademi.jpg"
+      logo: "/images/partners/flexakademi.jpg"
+    },
+    {
+      id: 14,
+      name: "Hair Make Up Nur",
+      category: "Saç / Makyaj",
+      description: "Modern dokunuşları uzman ellerle buluşturan gelin saçı ve makyajı... Doğal güzelliğinizi ön plana çıkaran, gün boyu kusursuz kalan tasarımlarla en özel gününüzde kendinizi gerçek bir prenses gibi hissedin.",
+      phone: "0 530 051 04 06",
+      website: "",
+      instagram: "@hairmakeupnurr",
+      logo: "/images/partners/hairmakeupnur.jpg"
     },
     {
       id: 12,
       name: "Move Medya",
       category: "Fotoğraf / Video",
-      description: "Etimesgut Şubemizin anlaşmalı fotoğrafçısı. Salonumuzun seçkin ambiyansında gerçekleşen davetlerde, her detayı incelikle işleyen, yüksek görüntü kalitesi ve estetik bir dille kurgulanmış görsel bir şölen. En özel anların, hassasiyet ve ustalıkla ebedi birer sanat eserine dönüştüğü, Move Medya kalitesiyle sunulan prestijli bir hizmet.",
+      description: "Eryaman Şubemizin anlaşmalı fotoğrafçısı. Salonumuzun seçkin ambiyansında gerçekleşen davetlerde, her detayı incelikle işleyen, yüksek görüntü kalitesi ve estetik bir dille kurgulanmış görsel bir şölen. En özel anların, hassasiyet ve ustalıkla ebedi birer sanat eserine dönüştüğü, Move Medya kalitesiyle sunulan prestijli bir hizmet.",
       phone: "0542 359 93 43",
       website: "",
       instagram: "@move.medya",
@@ -115,16 +134,6 @@ const Partnerships: React.FC = () => {
       website: "",
       instagram: "@seydacakir.gelinlik",
       logo: "/images/partners/seydacakir.jpg.jpg"
-    },
-    {
-      id: 7,
-      name: "Şüheda Karataş",
-      category: "Türban Tasarım / Makyaj",
-      description: "Gelinliğinizin detaylarıyla bütünleşen modern türban tasarımları ve yüz hatlarınızı kusursuzca ortaya çıkaran kalıcı makyaj uygulamalarıyla zarafetinizi taçlandırın.",
-      phone: "0539 742 24 12",
-      website: "",
-      instagram: "@suhedaakaratas",
-      logo: "/images/partners/suhedaakaratas.jpg.jpeg"
     }
   ];
 

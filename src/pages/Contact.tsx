@@ -5,7 +5,7 @@ const Contact: React.FC = () => {
   const branches = [
     {
       id: 1,
-      name: "Etimesgut Şubesi",
+      name: "Eryaman Şubesi",
       address: "Yeşilova, 4016. Cad. B Blok No:2/2/13",
       city: "06796 Etimesgut/Ankara",
       phone: "+90 538 622 30 50",
@@ -14,7 +14,7 @@ const Contact: React.FC = () => {
     },
     {
       id: 2,
-      name: "Yenimahalle Şubesi",
+      name: "Batıkent Şubesi",
       address: "İvedik OSB, 1439. Sk. No: 1 İç Kapı: 121",
       city: "06378 Yenimahalle/Ankara",
       phone: "+90 553 394 92 00",
