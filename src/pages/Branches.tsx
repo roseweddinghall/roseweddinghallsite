@@ -10,7 +10,7 @@ const Branches: React.FC = () => {
       phone: "+90 538 622 30 50",
       email: "roseweddinghall06@gmail.com",
       capacity: "200 kişi / 660 kişilik iki farklı konsept salon",
-      features: ["Kına / Nişan Salonu", "Kolonsuz Mimari", "Açık / Kapalı Otopark", "Gelişmiş İklimlendirme Sistemi"],
+      features: ["Kına / Nişan Salonu", "Kolonsuz Mimari", "5.5 Metre Tavan Yüksekliği", "Teras Alanı", "Açık / Kapalı Otopark", "Gelişmiş İklimlendirme Sistemi"],
       link: "/eryaman",
       mapSrc: "https://www.google.com/maps?q=Rose+Wedding+Hall+Etimesgut&output=embed&zoom=17"
     },
