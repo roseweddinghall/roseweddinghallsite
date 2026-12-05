@@ -1,5 +1,6 @@
 import React from 'react';
 import IsoButton from '../components/IsoButton';
+import { WhatsAppIcon, whatsappLink } from '../components/WhatsAppButton';
 
 const Contact: React.FC = () => {
   const branches = [
@@ -98,7 +99,17 @@ const Contact: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="mt-6">
+                  <div className="mt-6 flex flex-wrap items-center gap-3">
+                    <a
+                      href={whatsappLink(branch.phone)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#25D366] text-white text-sm font-semibold tracking-wide shadow-sm hover:bg-[#1ebe5b] hover:shadow-md transition-all duration-300"
+                      aria-label={`${branch.name} WhatsApp`}
+                    >
+                      <WhatsAppIcon className="w-5 h-5" />
+                      WHATSAPP'TAN YAZIN
+                    </a>
                     <IsoButton to="/rezervasyon" size="sm" className="btn-white-gradient text-gradient">
                       RANDEVU AL
                     </IsoButton>
