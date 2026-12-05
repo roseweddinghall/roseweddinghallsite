@@ -165,7 +165,10 @@ const Reviews: React.FC = () => {
         });
 
         const allReviews = await Promise.all(reviewPromises);
-        const mergedReviews = allReviews.flat();
+        const gizlenenler = ['Kerime Yağmur', 'Melek Şahin'];
+        const mergedReviews = allReviews
+          .flat()
+          .filter((r) => !gizlenenler.some((ad) => r.name.toLowerCase().startsWith(ad.toLocaleLowerCase('tr'))));
 
         // Tarihe göre sırala (en yeni önce)
         mergedReviews.sort((a, b) => {
@@ -190,15 +193,6 @@ const Reviews: React.FC = () => {
           setReviews(firstSix);
         }
 
-        // İstatistikleri güncelle
-        if (mergedReviews.length > 0) {
-          const avgRating = mergedReviews.reduce((sum, r) => sum + r.rating, 0) / mergedReviews.length;
-          setStats(prev => ({
-            ...prev,
-            rating: Number(avgRating.toFixed(1)),
-            reviews: mergedReviews.length
-          }));
-        }
       } catch (err) {
         console.error('Yorumlar çekilirken hata oluştu:', err);
         setError('Yorumlar yüklenirken bir hata oluştu. Lütfen daha sonra tekrar deneyin.');
@@ -247,9 +241,9 @@ const Reviews: React.FC = () => {
 
             setStats({
               rating: Number((4.6 * progress).toFixed(1)),
-              reviews: Math.floor(250 * progress),
+              reviews: Math.floor(800 * progress),
               satisfaction: Math.floor(92 * progress),
-              weddings: Math.floor(300 * progress)
+              weddings: Math.floor(450 * progress)
             });
 
             if (currentStep >= steps) {
@@ -259,9 +253,9 @@ const Reviews: React.FC = () => {
               }
               setStats({
                 rating: 4.6,
-                reviews: 250,
+                reviews: 800,
                 satisfaction: 92,
-                weddings: 300
+                weddings: 450
               });
             }
           }, interval);
@@ -304,24 +298,6 @@ const Reviews: React.FC = () => {
       comment:
         "18 Temmuz'da kınamızı Rose Wedding Hall'de yaptık. Özellikle belirtmek isterim ki Esra Hanım'ın ilgi alakası, her an her konuda yanımızda olması bizim için harika bir gece olmasını sağladı. Bir kez daha olsa yine Rose Wedding Hall'i tercih ederdik. Bize bu güzel geceyi yaşatan tüm ekibe teşekkür ediyoruz. İkramlar, gelin odamız, mekanın muazzam atmosferi, dekorasyonu; her bir detayıyla misafirlerimizden harika geri dönüşler aldık, mutlaka tavsiye ediyorum.",
       avatar: "B"
-    },
-    {
-      id: 4,
-      name: "Kerime Yağmur Ç.",
-      rating: 5,
-      date: "5 ay önce",
-      comment:
-        "20 Haziran kına, 22 Haziran düğünüm oldu. Kemal Bey ve düğün nedimem olan Esra Hanım'a ne kadar teşekkür etsem azdır. O kadar ilgililerdi ki hiç yalnız hissetmedim. Terlediğimde, susadığımda ben söylemeden hemen çözdüler. Her konuda yeterli bilgilendirme yaptılar. Kına organizasyonundan Sevda Hanım, Kemal Bey ve üzerimde en çok emeği geçen nedimem Esra Hanım; her anlamda herkese çok teşekkür ederim. Kesinlikle tavsiye ediyorum, gözünüz kapalı güvenebilirsiniz. Fotoğraf çekiminden taze ikramlıklara, düğün orkestrası şefi Musa Bey'den garsonlara kadar herkes gözümün içine bakıyorlardı. Hepinizin tekrar emeğine sağlık; tekrar düğün yapsam yine size gelirdim, düğün yapacak herkese de gönülden tavsiye ediyorum.",
-      avatar: "K"
-    },
-    {
-      id: 2,
-      name: "Melek Şahin",
-      rating: 5,
-      date: "1 ay önce",
-      comment:
-        "05.09.2025 tarihindeki kınam için tutmuştuk. Her şey çok çok güzeldi; bizimle ilgilenmeleri, misafirlerimizle ilgilenmeleri, salonun görseli, efektleri, ambiyansı, ışıkları her şekliyle güzeldi. Bir gelin için bu günler tektir, özeldir; pişman oldum, eksik oldu dediğim hiçbir şey olmadı, çok içime sindi. Emeğiniz, ilgi alakanız için tekrar çok teşekkür ederim. Bir daha olsa bir daha sizinle, organizasyon ekibinizle çalışırım; hepinize ayrı ayrı çok teşekkür ederim.",
-      avatar: "M"
     },
     {
       id: 5,
@@ -469,8 +445,6 @@ const Reviews: React.FC = () => {
                             {review.branch && (
                               <p className="text-[10px] text-primary font-bold uppercase tracking-widest">{review.branch}</p>
                             )}
-                            <span className="w-1 h-1 bg-gray-200 rounded-full"></span>
-                            <p className="text-[10px] text-gray-400 uppercase tracking-widest">{review.date}</p>
                           </div>
                         </div>
                       </div>
@@ -494,28 +468,38 @@ const Reviews: React.FC = () => {
             Daha Fazla Yorum Görün
           </h2>
           <p className="text-lg text-gray-500 mb-12 max-w-2xl mx-auto leading-relaxed">
-            Google'ın şeffaf ve gerçek kullanıcı deneyimleriyle tüm yorumlarımızı inceleyin,
+            Google'ın şeffaf ve gerçek kullanıcı deneyimleriyle şubelerimizin tüm yorumlarını inceleyin,
             mutluluğumuza ortak olan yüzlerce çiftin hikayesini keşfedin.
           </p>
 
-          <div className="relative inline-block group">
-            <div className="absolute -inset-1 bg-gradient-to-r from-[#a4585a] to-[#f6b0b0] rounded-full blur opacity-40 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
-            <a
-              href="https://share.google/gFFiCt1KwUuGM2kRo"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="relative flex items-center bg-white text-gray-900 px-10 py-5 rounded-full font-display font-medium text-lg hover:text-[#a4585a] transition-all duration-300 transform"
-            >
-              <div className="mr-4 p-2 bg-gray-50 rounded-full group-hover:bg-rose-50 transition-colors">
-                <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
-                  <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />
-                  <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05" />
-                  <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" />
-                </svg>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+            {[
+              { sube: 'Etimesgut Şubesi', link: 'https://share.google/1aTMFLenpJQSdLjVH' },
+              { sube: 'Yenimahalle Şubesi', link: 'https://share.google/vXuUxq3TyAUeJPSpZ' },
+            ].map((s) => (
+              <div key={s.link} className="relative inline-block group">
+                <div className="absolute -inset-1 bg-gradient-to-r from-[#a4585a] to-[#f6b0b0] rounded-full blur opacity-40 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
+                <a
+                  href={s.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="relative flex items-center bg-white text-gray-900 pl-4 pr-8 py-4 rounded-full font-display font-medium hover:text-[#a4585a] transition-all duration-300"
+                >
+                  <div className="mr-4 p-2 bg-gray-50 rounded-full group-hover:bg-rose-50 transition-colors">
+                    <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
+                      <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />
+                      <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05" />
+                      <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" />
+                    </svg>
+                  </div>
+                  <span className="flex flex-col items-start leading-tight">
+                    <span className="text-lg">{s.sube}</span>
+                    <span className="text-xs text-gray-500 font-iso">Google yorumlarını gör</span>
+                  </span>
+                </a>
               </div>
-              Google'da Tüm Yorumları Gör
-            </a>
+            ))}
           </div>
         </div>
       </section>
