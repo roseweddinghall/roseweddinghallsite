@@ -51,13 +51,15 @@ const Home: React.FC = () => {
     },
     {
       image: "/images/galeri/slider2-b.webp",
-      title: "",
-      alt: "Profesyonel ekibimiz"
+      title: "Unutulmaz Anların Mimarı",
+      subtitle: "Profesyonel Ekibimiz",
+      position: "top-right" as const
     },
     {
       image: "/images/opt/hero-slide-3.webp",
-      title: "",
-      alt: "Modern salonlarımız"
+      title: "Farklı Konseptler",
+      subtitle: "Farklı Salonlar",
+      position: "bottom-left" as const
     }
   ];
 
@@ -151,12 +153,12 @@ const Home: React.FC = () => {
               <div className="p-6 lg:p-8">
                 <div className="flex items-center gap-2 mb-3">
                   <span className="w-2 h-2 bg-mint-400 rounded-sm"></span>
-                  <span className="text-xs font-iso font-medium uppercase tracking-wider text-gray-600">
-                    ERYAMAN
+                  <span className="text-sm font-iso font-medium tracking-wider text-gray-600">
+                    Etimesgut
                   </span>
                 </div>
                 <h3 className="text-2xl lg:text-3xl font-display font-medium mb-3 text-gradient transition-all duration-300">
-                  Eryaman
+                  ERYAMAN
                 </h3>
                 <p className="text-gray-600 mb-4">
                   Modern tasarımın güçlü çizgileriyle dikkat çeken ferah ve aydınlık salonlarımız,
@@ -183,12 +185,12 @@ const Home: React.FC = () => {
               <div className="p-6 lg:p-8">
                 <div className="flex items-center gap-2 mb-3">
                   <span className="w-2 h-2 bg-mint-400 rounded-sm"></span>
-                  <span className="text-xs font-iso font-medium uppercase tracking-wider text-gray-600">
-                    BATIKENT
+                  <span className="text-sm font-iso font-medium tracking-wider text-gray-600">
+                    Yenimahalle
                   </span>
                 </div>
                 <h3 className="text-2xl lg:text-3xl font-display font-medium mb-3 text-gradient transition-all duration-300">
-                  Batıkent
+                  BATIKENT
                 </h3>
                 <p className="text-gray-600 mb-4">
                   Modern, antik ve bohem tarzların bir araya geldiği konseptlerimiz ile

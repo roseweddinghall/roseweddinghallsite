@@ -12,7 +12,7 @@ Yeni fotoğraflar bu dala, `orijinal-gorseller/` klasörüne yüklenir.
 - Fikirler: kaydırdıkça beliren animasyonlar, kaydırılabilir (swipe) galeri ve slider,
   mobilde öne çıkan "Hemen Ara / Randevu Al" alanı, şube kartlarında geçiş efektleri.
 
-## 3. Slider'a yazıları geri eklemek
+## 3. Slider yazıları (eklendi)
 - 2. ve 3. slaytta yazılar kaldırıldı, alan boş kaldı.
 - 2. slayttaki ışıklı "RWH" yazısıyla çakışmaması için yazıyı farklı konuma (ör. alt kısım) almak gerekebilir.
 - İlgili dosyalar: `src/pages/Home.tsx` (heroSlides), `src/components/HeroSlider.tsx`.
@@ -27,7 +27,7 @@ Yeni fotoğraflar bu dala, `orijinal-gorseller/` klasörüne yüklenir.
   listelenir ve şubenin e-postasına otomatik bildirim gider. Alternatif: Google Sheets'e kayıt.
 - İlgili dosya: `src/pages/Reservation.tsx`.
 
-## 6. Sağ altta WhatsApp butonu
+## 6. Sağ altta WhatsApp butonu (eklendi; şimdilik tek numara: 0538 622 30 50)
 - Tüm sayfalarda sabit duran WhatsApp butonu.
 - Karar verilecek: tek numara mı, yoksa tıklanınca şube seçimi (Eryaman / Batıkent) mi?
   - Eryaman: +90 538 622 30 50
