@@ -5,24 +5,24 @@ const Branches: React.FC = () => {
   const branches = [
     {
       id: 1,
-      name: "Etimesgut Şubesi",
+      name: "Eryaman Şubesi",
       address: "Yeşilova, 4016. Cad. B Blok No:2/2/13, 06796 Etimesgut/Ankara",
       phone: "+90 538 622 30 50",
       email: "roseweddinghall06@gmail.com",
       capacity: "200 kişi / 660 kişilik iki farklı konsept salon",
       features: ["Kına / Nişan Salonu", "Kolonsuz Mimari", "Açık / Kapalı Otopark", "Gelişmiş İklimlendirme Sistemi"],
-      link: "/etimesgut",
+      link: "/eryaman",
       mapSrc: "https://www.google.com/maps?q=Rose+Wedding+Hall+Etimesgut&output=embed&zoom=17"
     },
     {
       id: 2,
-      name: "Yenimahalle Şubesi",
+      name: "Batıkent Şubesi",
       address: "İvedik OSB, 1439. Sk. No: 1 İç Kapı: 121, 06378 Yenimahalle/Ankara",
       phone: "+90 553 394 92 00",
       email: "roseweddingivedik@gmail.com",
       capacity: "650 kişi / 850 kişilik iki farklı salon",
       features: ["Merdivenli Gelin Damat Girişi", "Kolonsuz Mimari", "7.5 Metre Tavan Yüksekliği", "Geniş Pist", "Geniş Teras Alanı", "Çocuk Oyun Alanı", "Gelişmiş İklimlendirme Sistemi"],
-      link: "/yenimahalle",
+      link: "/batikent",
       mapSrc: "https://www.google.com/maps?q=1439.+Sokak+Rose+Wedding+Hall+İvedik&output=embed&zoom=17"
     }
   ];

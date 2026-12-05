@@ -29,6 +29,6 @@ Yeni fotoğraflar bu dala, `orijinal-gorseller/` klasörüne yüklenir.
 
 ## 6. Sağ altta WhatsApp butonu
 - Tüm sayfalarda sabit duran WhatsApp butonu.
-- Karar verilecek: tek numara mı, yoksa tıklanınca şube seçimi (Etimesgut / Yenimahalle) mi?
-  - Etimesgut: +90 538 622 30 50
-  - Yenimahalle: +90 553 394 92 00
+- Karar verilecek: tek numara mı, yoksa tıklanınca şube seçimi (Eryaman / Batıkent) mi?
+  - Eryaman: +90 538 622 30 50
+  - Batıkent: +90 553 394 92 00

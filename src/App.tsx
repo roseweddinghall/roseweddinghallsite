@@ -6,8 +6,8 @@ import ScrollToTop from './components/ScrollToTop';
 import Home from './pages/Home';
 import About from './pages/About';
 import Branches from './pages/Branches';
-import Etimesgut from './pages/Etimesgut';
-import Yenimahalle from './pages/Yenimahalle';
+import Eryaman from './pages/Eryaman';
+import Batikent from './pages/Batikent';
 import Partnerships from './pages/Partnerships';
 import Contact from './pages/Contact';
 import Gallery from './pages/Gallery';
@@ -32,11 +32,12 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/hakkimizda" element={<About />} />
             <Route path="/subelerimiz" element={<Branches />} />
-            <Route path="/etimesgut" element={<Etimesgut />} />
-            <Route path="/yenimahalle" element={<Yenimahalle />} />
+            <Route path="/eryaman" element={<Eryaman />} />
+            <Route path="/batikent" element={<Batikent />} />
             {/* Eski adresler: kalıcı (301) yönlendirme netlify.toml'da; bu satırlar uygulama içi yedek */}
-            <Route path="/eryaman" element={<Navigate to="/etimesgut" replace />} />
-            <Route path="/ivedik" element={<Navigate to="/yenimahalle" replace />} />
+            <Route path="/etimesgut" element={<Navigate to="/eryaman" replace />} />
+            <Route path="/yenimahalle" element={<Navigate to="/batikent" replace />} />
+            <Route path="/ivedik" element={<Navigate to="/batikent" replace />} />
             <Route path="/galeri" element={<Gallery />} />
             <Route path="/rezervasyon" element={<Reservation />} />
             <Route path="/is-birlikleri" element={<Partnerships />} />

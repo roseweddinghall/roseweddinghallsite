@@ -139,12 +139,12 @@ const Home: React.FC = () => {
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
-            {/* Etimesgut Salon */}
+            {/* Eryaman Salon */}
             <div className="group relative overflow-hidden rounded-lg border border-iso-border bg-white transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl">
               <div className="aspect-[4/3] overflow-hidden">
                 <img
                   src="/images/opt/angel.webp"
-                  alt="Etimesgut Salon"
+                  alt="Eryaman Salon"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
               </div>
@@ -152,11 +152,11 @@ const Home: React.FC = () => {
                 <div className="flex items-center gap-2 mb-3">
                   <span className="w-2 h-2 bg-mint-400 rounded-sm"></span>
                   <span className="text-xs font-iso font-medium uppercase tracking-wider text-gray-600">
-                    ETİMESGUT
+                    ERYAMAN
                   </span>
                 </div>
                 <h3 className="text-2xl lg:text-3xl font-display font-medium mb-3 text-gradient transition-all duration-300">
-                  Etimesgut
+                  Eryaman
                 </h3>
                 <p className="text-gray-600 mb-4">
                   Modern tasarımın güçlü çizgileriyle dikkat çeken ferah ve aydınlık salonlarımız,
@@ -164,19 +164,19 @@ const Home: React.FC = () => {
                 </p>
                 <div className="flex items-center justify-between border-t border-gray-100 pt-4 mt-auto">
                   <span className="text-sm font-iso text-gray-500">Maksimum Kapasite: 660 kişi</span>
-                  <IsoButton to="/etimesgut" size="sm" className="btn-ghost-gradient text-gradient font-bold">
+                  <IsoButton to="/eryaman" size="sm" className="btn-ghost-gradient text-gradient font-bold">
                     DETAYLAR
                   </IsoButton>
                 </div>
               </div>
             </div>
 
-            {/* Yenimahalle Salon */}
+            {/* Batıkent Salon */}
             <div className="group relative overflow-hidden rounded-lg border border-iso-border bg-white transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl">
               <div className="aspect-[4/3] overflow-hidden">
                 <img
                   src="/images/galeri/yenimahalle-kapak-b.webp"
-                  alt="Yenimahalle Salon"
+                  alt="Batıkent Salon"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
               </div>
@@ -184,11 +184,11 @@ const Home: React.FC = () => {
                 <div className="flex items-center gap-2 mb-3">
                   <span className="w-2 h-2 bg-mint-400 rounded-sm"></span>
                   <span className="text-xs font-iso font-medium uppercase tracking-wider text-gray-600">
-                    YENİMAHALLE
+                    BATIKENT
                   </span>
                 </div>
                 <h3 className="text-2xl lg:text-3xl font-display font-medium mb-3 text-gradient transition-all duration-300">
-                  Yenimahalle
+                  Batıkent
                 </h3>
                 <p className="text-gray-600 mb-4">
                   Modern, antik ve bohem tarzların bir araya geldiği konseptlerimiz ile
@@ -196,7 +196,7 @@ const Home: React.FC = () => {
                 </p>
                 <div className="flex items-center justify-between border-t border-gray-100 pt-4 mt-auto">
                   <span className="text-sm font-iso text-gray-500">Maksimum Kapasite: 850 kişi</span>
-                  <IsoButton to="/yenimahalle" size="sm" className="btn-ghost-gradient text-gradient font-bold">
+                  <IsoButton to="/batikent" size="sm" className="btn-ghost-gradient text-gradient font-bold">
                     DETAYLAR
                   </IsoButton>
                 </div>
@@ -318,8 +318,8 @@ const Home: React.FC = () => {
               </p>
               <div className="flex flex-col gap-3">
                 {[
-                  { sube: 'Etimesgut Şubesi', kullanici: '@rose_weddinghall', link: 'https://www.instagram.com/rose_weddinghall' },
-                  { sube: 'Yenimahalle Şubesi', kullanici: '@roseweddinghall_ivedik', link: 'https://www.instagram.com/roseweddinghall_ivedik/' },
+                  { sube: 'Eryaman Şubesi', kullanici: '@rose_weddinghall', link: 'https://www.instagram.com/rose_weddinghall' },
+                  { sube: 'Batıkent Şubesi', kullanici: '@roseweddinghall_ivedik', link: 'https://www.instagram.com/roseweddinghall_ivedik/' },
                 ].map((hesap) => (
                   <a
                     key={hesap.link}

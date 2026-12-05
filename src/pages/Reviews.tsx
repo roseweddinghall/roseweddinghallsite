@@ -26,7 +26,7 @@ const YorumKarti: React.FC<{ yorum: Yorum; index: number }> = ({ yorum, index })
   const harf = yorum.ad.charAt(0).toLocaleUpperCase('tr');
 
   return (
-    <article className="break-inside-avoid mb-6 bg-white rounded-2xl p-6 sm:p-7 shadow-sm hover:shadow-lg transition-shadow duration-300 border border-gray-100">
+    <article className="break-inside-avoid mb-6 bg-white rounded-2xl p-6 sm:p-7 shadow-[0_4px_20px_-6px_rgba(164,88,90,0.18)] hover:shadow-[0_10px_30px_-8px_rgba(164,88,90,0.35)] transition-shadow duration-300 border-2 border-[#a4585a]/25 hover:border-[#a4585a]/45 ring-4 ring-rose-50">
       <header className="flex items-center gap-3 mb-3">
         <div
           className="w-11 h-11 shrink-0 rounded-full flex items-center justify-center text-white text-lg font-medium"
@@ -219,8 +219,8 @@ const Reviews: React.FC = () => {
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
             {[
-              { sube: 'Etimesgut Şubesi', link: 'https://share.google/1aTMFLenpJQSdLjVH' },
-              { sube: 'Yenimahalle Şubesi', link: 'https://share.google/vXuUxq3TyAUeJPSpZ' },
+              { sube: 'Eryaman Şubesi', link: 'https://share.google/1aTMFLenpJQSdLjVH' },
+              { sube: 'Batıkent Şubesi', link: 'https://share.google/vXuUxq3TyAUeJPSpZ' },
             ].map((s) => (
               <div key={s.link} className="relative inline-block group">
                 <div className="absolute -inset-1 bg-gradient-to-r from-[#a4585a] to-[#f6b0b0] rounded-full blur opacity-40 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
