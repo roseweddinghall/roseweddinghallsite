@@ -18,11 +18,8 @@ Yeni fotoğraflar bu dala, `orijinal-gorseller/` klasörüne yüklenir.
 - İlgili dosyalar: `src/pages/Home.tsx` (heroSlides), `src/components/HeroSlider.tsx`.
 
 ## 4. Yorumlar sayfası
-- Seçenek A: Google yorumlarını gerçekten entegre etmek. Altyapı kısmen var
-  (`netlify/functions/fetch-google-reviews.ts`, `src/pages/Reviews.tsx`) ama Google API anahtarı
-  ve şubelerin Place ID'leri Netlify ortam değişkenlerine tanımlanmalı
-  (`REACT_APP_GOOGLE_PLACE_ID_ERYAMAN`, `REACT_APP_GOOGLE_PLACE_ID_IVEDIK` vb.). Google API ücretli olabilir.
-- Seçenek B: en güzel yorumları manuel seçip sayfaya sabit olarak eklemek (hızlı ve ücretsiz).
+- Yapıldı: Google yorumları elle seçilip `src/data/yorumlar.ts` dosyasına metin olarak eklendi.
+  Yeni yorum eklemek için bu dosyaya yeni bir öğe eklemek yeterli.
 
 ## 5. Randevu / rezervasyon formunun bilgilerini bir yerde toplamak
 - Şu an form sadece kullanıcının e-posta uygulamasını açıyor (mailto); kullanıcı göndermezse talep kaybolur.
