@@ -1,24 +1,7 @@
-import React, { useState } from 'react';
-import OptimizedImage from '../components/OptimizedImage';
+import React from 'react';
 
-const galleryImages = [
-  { id: 1, src: '/images/opt/angel0.webp', alt: 'Etimesgut salon görüntüsü 1' },
-  { id: 2, src: '/images/opt/angel1.webp', alt: 'Etimesgut salon görüntüsü 2' },
-  { id: 3, src: '/images/opt/angel2.webp', alt: 'Etimesgut salon görüntüsü 3' },
-  { id: 4, src: '/images/opt/angel3.webp', alt: 'Etimesgut salon görüntüsü 4' },
-  { id: 5, src: '/images/opt/angel4.webp', alt: 'Etimesgut salon görüntüsü 5' },
-  { id: 6, src: '/images/opt/angel5.webp', alt: 'Etimesgut salon görüntüsü 6' },
-  { id: 7, src: '/images/opt/angel6.webp', alt: 'Etimesgut salon görüntüsü 7' },
-  { id: 8, src: '/images/opt/angel7.webp', alt: 'Etimesgut salon görüntüsü 8' },
-  { id: 9, src: '/images/opt/angel8.webp', alt: 'Etimesgut salon görüntüsü 9' },
-  { id: 10, src: '/images/opt/angel9.webp', alt: 'Etimesgut salon görüntüsü 10' },
-  { id: 11, src: '/images/opt/angel10.webp', alt: 'Etimesgut salon görüntüsü 11' },
-  { id: 12, src: '/images/opt/angel11.webp', alt: 'Etimesgut salon görüntüsü 12' }
-];
 
 const Etimesgut: React.FC = () => {
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
-
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
@@ -161,55 +144,6 @@ const Etimesgut: React.FC = () => {
         </div>
       </section>
 
-      {/* Salon Galerisi */}
-      <section className="py-8 sm:py-12 md:py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-6 sm:mb-8 md:mb-12">
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">Etimesgut Şubesi Galerisi</h2>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2 sm:gap-3 md:gap-4">
-            {galleryImages.map((image) => (
-              <button
-                key={image.id}
-                type="button"
-                onClick={() => setSelectedImage(image.src)}
-                className="relative group aspect-square rounded-3xl overflow-hidden transition-all duration-700 bg-gradient-to-br from-primary-softest/30 via-primary-softer/20 to-primary-soft/30"
-                style={{
-                  boxShadow: '0 8px 30px -8px rgba(164, 88, 90, 0.15), 0 4px 12px -4px rgba(164, 88, 90, 0.1)',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.boxShadow = '0 16px 50px -12px rgba(164, 88, 90, 0.25), 0 8px 20px -8px rgba(164, 88, 90, 0.15)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.boxShadow = '0 8px 30px -8px rgba(164, 88, 90, 0.15), 0 4px 12px -4px rgba(164, 88, 90, 0.1)';
-                }}
-              >
-                <OptimizedImage
-                  src={image.src}
-                  alt={image.alt}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  objectFit="cover"
-                  loading="lazy"
-                  placeholder="empty"
-                />
-                {/* Isomorphic Labs tarzı yumuşak gradient overlay */}
-                <div
-                  className="absolute inset-0 pointer-events-none"
-                  style={{
-                    background: 'radial-gradient(circle at 50% 50%, rgba(164, 88, 90, 0.08) 0%, transparent 60%)',
-                  }}
-                ></div>
-                {/* Alt kısımda soluk fade */}
-                <div className="absolute inset-0 bg-gradient-to-t from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
-                {/* Kenarlarda soluk glow */}
-                <div className="absolute inset-0 ring-1 ring-primary/5 group-hover:ring-primary/20 transition-all duration-700 rounded-3xl"></div>
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Konum ve İletişim - Yan Yana */}
       <section className="py-8 sm:py-12 md:py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -297,33 +231,6 @@ const Etimesgut: React.FC = () => {
         </div>
       </section>
 
-      {selectedImage && (
-        <div
-          className="fixed inset-0 z-[9999] bg-black/80 backdrop-blur-sm flex items-center justify-center p-6"
-          onClick={() => setSelectedImage(null)}
-        >
-          <div className="relative max-w-5xl w-full" onClick={(e) => e.stopPropagation()}>
-            <button
-              type="button"
-              onClick={() => setSelectedImage(null)}
-              className="absolute -top-10 right-0 text-white hover:text-primary transition-colors"
-              aria-label="Kapat"
-            >
-              <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-            <OptimizedImage
-              src={selectedImage}
-              alt="Etimesgut salon görseli"
-              className="w-full h-full rounded-3xl shadow-2xl"
-              objectFit="contain"
-              loading="eager"
-              placeholder="blur"
-            />
-          </div>
-        </div>
-      )}
     </div>
   );
 };

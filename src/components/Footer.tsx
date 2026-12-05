@@ -21,9 +21,9 @@ const Footer: React.FC = () => {
           <div className="lg:col-span-2 text-center">
             <Link to="/" className="inline-block mb-6">
               <img
-                src="/logo.png.png"
+                src="/logo-footer.png"
                 alt="Rose Wedding Hall"
-                className="h-32 w-auto object-contain opacity-90 scale-125"
+                className="h-28 md:h-36 w-auto object-contain"
               />
             </Link>
             <p className="text-gray-600 font-iso text-sm leading-relaxed max-w-md mx-auto mt-4">
@@ -83,7 +83,7 @@ const Footer: React.FC = () => {
         <div className="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-gray-500 font-iso text-xs">
-              © 2025 Rose Wedding Hall. Tüm hakları saklıdır.
+              © 2027 Rose Wedding Hall. Tüm hakları saklıdır.
             </p>
             <div className="flex items-center gap-4">
               <a
