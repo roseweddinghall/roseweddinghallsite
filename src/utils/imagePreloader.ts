@@ -73,7 +73,7 @@ export function preloadCriticalImages(): void {
   // Diğer görseller ekrana yaklaştıkça kendiliğinden (lazy) yüklenir; böylece
   // sayfa açılışında gereksiz veri indirilmez.
   if (window.location.pathname !== '/') return;
-  preloadImages(['/images/opt/hero-slide-1.webp'], { priority: 'high' });
+  preloadImages([window.innerWidth < 1024 ? '/images/opt/hero-slide-1-m.webp' : '/images/opt/hero-slide-1.webp'], { priority: 'high' });
 }
 
 /**

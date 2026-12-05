@@ -288,4 +288,71 @@ code {
   .animate-feature {
     animation: fadeInUp 0.5s ease backwards;
   }
+
+  /* Görsel yüklenirken pembe tonlu parıltı */
+  .img-shimmer {
+    background: linear-gradient(110deg, #f8eeee 8%, #fdf7f7 18%, #f8eeee 33%);
+    background-size: 200% 100%;
+    animation: imgShimmer 1.4s linear infinite;
+  }
+
+  @keyframes imgShimmer {
+    to {
+      background-position-x: -200%;
+    }
+  }
+
+  /* Kaydırdıkça beliren öğeler */
+  .reveal {
+    opacity: 0;
+    transition: opacity 0.9s ease-out, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal-up { transform: translateY(48px); }
+  .reveal-left { transform: translateX(-56px) rotate(-2deg); }
+  .reveal-right { transform: translateX(56px) rotate(2deg); }
+  .reveal-zoom { transform: scale(0.9); }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Görünür olunca görselin içinde yavaş yakınlaşma (telefonda hover olmadığı için) */
+  .slow-zoom img {
+    transform: scale(1.12);
+    transition: transform 6s ease-out;
+  }
+
+  .is-visible .slow-zoom img,
+  .slow-zoom.is-visible img {
+    transform: scale(1);
+  }
+
+  /* Slider: aktif görselde yavaş yakınlaşma */
+  @keyframes kenBurns {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+  }
+
+  .ken-burns img {
+    animation: kenBurns 7s ease-out forwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .slow-zoom img,
+    .ken-burns img {
+      transform: none;
+      animation: none;
+      transition: none;
+    }
+  }
 }

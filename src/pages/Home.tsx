@@ -38,6 +38,21 @@ const Home: React.FC = () => {
     createObserver(statsSectionRef, 'animate-fade-in-up');
     createObserver(cardsSectionRef, 'animate-fade-in-up');
 
+    // Kaydırdıkça beliren şube kartları vb. (.reveal)
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
+    );
+    document.querySelectorAll('main .reveal:not(.is-visible)').forEach((el) => revealObserver.observe(el));
+    observers.push(revealObserver);
+
     return () => {
       observers.forEach((obs) => obs.disconnect());
     };
@@ -46,17 +61,20 @@ const Home: React.FC = () => {
   const heroSlides = [
     {
       image: "/images/opt/hero-slide-1.webp",
+      imageMobile: "/images/opt/hero-slide-1-m.webp",
       title: "Sizin Hikayeniz,",
       subtitle: "Bizim Sahnemiz"
     },
     {
       image: "/images/galeri/slider2-b.webp",
+      imageMobile: "/images/galeri/slider2-m.webp",
       title: "Unutulmaz Anların Mimarı",
       subtitle: "Profesyonel Ekibimiz",
       position: "top-right" as const
     },
     {
       image: "/images/opt/hero-slide-3.webp",
+      imageMobile: "/images/opt/hero-slide-3-m.webp",
       title: "Farklı Konseptler",
       subtitle: "Farklı Salonlar",
       position: "bottom-left" as const
@@ -64,13 +82,13 @@ const Home: React.FC = () => {
   ];
 
   const galleryImages = [
-    { src: "/images/galeri/giris-b.webp", alt: "Gelin damat girişi", layout: 'wide' as const, overlap: 'none' as const },
-    { src: "/images/galeri/ilk-dans-kuru-buz-b.webp", alt: "Kuru buz eşliğinde ilk dans", layout: 'wide' as const, overlap: 'none' as const },
-    { src: "/images/galeri/kina1-pembe-b.webp", alt: "Kına gecesi gösterisi", layout: 'small' as const, overlap: 'none' as const },
-    { src: "/images/galeri/lazer-show-b.webp", alt: "Lazer show", layout: 'small' as const, overlap: 'none' as const },
-    { src: "/images/galeri/pasta2-b.webp", alt: "Pasta kesimi", layout: 'small' as const, overlap: 'none' as const },
-    { src: "/images/opt/images1.webp", alt: "Düğün görseli 1", layout: 'wide' as const, overlap: 'none' as const },
-    { src: "/images/opt/images2.webp", alt: "Düğün görseli 2", layout: 'wide' as const, overlap: 'none' as const },
+    { src: "/images/galeri/giris-b.webp", srcMobile: "/images/galeri/giris-m.webp", alt: "Gelin damat girişi", layout: 'wide' as const, overlap: 'none' as const },
+    { src: "/images/galeri/ilk-dans-kuru-buz-b.webp", srcMobile: "/images/galeri/ilk-dans-kuru-buz-m.webp", alt: "Kuru buz eşliğinde ilk dans", layout: 'wide' as const, overlap: 'none' as const },
+    { src: "/images/galeri/kina1-pembe-b.webp", srcMobile: "/images/galeri/kina1-pembe-m.webp", alt: "Kına gecesi gösterisi", layout: 'small' as const, overlap: 'none' as const },
+    { src: "/images/galeri/lazer-show-b.webp", srcMobile: "/images/galeri/lazer-show-m.webp", alt: "Lazer show", layout: 'small' as const, overlap: 'none' as const },
+    { src: "/images/galeri/pasta2-b.webp", srcMobile: "/images/galeri/pasta2-m.webp", alt: "Pasta kesimi", layout: 'small' as const, overlap: 'none' as const },
+    { src: "/images/opt/images1.webp", srcMobile: "/images/opt/images1-m.webp", alt: "Düğün görseli 1", layout: 'wide' as const, overlap: 'none' as const },
+    { src: "/images/opt/images2.webp", srcMobile: "/images/opt/images2-m.webp", alt: "Düğün görseli 2", layout: 'wide' as const, overlap: 'none' as const },
   ];
 
   const stats = [
@@ -142,10 +160,13 @@ const Home: React.FC = () => {
 
           <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
             {/* Eryaman Salon */}
-            <div className="group relative overflow-hidden rounded-lg border border-iso-border bg-white transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl">
-              <div className="aspect-[4/3] overflow-hidden">
+            <div className="reveal reveal-left group relative overflow-hidden rounded-lg border border-iso-border bg-white transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl">
+              <div className="aspect-[4/3] overflow-hidden slow-zoom">
                 <img
                   src="/images/opt/angel.webp"
+                  srcSet="/images/opt/angel-m.webp 1200w, /images/opt/angel.webp 2560w"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  loading="lazy"
                   alt="Eryaman Salon"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
@@ -174,10 +195,13 @@ const Home: React.FC = () => {
             </div>
 
             {/* Batıkent Salon */}
-            <div className="group relative overflow-hidden rounded-lg border border-iso-border bg-white transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl">
-              <div className="aspect-[4/3] overflow-hidden">
+            <div className="reveal reveal-right group relative overflow-hidden rounded-lg border border-iso-border bg-white transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl">
+              <div className="aspect-[4/3] overflow-hidden slow-zoom">
                 <img
                   src="/images/galeri/yenimahalle-kapak-b.webp"
+                  srcSet="/images/galeri/yenimahalle-kapak-m.webp 1200w, /images/galeri/yenimahalle-kapak-b.webp 2560w"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  loading="lazy"
                   alt="Batıkent Salon"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />

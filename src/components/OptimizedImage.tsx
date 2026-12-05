@@ -13,6 +13,8 @@ interface OptimizedImageProps {
   onError?: () => void;
   objectFit?: 'cover' | 'contain' | 'fill' | 'none' | 'scale-down';
   renderError?: () => React.ReactNode; // Özel error fallback
+  srcSet?: string; // Telefonda daha küçük görsel için
+  sizes?: string;
 }
 
 const OptimizedImage: React.FC<OptimizedImageProps> = ({
@@ -22,11 +24,12 @@ const OptimizedImage: React.FC<OptimizedImageProps> = ({
   style,
   loading = 'lazy',
   priority = false,
-  placeholder = 'blur',
   onLoad,
   onError,
   objectFit = 'cover',
   renderError,
+  srcSet,
+  sizes,
 }) => {
   const shouldLoadImmediately = priority || loading === 'eager';
   const [isLoaded, setIsLoaded] = useState(shouldLoadImmediately ? false : false); // Priority görseller için hemen yükleme başlat
@@ -88,7 +91,8 @@ const OptimizedImage: React.FC<OptimizedImageProps> = ({
 
   // Preload kritik görseller - hemen yükle
   useEffect(() => {
-    if (priority && !isLoaded) {
+    // srcSet varsa tarayıcı ekrana uygun sürümü kendisi seçer; büyük sürümü ayrıca indirmeyelim
+    if (priority && !isLoaded && !srcSet) {
       // Preload link oluştur
       const link = document.createElement('link');
       link.rel = 'preload';
@@ -123,7 +127,7 @@ const OptimizedImage: React.FC<OptimizedImageProps> = ({
         }
       };
     }
-  }, [priority, src, isLoaded]);
+  }, [priority, src, isLoaded, srcSet]);
 
   useEffect(() => {
     // Priority görseller için slot'a gerek yok, hemen yükle
@@ -176,32 +180,22 @@ const OptimizedImage: React.FC<OptimizedImageProps> = ({
       className={`relative overflow-hidden ${className}`}
       style={style}
     >
-      {/* Placeholder - Daha hızlı ve hafif */}
-      {!isLoaded && !hasError && placeholder === 'blur' && (
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-gray-50 to-gray-100">
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-              <svg
-                className="w-6 h-6 text-primary/30"
-                fill="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" />
-              </svg>
-            </div>
-          </div>
-        </div>
+      {/* Yüklenirken hafif parıltılı zemin (kırık görsel simgesi yerine) */}
+      {!isLoaded && !hasError && (
+        <div className="absolute inset-0 img-shimmer" aria-hidden="true"></div>
       )}
 
       {/* Actual Image */}
       {isInView && canStartLoading && (
         <img
           src={src}
+          srcSet={srcSet}
+          sizes={sizes}
           alt={alt}
           loading={priority ? 'eager' : loading}
           decoding={priority ? 'sync' : 'async'}
-          className={`w-full h-full transition-opacity duration-300 ${
-            isLoaded ? 'opacity-100' : priority ? 'opacity-100' : 'opacity-0'
+          className={`w-full h-full transition-opacity duration-500 ${
+            isLoaded ? 'opacity-100' : 'opacity-0'
           }`}
           style={{
             objectFit,

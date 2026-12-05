@@ -3,6 +3,7 @@ import OptimizedImage from './OptimizedImage';
 
 interface Slide {
   image: string;
+  imageMobile?: string; // Telefonda yüklenecek küçük sürüm
   title: string;
   subtitle?: string;
   alt?: string;
@@ -28,18 +29,20 @@ const HeroSlider: React.FC<HeroSliderProps> = ({
     if (slides.length === 0) return;
 
     // Sadece ilk 2 görseli hemen preload et
-    slides.slice(0, 2).forEach((slide, index) => {
+    const kucukEkran = window.innerWidth < 1024;
+    slides.slice(0, 2).forEach((slide) => {
+      const kaynak = kucukEkran && slide.imageMobile ? slide.imageMobile : slide.image;
       const link = document.createElement('link');
       link.rel = 'preload';
       link.as = 'image';
-      link.href = slide.image;
+      link.href = kaynak;
       if ('fetchPriority' in link) {
         (link as any).fetchPriority = 'high';
       }
       document.head.appendChild(link);
 
       const img = new Image();
-      img.src = slide.image;
+      img.src = kaynak;
       if ('fetchPriority' in img) {
         (img as any).fetchPriority = 'high';
       }
@@ -55,7 +58,8 @@ const HeroSlider: React.FC<HeroSliderProps> = ({
     const nextSlideIndex = (currentSlide + 1) % slides.length;
     if (!preloadedSlides.has(nextSlideIndex)) {
       const img = new Image();
-      img.src = slides[nextSlideIndex].image;
+      const sonraki = slides[nextSlideIndex];
+      img.src = window.innerWidth < 1024 && sonraki.imageMobile ? sonraki.imageMobile : sonraki.image;
       setPreloadedSlides((prev) => {
         const newSet = new Set(Array.from(prev));
         newSet.add(nextSlideIndex);
@@ -106,8 +110,10 @@ const HeroSlider: React.FC<HeroSliderProps> = ({
           {/* Background Image */}
           <OptimizedImage
             src={slide.image}
+            srcSet={slide.imageMobile ? `${slide.imageMobile} 1200w, ${slide.image} 2560w` : undefined}
+            sizes="(max-width: 1024px) 100vw, 50vw"
             alt={slide.alt || slide.title}
-            className="absolute inset-0 w-full h-full z-0"
+            className={`absolute inset-0 w-full h-full z-0 ${index === currentSlide ? 'ken-burns' : ''}`}
             objectFit="cover"
             priority={true}
             loading="eager"
