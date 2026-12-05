@@ -2,7 +2,7 @@ import React from 'react';
 
 // Şimdilik tek numara (Eryaman Şubesi). Numara değişirse sadece burayı güncelleyin.
 const WHATSAPP_NUMARA = '905386223050';
-const MESAJ = 'Merhaba, Rose Wedding Hall hakkında bilgi almak istiyorum.';
+const MESAJ = 'Merhaba, ben Rose Wedding Hall hizmetleri ve şubeleriniz hakkında bilgi almak istiyorum.';
 
 export const WhatsAppIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
   <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

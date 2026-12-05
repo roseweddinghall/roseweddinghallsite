@@ -100,7 +100,7 @@ const CreativeGallery: React.FC<CreativeGalleryProps> = ({ images }) => {
   const getRotation = (rotation: number | undefined, index: number): number => {
     if (rotation !== undefined) return rotation;
     // Rastgele hafif rotasyonlar (sadece bazı görsellerde)
-    const rotations = [0, 0, 0, 0, -2, 2, -1.5, 1.5, 0, 0];
+    const rotations = [0]; // Tüm görseller düz dursun
     return rotations[index % rotations.length];
   };
 
