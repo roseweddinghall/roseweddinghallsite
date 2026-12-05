@@ -4,6 +4,17 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Kayarak beliren görseller ekran dışından geldiği için sayfa yana kaymasın */
+main {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* Site yalnızca açık renkle tasarlandı (karanlık modda tarayıcı koyulaştırmasın) */
+:root {
+  color-scheme: only light;
+}
+
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
