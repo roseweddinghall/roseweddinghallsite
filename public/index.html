@@ -3,6 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="144x144" href="%PUBLIC_URL%/favicon-144x144.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="%PUBLIC_URL%/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="%PUBLIC_URL%/favicon-48x48.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="%PUBLIC_URL%/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="%PUBLIC_URL%/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="%PUBLIC_URL%/apple-touch-icon.png" />
@@ -10,7 +13,7 @@
     <meta name="theme-color" content="#a4585a" />
     <meta
       name="description"
-      content="Rose Wedding Hall - Hayalinizdeki düğün için modern ve şık salonlarımızda unutulmaz anlar yaşayın."
+      content="Rose Wedding Hall - Ankara Eryaman ve Batıkent şubelerimizde, modern ve şık salonlarımızda hayalinizdeki düğünü gerçekleştirin."
     />
     <!-- Performance Optimizations - Logo hemen yüklensin -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -34,6 +37,47 @@
       Learn how to configure a non-root public URL by running `npm run build`.
     -->
     <title>Rose Wedding Hall - Düğün Salonu</title>
+
+    <!-- Paylaşım ve arama sonuçlarında görünecek görsel / bilgiler -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Rose Wedding Hall" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:title" content="Rose Wedding Hall - Düğün Salonu" />
+    <meta property="og:description" content="Ankara Eryaman ve Batıkent şubelerimizde, modern ve şık salonlarımızda hayalinizdeki düğünü gerçekleştirin." />
+    <meta property="og:url" content="https://roseweddinghall.com/" />
+    <meta property="og:image" content="https://roseweddinghall.com/images/og-kapak.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://roseweddinghall.com/images/og-kapak.jpg" />
+    <meta name="thumbnail" content="https://roseweddinghall.com/images/kapak-kare.jpg" />
+    <link rel="image_src" href="https://roseweddinghall.com/images/og-kapak.jpg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "Rose Wedding Hall",
+            "url": "https://roseweddinghall.com/"
+          },
+          {
+            "@type": "Organization",
+            "name": "Rose Wedding Hall",
+            "url": "https://roseweddinghall.com/",
+            "logo": "https://roseweddinghall.com/logo512.png",
+            "image": [
+              "https://roseweddinghall.com/images/kapak-kare.jpg",
+              "https://roseweddinghall.com/images/og-kapak.jpg"
+            ],
+            "sameAs": [
+              "https://www.instagram.com/rose_weddinghall",
+              "https://www.instagram.com/roseweddinghall_ivedik/"
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>

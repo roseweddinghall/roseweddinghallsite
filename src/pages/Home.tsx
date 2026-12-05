@@ -268,7 +268,7 @@ const Home: React.FC = () => {
               className="hover:-translate-y-2 hover:shadow-xl transition-all duration-500"
             >
               <h3 className="text-xl sm:text-2xl md:text-3xl font-display font-medium mb-6 text-gradient">
-                Özel gün partnerlerimizle tanışın.
+                Özel gün partnerlerimiz ve sizlere sunduğumuz indirimler ile tanışın.
               </h3>
               <IsoButton to="/is-birlikleri" size="sm" className="btn-solid-gradient">
                 PARTNERLER
