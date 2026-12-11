@@ -52,6 +52,9 @@ export type SubeBilgisi = {
   adres: string;
   haritaEmbed: string;
   haritaLink: string;
+  link: string;
+  kapak: string;
+  kapakMobil: string;
 };
 
 // Giriş: solda başlık, tanıtım, salon kapasiteleri ve WhatsApp; sağda özellikler

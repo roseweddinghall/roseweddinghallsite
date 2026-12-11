@@ -1,34 +1,8 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import galeri from '../data/galeri.json';
-import { Ikon, Reveal, SubeBilgisi, SubeGiris, SubeHizmetler, SubeKonum } from '../components/SubeSayfasi';
+import { batikent as sube } from '../data/subeler';
+import { Ikon, Reveal, SubeGiris, SubeHizmetler, SubeKonum } from '../components/SubeSayfasi';
 
-const sube: SubeBilgisi = {
-  ad: 'Batıkent Şubesi',
-  ilce: 'Yenimahalle · Ankara',
-  tanitim:
-    '7.5 metrelik yüksek tavanların altında, kolonsuz ve ferah salonumuzda; özel merdivenli girişinizle masalsı bir ilk adım atın, süit gelin damat odanızda hayallerinize son dokunuşu yapın.',
-  ozellikler: [
-    { ad: 'Merdivenli Özel Gelin Damat Girişi', ikon: 'merdiven' },
-    { ad: 'Kolonsuz Mimari', ikon: 'kolonsuz' },
-    { ad: '7.5 Metre Tavan Yüksekliği', ikon: 'tavan' },
-    { ad: 'VIP Süit Gelin Damat Odası', ikon: 'suit' },
-    { ad: 'Geniş Pist', ikon: 'pist' },
-    { ad: 'Teras Alanı', ikon: 'teras' },
-    { ad: 'Mescit', ikon: 'mescit' },
-    { ad: 'Palyaçolu Çocuk Oyun Alanı', ikon: 'cocuk' },
-    { ad: 'Bebek Bakım Odası', ikon: 'bebek' },
-    { ad: 'Gelişmiş İklimlendirme Sistemi', ikon: 'iklim' },
-  ],
-  salonlar: [
-    { kapasite: 650, ad: 'Amore Salon' },
-    { kapasite: 850, ad: 'Angel Salon' },
-  ],
-  telefon: '+90 553 394 92 00',
-  eposta: 'roseweddingivedik@gmail.com',
-  adres: 'İvedik OSB, 1439. Sk. No: 1 İç Kapı: 121, 06378 Yenimahalle/Ankara',
-  haritaEmbed: 'https://www.google.com/maps?q=1439.+Sokak+Rose+Wedding+Hall+İvedik&output=embed&zoom=17',
-  haritaLink: 'https://share.google/UXXnXgOAlStYZRLgc',
-};
 
 type Gorsel = { ad: string; aciklama: string; w: number; h: number };
 const yol = (ad: string, boy: 'k' | 'm' | 'b') => `/images/galeri/${ad}-${boy}.webp`;
