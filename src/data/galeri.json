@@ -232,5 +232,59 @@
   "b": "/images/galeri/ilk-dans-9-b.webp",
   "w": 900,
   "h": 1350
+ },
+ "batikent1": {
+  "k": "/images/galeri/batikent1-k.webp",
+  "b": "/images/galeri/batikent1-b.webp",
+  "w": 900,
+  "h": 600
+ },
+ "batikent2": {
+  "k": "/images/galeri/batikent2-k.webp",
+  "b": "/images/galeri/batikent2-b.webp",
+  "w": 900,
+  "h": 600
+ },
+ "batikent3": {
+  "k": "/images/galeri/batikent3-k.webp",
+  "b": "/images/galeri/batikent3-b.webp",
+  "w": 900,
+  "h": 600
+ },
+ "batikent4": {
+  "k": "/images/galeri/batikent4-k.webp",
+  "b": "/images/galeri/batikent4-b.webp",
+  "w": 900,
+  "h": 600
+ },
+ "gelin-odasi-1": {
+  "k": "/images/galeri/gelin-odasi-1-k.webp",
+  "b": "/images/galeri/gelin-odasi-1-b.webp",
+  "w": 900,
+  "h": 1200
+ },
+ "gelin-odasi-2": {
+  "k": "/images/galeri/gelin-odasi-2-k.webp",
+  "b": "/images/galeri/gelin-odasi-2-b.webp",
+  "w": 900,
+  "h": 1200
+ },
+ "gelin-odasi-3": {
+  "k": "/images/galeri/gelin-odasi-3-k.webp",
+  "b": "/images/galeri/gelin-odasi-3-b.webp",
+  "w": 900,
+  "h": 1200
+ },
+ "gelin-odasi-4": {
+  "k": "/images/galeri/gelin-odasi-4-k.webp",
+  "b": "/images/galeri/gelin-odasi-4-b.webp",
+  "w": 900,
+  "h": 1200
+ },
+ "gelin-odasi-5": {
+  "k": "/images/galeri/gelin-odasi-5-k.webp",
+  "b": "/images/galeri/gelin-odasi-5-b.webp",
+  "w": 900,
+  "h": 1200
  }
 }

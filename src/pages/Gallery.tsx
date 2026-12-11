@@ -5,6 +5,7 @@ type GaleriKaydi = { k: string; b: string; w: number; h: number };
 const kayitlar = galeri as Record<string, GaleriKaydi>;
 
 // Görsellerin galerideki sırası ve açıklaması (dosya adı -> açıklama)
+// NOT: Yeni eklenen görseller her zaman listenin SONUNA eklenir.
 const SIRA: [string, string][] = [
   // 1) İlk dans ve girişler
   ['giris', 'Gelin Damat Girişi'],
@@ -26,6 +27,9 @@ const SIRA: [string, string][] = [
   ['pasta2', 'Pasta Kesimi'],
   ['pasta3', 'Pasta Kesimi'],
   ...Array.from({ length: 7 }, (_, i) => [`after${i + 1}`, 'After Party'] as [string, string]),
+  // 5) Batıkent şubesi salon ve gelin odası (Aralık 2026)
+  ...[1, 2, 3, 4].map((i) => [`batikent${i}`, 'Batıkent Şube Salon'] as [string, string]),
+  ...[1, 2, 3, 4, 5].map((i) => [`gelin-odasi-${i}`, 'Batıkent Şube Gelin Odası'] as [string, string]),
 ];
 
 const galleryImages = SIRA.filter(([ad]) => kayitlar[ad]).map(([ad, aciklama]) => ({

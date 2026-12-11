@@ -32,3 +32,7 @@ Yeni fotoğraflar bu dala, `orijinal-gorseller/` klasörüne yüklenir.
 - Karar verilecek: tek numara mı, yoksa tıklanınca şube seçimi (Eryaman / Batıkent) mi?
   - Eryaman: +90 538 622 30 50
   - Batıkent: +90 553 394 92 00
+
+## Kalıcı kurallar
+- Galeriye eklenen yeni görseller her zaman galerinin SONUNA eklenir, başına değil.
+- Olumsuz ifade kullanılmaz (ör. "... bulunmamaktadır" yazılmaz); olmayan özellik hiç anılmaz.
