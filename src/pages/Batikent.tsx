@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import IsoButton from '../components/IsoButton';
+import galeri from '../data/galeri.json';
 import { WhatsAppIcon, whatsappLink } from '../components/WhatsAppButton';
 import useReveal from '../hooks/useReveal';
 
@@ -34,23 +34,26 @@ const ozellikler: { ad: string; ikon: keyof typeof ikonlar }[] = [
   { ad: 'Gelişmiş İklimlendirme Sistemi', ikon: 'iklim' },
 ];
 
-const hizmetler = ['Düğün', 'Kına', 'Nişan', 'Nikah', 'Sünnet Organizasyonu'];
+const hizmetler = ['Düğün', 'Kına', 'Nişan', 'Nikah', 'Sünnet'];
+const kurumsal = ['Toplantı', 'Lansman', 'Kurumsal Etkinlik', 'Özel Davet'];
 
 type Gorsel = { ad: string; aciklama: string; w: number; h: number };
 const yol = (ad: string, boy: 'k' | 'm' | 'b') => `/images/galeri/${ad}-${boy}.webp`;
 
-const salonGorselleri: Gorsel[] = [1, 2, 3, 4].map((i) => ({
-  ad: `batikent${i}`,
-  aciklama: 'Batıkent Şube Salon',
-  w: 900,
-  h: 600,
-}));
-const gelinOdasiGorselleri: Gorsel[] = [1, 2, 3, 4, 5].map((i) => ({
-  ad: `gelin-odasi-${i}`,
-  aciklama: 'Batıkent Şube Gelin Odası',
-  w: 900,
-  h: 1200,
-}));
+// Görseller galeri.json'dan otomatik gelir: batikent1, batikent2 ... ve gelin-odasi-1, gelin-odasi-2 ...
+// Yeni görsel eklendikçe (aynı isim düzeniyle) bu sayfada da kendiliğinden görünür.
+const kayitlar = galeri as Record<string, { w: number; h: number }>;
+const sirala = (desen: RegExp, aciklama: string, onde: string[] = []): Gorsel[] => {
+  const adlar = Object.keys(kayitlar)
+    .filter((ad) => desen.test(ad))
+    .sort((a, b) => parseInt(a.replace(/\D/g, ''), 10) - parseInt(b.replace(/\D/g, ''), 10));
+  const sirali = [...onde.filter((ad) => adlar.includes(ad)), ...adlar.filter((ad) => !onde.includes(ad))];
+  return sirali.map((ad) => ({ ad, aciklama, w: kayitlar[ad].w, h: kayitlar[ad].h }));
+};
+
+// İlk görsel büyük gösterilir; ilk dördün sırası burada belirlenir.
+const salonGorselleri = sirala(/^batikent\d+$/, 'Batıkent Şube Salon', ['batikent2', 'batikent3', 'batikent1', 'batikent4']);
+const gelinOdasiGorselleri = sirala(/^gelin-odasi-\d+$/, 'Batıkent Şube Gelin Odası');
 const tumGorseller = [...salonGorselleri, ...gelinOdasiGorselleri];
 
 const Ikon: React.FC<{ d: string; className?: string }> = ({ d, className = 'w-6 h-6' }) => (
@@ -130,7 +133,7 @@ const Batikent: React.FC = () => {
   return (
     <div className="min-h-screen bg-white font-iso">
       {/* Giriş + Özellikler */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-rose-50 via-white to-[#f7ece6] pt-28 pb-12 lg:pt-40 lg:pb-20 border-b border-rose-100/60">
+      <section className="relative overflow-hidden bg-gradient-to-br from-rose-50 via-white to-[#f7ece6] pt-28 pb-8 lg:pt-40 lg:pb-14 border-b border-rose-100/60">
         <div className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-rose-200/40 blur-3xl" />
         <div className="pointer-events-none absolute bottom-0 -left-24 w-72 h-72 rounded-full bg-[#e8c9b5]/40 blur-3xl" />
 
@@ -141,12 +144,9 @@ const Batikent: React.FC = () => {
               <span className="w-2 h-2 bg-primary rounded-sm" />
               <span className="text-xs font-medium uppercase tracking-[0.2em] text-gray-500">Yenimahalle · Ankara</span>
             </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-medium text-gradient leading-tight mb-3 sm:mb-4">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-medium text-gradient leading-[1.2] pb-2 mb-2 sm:mb-3">
               Batıkent Şubesi
             </h1>
-            <p className="font-classic italic text-xl sm:text-3xl text-primary-700 leading-snug mb-3 sm:mb-4">
-              Merdivenlerden süzüldüğünüz ilk andan son dansa kadar…
-            </p>
             <p className="text-[15px] sm:text-lg text-gray-600 leading-relaxed">
               7.5 metrelik yüksek tavanların altında, kolonsuz ve ferah salonumuzda; özel merdivenli girişinizle masalsı bir
               ilk adım atın, süit gelin damat odanızda hayallerinize son dokunuşu yapın.
@@ -172,23 +172,21 @@ const Batikent: React.FC = () => {
 
           {/* Sayılar ve butonlar */}
           <div className="lg:col-span-5 lg:col-start-1 lg:row-start-2">
-            <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-6">
+            <div className="grid grid-cols-2 gap-3 mb-5">
               {[
-                ['850', 'kişiye kadar'],
-                ['2', 'salon'],
-                ['7.5 m', 'tavan'],
-              ].map(([sayi, etiket]) => (
-                <div key={etiket} className="rounded-2xl bg-white/80 backdrop-blur ring-1 ring-rose-100 shadow-sm px-3 py-3 text-center">
-                  <div className="text-xl sm:text-2xl font-display font-semibold text-primary">{sayi}</div>
-                  <div className="text-[11px] sm:text-xs uppercase tracking-wider text-gray-500">{etiket}</div>
+                ['650', 'Amore Salon'],
+                ['850', 'Angel Salon'],
+              ].map(([sayi, salon]) => (
+                <div key={salon} className="rounded-2xl bg-white/80 backdrop-blur ring-1 ring-rose-100 shadow-sm px-4 py-3 text-center">
+                  <div className="text-2xl sm:text-3xl font-display font-semibold text-primary leading-none">
+                    {sayi} <span className="text-sm sm:text-base font-medium text-primary/70">kişilik</span>
+                  </div>
+                  <div className="mt-1.5 text-xs sm:text-sm uppercase tracking-wider text-gray-600">{salon}</div>
                 </div>
               ))}
             </div>
 
             <div className="flex flex-wrap gap-3">
-              <IsoButton to="/rezervasyon" size="sm" className="btn-white-gradient text-gradient">
-                RANDEVU AL
-              </IsoButton>
               <a
                 href={whatsappLink(TELEFON)}
                 target="_blank"
@@ -196,7 +194,7 @@ const Batikent: React.FC = () => {
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#25D366] text-white text-sm font-semibold tracking-wide shadow-sm hover:bg-[#1ebe5b] hover:shadow-md transition-all duration-300"
               >
                 <WhatsAppIcon className="w-5 h-5" />
-                WHATSAPP
+                WHATSAPP'TAN YAZIN
               </a>
             </div>
           </div>
@@ -204,37 +202,43 @@ const Batikent: React.FC = () => {
       </section>
 
       {/* Salon görselleri */}
-      <section className="py-12 lg:py-20 bg-white">
+      <section className="py-10 lg:py-14 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal className="mb-8 lg:mb-10 max-w-2xl">
+          <Reveal className="mb-6 lg:mb-8 max-w-2xl">
             <span className="text-xs font-medium uppercase tracking-[0.2em] text-gray-500">Salonumuz</span>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-display font-medium text-gradient">Ferah, ışıltılı ve tamamen sizin</h2>
+            <h2 className="mt-2 text-3xl sm:text-4xl font-display font-medium text-gradient leading-snug pb-1">Ferah, ışıltılı ve tamamen sizin</h2>
             <p className="mt-3 text-gray-600">Düğün anlarını galerimizde paylaşıyoruz; burada salonumuzu sizin hayalinizi bekleyen haliyle görün.</p>
           </Reveal>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 gap-3 sm:gap-4 lg:h-[560px]">
-            <Reveal yon="left" className="col-span-2 lg:row-span-2 aspect-[3/2] lg:aspect-auto">
-              <GorselKart g={salonGorselleri[1]} onAc={() => setSecili(1)} sizes="(min-width:1024px) 50vw, 100vw" eager />
-            </Reveal>
-            <Reveal yon="right" className="col-span-2 aspect-[3/2] lg:aspect-auto">
-              <GorselKart g={salonGorselleri[2]} onAc={() => setSecili(2)} sizes="(min-width:1024px) 50vw, 100vw" />
-            </Reveal>
-            <Reveal yon="up" className="aspect-square lg:aspect-auto">
-              <GorselKart g={salonGorselleri[0]} onAc={() => setSecili(0)} sizes="(min-width:1024px) 25vw, 50vw" />
-            </Reveal>
-            <Reveal yon="up" gecikme={120} className="aspect-square lg:aspect-auto">
-              <GorselKart g={salonGorselleri[3]} onAc={() => setSecili(3)} sizes="(min-width:1024px) 25vw, 50vw" />
-            </Reveal>
+          <div className="grid grid-cols-2 lg:grid-cols-4 lg:auto-rows-[240px] grid-flow-dense gap-3 sm:gap-4">
+            {salonGorselleri.map((g, i) => {
+              const yerlesim =
+                i === 0
+                  ? 'col-span-2 lg:row-span-2 aspect-[3/2] lg:aspect-auto'
+                  : i === 1
+                  ? 'col-span-2 aspect-[3/2] lg:aspect-auto'
+                  : 'aspect-square lg:aspect-auto';
+              return (
+                <Reveal key={g.ad} yon={i === 0 ? 'left' : i === 1 ? 'right' : 'up'} gecikme={i > 1 ? (i % 2) * 120 : 0} className={yerlesim}>
+                  <GorselKart
+                    g={g}
+                    onAc={() => setSecili(i)}
+                    sizes={i < 2 ? '(min-width:1024px) 50vw, 100vw' : '(min-width:1024px) 25vw, 50vw'}
+                    eager={i === 0}
+                  />
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* Süit gelin damat odası */}
-      <section className="py-12 lg:py-20 bg-gradient-to-b from-[#f7ece6] via-rose-50/60 to-white">
+      <section className="py-10 lg:py-14 bg-gradient-to-b from-[#f7ece6] via-rose-50/60 to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal className="mb-8 lg:mb-10 max-w-2xl">
+          <Reveal className="mb-6 lg:mb-8 max-w-2xl">
             <span className="text-xs font-medium uppercase tracking-[0.2em] text-gray-500">VIP Süit</span>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-display font-medium text-gradient">Gelin Damat Odası</h2>
+            <h2 className="mt-2 text-3xl sm:text-4xl font-display font-medium text-gradient leading-snug pb-1">Gelin Damat Odası</h2>
             <p className="mt-3 text-gray-600">Büyük anın öncesinde nefes alacağınız, hazırlanacağınız ve sevdiklerinizle baş başa kalacağınız size özel alan.</p>
           </Reveal>
 
@@ -250,39 +254,42 @@ const Batikent: React.FC = () => {
       </section>
 
       {/* Hizmetlerimiz */}
-      <section className="py-12 lg:py-16 bg-white">
+      <section className="py-10 lg:py-14 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <Reveal>
             <span className="text-xs font-medium uppercase tracking-[0.2em] text-gray-500">Hizmetlerimiz</span>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-display font-medium text-gradient mb-8">Her güzel başlangıç için</h2>
+            <h2 className="mt-2 text-3xl sm:text-4xl font-display font-medium text-gradient leading-snug pb-1 mb-6">Her güzel başlangıç için</h2>
           </Reveal>
-          <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
+          <div className="flex flex-wrap justify-center gap-2.5 sm:gap-3">
             {hizmetler.map((h, i) => (
-              <Reveal key={h} yon="zoom" gecikme={i * 80}>
-                <span className="inline-flex items-center gap-2 rounded-full px-5 py-3 bg-gradient-to-r from-primary to-[#c47a7d] text-white text-sm sm:text-base font-medium shadow-md shadow-primary/25">
+              <Reveal key={h} yon="zoom" gecikme={i * 70}>
+                <span className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 sm:py-3 border-2 border-transparent bg-gradient-to-r from-primary to-[#c47a7d] text-white text-sm sm:text-base font-medium shadow-md shadow-primary/25">
                   <Ikon d="M12 21s-7-4.35-7-10a4 4 0 017-2.65A4 4 0 0119 11c0 5.65-7 10-7 10z" className="w-4 h-4" />
                   {h}
                 </span>
               </Reveal>
             ))}
           </div>
-          <Reveal className="mt-6">
-            <div className="inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-3 rounded-2xl bg-rose-50/70 ring-1 ring-rose-100 px-5 py-4 text-sm text-gray-700">
-              <span className="font-semibold text-primary-700">Kurumsal Etkinlikler</span>
-              <span className="hidden sm:inline text-rose-300">•</span>
-              <span>Toplantı, seminer ve lansmanlarınız için de kapılarımız açık.</span>
-            </div>
-          </Reveal>
+          <div className="mt-3 sm:mt-4 flex flex-wrap justify-center gap-2.5 sm:gap-3">
+            {kurumsal.map((h, i) => (
+              <Reveal key={h} yon="zoom" gecikme={(i + hizmetler.length) * 70}>
+                <span className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 sm:py-3 border-2 border-primary/70 bg-white text-primary text-sm sm:text-base font-medium shadow-sm hover:bg-rose-50 transition-colors">
+                  <Ikon d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.29 6.86L21 12l-5.71 2.14L13 21l-2.29-6.86L5 12l5.71-2.14L13 3z" className="w-4 h-4" />
+                  {h}
+                </span>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* Konum ve iletişim (tek yer) */}
-      <section className="py-12 lg:py-20 bg-gradient-to-br from-rose-50/70 via-white to-[#f7ece6]">
+      <section className="py-10 lg:py-14 bg-gradient-to-br from-rose-50/70 via-white to-[#f7ece6]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal className="grid lg:grid-cols-5 rounded-3xl overflow-hidden bg-white shadow-xl shadow-rose-900/10 ring-1 ring-rose-100">
             <div className="lg:col-span-2 p-6 sm:p-8 lg:p-10 flex flex-col">
               <span className="text-xs font-medium uppercase tracking-[0.2em] text-gray-500">Konum ve iletişim</span>
-              <h2 className="mt-2 text-2xl sm:text-3xl font-display font-medium text-gradient mb-6">Sizi salonumuzda ağırlayalım</h2>
+              <h2 className="mt-2 text-2xl sm:text-3xl font-display font-medium text-gradient leading-snug pb-1 mb-5">Sizi salonumuzda ağırlayalım</h2>
               <ul className="space-y-4 text-gray-700">
                 <li className="flex gap-3">
                   <span className="flex-shrink-0 w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">

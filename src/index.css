@@ -141,6 +141,13 @@ code {
     transition: all 0.3s ease !important;
   }
 
+  /* Gradyan başlıklarda Ş, ç, ğ gibi harflerin alt kısmı kesilmesin */
+  h1.text-gradient,
+  h2.text-gradient,
+  h3.text-gradient {
+    padding-bottom: 0.12em;
+  }
+
   /* Force white text when needed */
   .text-white-important {
     -webkit-text-fill-color: white !important;

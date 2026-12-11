@@ -1,20 +1,20 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 
-type Sube = 'batikent' | 'eryaman';
-type Filtre = 'hepsi' | Sube;
+type Sube = 'eryaman' | 'batikent';
 
 type Soru = {
   soru: string;
   // Her iki şube için aynı cevap
   cevap?: React.ReactNode;
-  // Şubeye göre değişen cevap
+  // Şubeye göre değişen cevap (tıklayınca Eryaman / Batıkent diye ayrı gösterilir)
   subeler?: Record<Sube, string>;
 };
 
 type Grup = { baslik: string; sorular: Soru[] };
 
-const SUBE_ADI: Record<Sube, string> = { batikent: 'Batıkent Şubesi', eryaman: 'Eryaman Şubesi' };
+const SUBE_ADI: Record<Sube, string> = { eryaman: 'Eryaman Şubesi', batikent: 'Batıkent Şubesi' };
+const SUBE_SIRASI: Sube[] = ['eryaman', 'batikent'];
 
 // Soruları ve cevapları buradan düzenleyebilirsiniz.
 const gruplar: Grup[] = [
@@ -43,32 +43,16 @@ const gruplar: Grup[] = [
         },
       },
       {
-        soru: 'Otopark imkânınız var mı?',
+        soru: 'Otopark imkânı var mı?',
         subeler: {
-          batikent: 'Evet, misafirleriniz için geniş ve ücretsiz otopark alanımız mevcuttur.',
           eryaman: 'Evet, misafirleriniz için hem açık hem kapalı otopark alanımız mevcuttur.',
+          batikent: 'Salonumuzun çevresinde misafirlerinizin araçlarını rahatlıkla park edebileceği geniş alanlar bulunmaktadır.',
         },
       },
       {
-        soru: 'Çocuklar için oyun alanı var mı?',
-        subeler: {
-          batikent: 'Evet, palyaçolu çocuk oyun alanımızda minik misafirleriniz eğlenirken siz de gönül rahatlığıyla düğünün tadını çıkarırsınız.',
-          eryaman: 'Eryaman şubemizde çocuk oyun alanı bulunmamaktadır.',
-        },
-      },
-      {
-        soru: 'Bebek bakım odası var mı?',
-        subeler: {
-          batikent: 'Evet, bebekli misafirleriniz için ayrı bir bebek bakım odamız bulunmaktadır.',
-          eryaman: 'Eryaman şubemizde bebek bakım odası bulunmamaktadır.',
-        },
-      },
-      {
-        soru: 'Mescit var mı?',
-        subeler: {
-          batikent: 'Evet, misafirlerinizin ibadetlerini rahatça yerine getirebileceği mescidimiz mevcuttur.',
-          eryaman: 'Eryaman şubemizde mescit bulunmamaktadır.',
-        },
+        soru: 'Çocuk oyun alanı, bebek bakım odası ve mescit var mı?',
+        cevap:
+          'Batıkent şubemizde misafirlerinizin tüm ihtiyaçlarını düşündük: Palyaçolu çocuk oyun alanımızda minikler doyasıya eğlenirken, bebekli misafirleriniz bebek bakım odamızda rahatça vakit geçirir; mescidimizde ise ibadetler huzurla yerine getirilir. Böylece siz de gönül rahatlığıyla gecenizin tadını çıkarırsınız.',
       },
       {
         soru: 'Teras alanı var mı?',
@@ -140,13 +124,6 @@ const SubeEtiketi: React.FC<{ sube: Sube }> = ({ sube }) => (
 
 const FAQ: React.FC = () => {
   const [acik, setAcik] = useState<string | null>(null);
-  const [filtre, setFiltre] = useState<Filtre>('hepsi');
-
-  const filtreler: [Filtre, string][] = [
-    ['hepsi', 'Tüm Şubeler'],
-    ['batikent', 'Batıkent'],
-    ['eryaman', 'Eryaman'],
-  ];
 
   return (
     <div className="min-h-screen bg-white font-iso">
@@ -164,8 +141,7 @@ const FAQ: React.FC = () => {
               Sık sorulan sorular
             </h1>
             <p className="text-lg text-gray-600 leading-relaxed">
-              Salonlarımız ve organizasyon süreciniz hakkında merak edilenleri yanıtladık. Şubeye göre değişen cevapları görmek için
-              aşağıdan şube seçebilirsiniz.
+              Salonlarımız ve organizasyon süreciniz hakkında merak edilenleri yanıtladık.
             </p>
           </div>
         </div>
@@ -174,26 +150,6 @@ const FAQ: React.FC = () => {
       {/* FAQ Content */}
       <section className="py-12 lg:py-20">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Şube seçimi */}
-          <div className="sticky top-20 lg:top-24 z-10 -mx-2 px-2 py-2 mb-8 bg-white/90 backdrop-blur rounded-full">
-            <div className="flex p-1 rounded-full bg-rose-50 ring-1 ring-rose-100" role="tablist" aria-label="Şube seçimi">
-              {filtreler.map(([deger, ad]) => (
-                <button
-                  key={deger}
-                  type="button"
-                  role="tab"
-                  aria-selected={filtre === deger}
-                  onClick={() => setFiltre(deger)}
-                  className={`flex-1 px-3 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
-                    filtre === deger ? 'bg-primary text-white shadow-md shadow-primary/30' : 'text-gray-600 hover:text-primary'
-                  }`}
-                >
-                  {ad}
-                </button>
-              ))}
-            </div>
-          </div>
-
           <div className="space-y-10">
             {gruplar.map((grup) => (
               <div key={grup.baslik}>
@@ -201,7 +157,7 @@ const FAQ: React.FC = () => {
                 <div className="space-y-4">
                   {grup.sorular.map((s) => {
                     const acikMi = acik === s.soru;
-                    const gosterilecek: Sube[] = s.subeler ? (filtre === 'hepsi' ? ['batikent', 'eryaman'] : [filtre]) : [];
+                    const gosterilecek: Sube[] = s.subeler ? SUBE_SIRASI : [];
                     return (
                       <div
                         key={s.soru}
@@ -216,11 +172,6 @@ const FAQ: React.FC = () => {
                         >
                           <span className="text-base font-display font-medium text-gray-900">{s.soru}</span>
                           <span className="flex items-center gap-2 flex-shrink-0">
-                            {s.subeler && filtre === 'hepsi' && (
-                              <span className="hidden sm:inline text-[10px] font-semibold uppercase tracking-wider text-primary/80 bg-primary/5 px-2 py-1 rounded-full">
-                                Şubeye göre
-                              </span>
-                            )}
                             <span className="w-8 h-8 flex items-center justify-center border border-iso-border rounded-full">
                               <svg
                                 className={`w-4 h-4 text-gray-600 transition-transform duration-300 ${acikMi ? 'rotate-180' : ''}`}
