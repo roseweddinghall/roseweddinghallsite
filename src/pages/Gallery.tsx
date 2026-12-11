@@ -6,6 +6,9 @@ const kayitlar = galeri as Record<string, GaleriKaydi>;
 
 // Görsellerin galerideki sırası ve açıklaması (dosya adı -> açıklama)
 const SIRA: [string, string][] = [
+  // 0) Batıkent şubesi salon ve gelin odası
+  ...[1, 2, 3, 4].map((i) => [`batikent${i}`, 'Batıkent Şube Salon'] as [string, string]),
+  ...[1, 2, 3, 4, 5].map((i) => [`gelin-odasi-${i}`, 'Batıkent Şube Gelin Odası'] as [string, string]),
   // 1) İlk dans ve girişler
   ['giris', 'Gelin Damat Girişi'],
   ['ilk-dans-kuru-buz', 'İlk Dans'],

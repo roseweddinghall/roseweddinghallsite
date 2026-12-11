@@ -1,265 +1,381 @@
-import React from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
+import IsoButton from '../components/IsoButton';
+import { WhatsAppIcon, whatsappLink } from '../components/WhatsAppButton';
+import useReveal from '../hooks/useReveal';
+
+const TELEFON = '+90 553 394 92 00';
+const EPOSTA = 'roseweddingivedik@gmail.com';
+const ADRES = 'İvedik OSB, 1439. Sk. No: 1 İç Kapı: 121, 06378 Yenimahalle/Ankara';
+
+// Özellik simgeleri (24x24, çizgi)
+const ikonlar: Record<string, string> = {
+  merdiven: 'M3 21h4v-4h4v-4h4V9h4V5h2',
+  kolonsuz: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',
+  tavan: 'M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4',
+  suit: 'M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z',
+  pist: 'M9 19V6l12-3v13M9 19c0 1.1-1.34 2-3 2s-3-.9-3-2 1.34-2 3-2 3 .9 3 2zm12-3c0 1.1-1.34 2-3 2s-3-.9-3-2 1.34-2 3-2 3 .9 3 2zM9 10l12-3',
+  teras: 'M12 3v1m0 16v1m9-9h-1M4 12H3m15.36 6.36l-.7-.7M6.34 6.34l-.7-.7m12.72 0l-.7.7M6.34 17.66l-.7.7M16 12a4 4 0 11-8 0 4 4 0 018 0z',
+  mescit: 'M20.35 15.35A9 9 0 018.65 3.65 9 9 0 1020.35 15.35z',
+  cocuk: 'M12 2.5a5 5 0 00-5 5c0 3.2 2.5 6.5 5 6.5s5-3.3 5-6.5a5 5 0 00-5-5zM11 14l-.5 1.5h3L13 14M12 15.5c0 2-1.5 2.5-1.5 4.5s1.5 1.5 1.5 2',
+  bebek: 'M10 2h4M9 5h6M9.5 5v1.6c0 .5-.2 1-.6 1.3A3.5 3.5 0 007 10.8V20a2 2 0 002 2h6a2 2 0 002-2v-9.2a3.5 3.5 0 00-1.9-2.9c-.4-.3-.6-.8-.6-1.3V5M7 13.5h3M7 17h3',
+  iklim: 'M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07L19.07 4.93M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5',
+};
+
+const ozellikler: { ad: string; ikon: keyof typeof ikonlar }[] = [
+  { ad: 'Merdivenli Özel Gelin Damat Girişi', ikon: 'merdiven' },
+  { ad: 'Kolonsuz Mimari', ikon: 'kolonsuz' },
+  { ad: '7.5 Metre Tavan Yüksekliği', ikon: 'tavan' },
+  { ad: 'VIP Süit Gelin Damat Odası', ikon: 'suit' },
+  { ad: 'Geniş Pist', ikon: 'pist' },
+  { ad: 'Teras Alanı', ikon: 'teras' },
+  { ad: 'Mescit', ikon: 'mescit' },
+  { ad: 'Palyaçolu Çocuk Oyun Alanı', ikon: 'cocuk' },
+  { ad: 'Bebek Bakım Odası', ikon: 'bebek' },
+  { ad: 'Gelişmiş İklimlendirme Sistemi', ikon: 'iklim' },
+];
+
+const hizmetler = ['Düğün', 'Kına', 'Nişan', 'Nikah', 'Sünnet Organizasyonu'];
+
+type Gorsel = { ad: string; aciklama: string; w: number; h: number };
+const yol = (ad: string, boy: 'k' | 'm' | 'b') => `/images/galeri/${ad}-${boy}.webp`;
+
+const salonGorselleri: Gorsel[] = [1, 2, 3, 4].map((i) => ({
+  ad: `batikent${i}`,
+  aciklama: 'Batıkent Şube Salon',
+  w: 900,
+  h: 600,
+}));
+const gelinOdasiGorselleri: Gorsel[] = [1, 2, 3, 4, 5].map((i) => ({
+  ad: `gelin-odasi-${i}`,
+  aciklama: 'Batıkent Şube Gelin Odası',
+  w: 900,
+  h: 1200,
+}));
+const tumGorseller = [...salonGorselleri, ...gelinOdasiGorselleri];
+
+const Ikon: React.FC<{ d: string; className?: string }> = ({ d, className = 'w-6 h-6' }) => (
+  <svg className={className} fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+    <path d={d} />
+  </svg>
+);
+
+const Reveal: React.FC<{ className?: string; yon?: 'up' | 'left' | 'right' | 'zoom'; gecikme?: number; children: React.ReactNode }> = ({
+  className = '',
+  yon = 'up',
+  gecikme = 0,
+  children,
+}) => {
+  const ref = useReveal<HTMLDivElement>();
+  return (
+    <div ref={ref} className={`reveal reveal-${yon} ${className}`} style={gecikme ? { transitionDelay: `${gecikme}ms` } : undefined}>
+      {children}
+    </div>
+  );
+};
+
+const GorselKart: React.FC<{ g: Gorsel; onAc: () => void; className?: string; sizes: string; eager?: boolean }> = ({
+  g,
+  onAc,
+  className = '',
+  sizes,
+  eager,
+}) => (
+  <button
+    type="button"
+    onClick={onAc}
+    className={`group relative block w-full h-full overflow-hidden rounded-2xl bg-rose-50 shadow-md shadow-rose-900/10 ring-1 ring-rose-100 ${className}`}
+    aria-label={`${g.aciklama} görselini büyüt`}
+  >
+    <img
+      src={yol(g.ad, 'k')}
+      srcSet={`${yol(g.ad, 'k')} 900w, ${yol(g.ad, 'm')} 1200w, ${yol(g.ad, 'b')} 2560w`}
+      sizes={sizes}
+      alt={`Rose Wedding Hall - ${g.aciklama}`}
+      width={g.w}
+      height={g.h}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      className="w-full h-full object-cover transition-transform duration-[1200ms] group-hover:scale-105"
+    />
+    <span className="absolute inset-0 bg-gradient-to-t from-[#572c30]/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+    <span className="absolute bottom-3 left-3 w-9 h-9 rounded-full bg-white/85 text-primary flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+      <Ikon d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" className="w-4 h-4" />
+    </span>
+  </button>
+);
 
 const Batikent: React.FC = () => {
-  return (
-    <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-rose-50/50 via-white to-rose-50/30 pt-32 pb-16 lg:pt-48 lg:pb-24 overflow-hidden border-b border-rose-100/50">
-        {/* Soft gradient in bottom right corner */}
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-gradient-to-tl from-rose-100/20 via-white to-transparent rounded-full blur-3xl transform translate-x-1/2 translate-y-1/2"></div>
+  const [secili, setSecili] = useState<number | null>(null);
+  const kapat = useCallback(() => setSecili(null), []);
+  const onceki = useCallback(() => setSecili((i) => (i === null ? i : (i - 1 + tumGorseller.length) % tumGorseller.length)), []);
+  const sonraki = useCallback(() => setSecili((i) => (i === null ? i : (i + 1) % tumGorseller.length)), []);
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <div className="flex items-center gap-2 mb-6">
-              <span className="w-2 h-2 bg-gray-800 rounded-sm"></span>
-              <span className="text-xs font-iso font-medium uppercase tracking-wider text-gray-600">
-                ŞUBELERİMİZ
-              </span>
+  useEffect(() => {
+    if (secili === null) return;
+    const tus = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') kapat();
+      if (e.key === 'ArrowLeft') onceki();
+      if (e.key === 'ArrowRight') sonraki();
+    };
+    document.addEventListener('keydown', tus);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', tus);
+      document.body.style.overflow = '';
+    };
+  }, [secili, kapat, onceki, sonraki]);
+
+  const aktif = secili !== null ? tumGorseller[secili] : null;
+
+  return (
+    <div className="min-h-screen bg-white font-iso">
+      {/* Giriş + Özellikler */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-rose-50 via-white to-[#f7ece6] pt-28 pb-12 lg:pt-40 lg:pb-20 border-b border-rose-100/60">
+        <div className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-rose-200/40 blur-3xl" />
+        <div className="pointer-events-none absolute bottom-0 -left-24 w-72 h-72 rounded-full bg-[#e8c9b5]/40 blur-3xl" />
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-6 lg:gap-x-12 lg:gap-y-8 items-start">
+          {/* Başlık */}
+          <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1">
+            <div className="flex items-center gap-2 mb-3 sm:mb-4">
+              <span className="w-2 h-2 bg-primary rounded-sm" />
+              <span className="text-xs font-medium uppercase tracking-[0.2em] text-gray-500">Yenimahalle · Ankara</span>
             </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-medium text-gradient leading-tight mb-6">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-medium text-gradient leading-tight mb-3 sm:mb-4">
               Batıkent Şubesi
             </h1>
-            <p className="text-lg text-gray-600 leading-relaxed max-w-2xl">
-              <span className="font-medium text-gray-900">Geniş pisti ve özel girişiyle </span>
-              düğününüzün en özel anlarını yaşayacağınız Batıkent şubemiz.
+            <p className="font-classic italic text-xl sm:text-3xl text-primary-700 leading-snug mb-3 sm:mb-4">
+              Merdivenlerden süzüldüğünüz ilk andan son dansa kadar…
+            </p>
+            <p className="text-[15px] sm:text-lg text-gray-600 leading-relaxed">
+              7.5 metrelik yüksek tavanların altında, kolonsuz ve ferah salonumuzda; özel merdivenli girişinizle masalsı bir
+              ilk adım atın, süit gelin damat odanızda hayallerinize son dokunuşu yapın.
             </p>
           </div>
-        </div>
-      </section>
 
-      {/* Şube Detayları */}
-      <section className="py-8 sm:py-12 md:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 md:gap-12 items-center">
-            {/* Sol Taraf - Bilgiler */}
-            <div className="order-2 lg:order-1">
-              <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4 sm:mb-5 md:mb-6">Batıkent Şubesi</h2>
-              <p className="text-sm sm:text-base md:text-lg text-gray-600 mb-6 sm:mb-7 md:mb-8">
-                Batıkent şubemiz, geniş pisti ve özel girişiyle düğün organizasyonlarınız için ideal bir mekan sunar.
-                Kolonsuz mimarisi ve geniş alanı sayesinde konforlu bir atmosfer yaratır.
-              </p>
+          {/* Özellikler */}
+          <div className="lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2">
+            <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-500 mb-3 sm:mb-4">Öne çıkan özellikler</h2>
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
+              {ozellikler.map((o, i) => (
+                <Reveal key={o.ad} yon="zoom" gecikme={(i % 6) * 70}>
+                  <div className="group h-full rounded-2xl bg-white/90 ring-1 ring-rose-100 shadow-sm hover:shadow-lg hover:shadow-rose-900/10 hover:-translate-y-1 transition-all duration-300 p-2.5 sm:p-4 flex items-center gap-2.5 sm:gap-3">
+                    <span className="flex-shrink-0 w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-primary to-[#d48a8c] text-white flex items-center justify-center shadow-md shadow-primary/30 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+                      <Ikon d={ikonlar[o.ikon]} className="w-5 h-5 sm:w-6 sm:h-6" />
+                    </span>
+                    <span className="text-[12.5px] sm:text-[15px] font-medium text-gray-800 leading-snug">{o.ad}</span>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
 
-              <div className="space-y-4 sm:space-y-5 md:space-y-6">
-                <div className="flex items-start">
-                  <div className="bg-primary/10 p-2 sm:p-3 rounded-lg mr-3 sm:mr-4 flex-shrink-0">
-                    <svg className="w-5 h-5 sm:w-6 sm:h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-1 sm:mb-2">Adres</h3>
-                    <p className="text-sm sm:text-base text-gray-600 break-words">İvedik OSB, 1439. Sk. No: 1 İç Kapı: 121, 06378 Yenimahalle/Ankara</p>
-                  </div>
+          {/* Sayılar ve butonlar */}
+          <div className="lg:col-span-5 lg:col-start-1 lg:row-start-2">
+            <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-6">
+              {[
+                ['850', 'kişiye kadar'],
+                ['2', 'salon'],
+                ['7.5 m', 'tavan'],
+              ].map(([sayi, etiket]) => (
+                <div key={etiket} className="rounded-2xl bg-white/80 backdrop-blur ring-1 ring-rose-100 shadow-sm px-3 py-3 text-center">
+                  <div className="text-xl sm:text-2xl font-display font-semibold text-primary">{sayi}</div>
+                  <div className="text-[11px] sm:text-xs uppercase tracking-wider text-gray-500">{etiket}</div>
                 </div>
-
-                <div className="flex items-start">
-                  <div className="bg-primary/10 p-2 sm:p-3 rounded-lg mr-3 sm:mr-4 flex-shrink-0">
-                    <svg className="w-5 h-5 sm:w-6 sm:h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-1 sm:mb-2">Telefon</h3>
-                    <p className="text-sm sm:text-base text-gray-600 break-all">+90 553 394 92 00</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start">
-                  <div className="bg-primary/10 p-2 sm:p-3 rounded-lg mr-3 sm:mr-4 flex-shrink-0">
-                    <svg className="w-5 h-5 sm:w-6 sm:h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-1 sm:mb-2">E-posta</h3>
-                    <p className="text-sm sm:text-base text-gray-600 break-all">roseweddingivedik@gmail.com</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start">
-                  <div className="bg-primary/10 p-2 sm:p-3 rounded-lg mr-3 sm:mr-4 flex-shrink-0">
-                    <svg className="w-5 h-5 sm:w-6 sm:h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-1 sm:mb-2">Maksimum Kapasite</h3>
-                    <p className="text-sm sm:text-base text-gray-600">850 kişi</p>
-                  </div>
-                </div>
-              </div>
+              ))}
             </div>
 
-            {/* Sağ Taraf - Özellikler */}
-            <div className="bg-gray-50 rounded-lg p-4 sm:p-6 md:p-8 order-1 lg:order-2">
-              <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4 sm:mb-5 md:mb-6">Özellikler</h3>
-              <div className="space-y-3 sm:space-y-4">
-                <div className="flex items-center">
-                  <svg className="w-4 h-4 sm:w-5 sm:h-5 text-primary mr-2 sm:mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span className="text-sm sm:text-base text-gray-700">Merdivenli Özel Gelin Damat Giriş Yolu</span>
-                </div>
-                <div className="flex items-center">
-                  <svg className="w-4 h-4 sm:w-5 sm:h-5 text-primary mr-2 sm:mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span className="text-sm sm:text-base text-gray-700">Kolonsuz Mimari</span>
-                </div>
-                <div className="flex items-center">
-                  <svg className="w-4 h-4 sm:w-5 sm:h-5 text-primary mr-2 sm:mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span className="text-sm sm:text-base text-gray-700">7.5 Metre Tavan Yüksekliği</span>
-                </div>
-                <div className="flex items-center">
-                  <svg className="w-4 h-4 sm:w-5 sm:h-5 text-primary mr-2 sm:mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span className="text-sm sm:text-base text-gray-700">VIP Süit Gelin Damat Odası</span>
-                </div>
-                <div className="flex items-center">
-                  <svg className="w-4 h-4 sm:w-5 sm:h-5 text-primary mr-2 sm:mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span className="text-sm sm:text-base text-gray-700">Geniş Pist</span>
-                </div>
-                <div className="flex items-center">
-                  <svg className="w-4 h-4 sm:w-5 sm:h-5 text-primary mr-2 sm:mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span className="text-sm sm:text-base text-gray-700">Teras Alanı</span>
-                </div>
-                <div className="flex items-center">
-                  <svg className="w-4 h-4 sm:w-5 sm:h-5 text-primary mr-2 sm:mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span className="text-sm sm:text-base text-gray-700">Mescit</span>
-                </div>
-                <div className="flex items-center">
-                  <svg className="w-4 h-4 sm:w-5 sm:h-5 text-primary mr-2 sm:mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span className="text-sm sm:text-base text-gray-700">Palyaçolu Çocuk Oyun Alanı</span>
-                </div>
-                <div className="flex items-center">
-                  <svg className="w-4 h-4 sm:w-5 sm:h-5 text-primary mr-2 sm:mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span className="text-sm sm:text-base text-gray-700">Bebek Bakım Odası</span>
-                </div>
-                <div className="flex items-center">
-                  <svg className="w-4 h-4 sm:w-5 sm:h-5 text-primary mr-2 sm:mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span className="text-sm sm:text-base text-gray-700">Gelişmiş İklimlendirme Sistemi</span>
-                </div>
-              </div>
-
-              <div className="mt-8">
-                <h4 className="text-lg font-semibold text-gray-900 mb-4">Hizmetlerimiz</h4>
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="text-sm text-gray-600">• Düğün Organizasyonu</div>
-                  <div className="text-sm text-gray-600">• Nikah Töreni</div>
-                  <div className="text-sm text-gray-600">• Sünnet Düğünü</div>
-                  <div className="text-sm text-gray-600">• Doğum Günü</div>
-                  <div className="text-sm text-gray-600">• Kurumsal Etkinlik</div>
-                  <div className="text-sm text-gray-600">• Toplantı & Seminer</div>
-                </div>
-              </div>
+            <div className="flex flex-wrap gap-3">
+              <IsoButton to="/rezervasyon" size="sm" className="btn-white-gradient text-gradient">
+                RANDEVU AL
+              </IsoButton>
+              <a
+                href={whatsappLink(TELEFON)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#25D366] text-white text-sm font-semibold tracking-wide shadow-sm hover:bg-[#1ebe5b] hover:shadow-md transition-all duration-300"
+              >
+                <WhatsAppIcon className="w-5 h-5" />
+                WHATSAPP
+              </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Konum ve İletişim - Yan Yana */}
-      <section className="py-8 sm:py-12 md:py-16 bg-gray-50">
+      {/* Salon görselleri */}
+      <section className="py-12 lg:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-6 sm:mb-8 md:mb-12">
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2 sm:mb-3 md:mb-4">Konumumuz ve İletişim</h2>
-            <p className="text-base sm:text-lg md:text-xl text-gray-600 px-4">Batıkent şubemizin konumunu haritada görüntüleyebilir ve bizimle iletişime geçebilirsiniz</p>
-          </div>
+          <Reveal className="mb-8 lg:mb-10 max-w-2xl">
+            <span className="text-xs font-medium uppercase tracking-[0.2em] text-gray-500">Salonumuz</span>
+            <h2 className="mt-2 text-3xl sm:text-4xl font-display font-medium text-gradient">Ferah, ışıltılı ve tamamen sizin</h2>
+            <p className="mt-3 text-gray-600">Düğün anlarını galerimizde paylaşıyoruz; burada salonumuzu sizin hayalinizi bekleyen haliyle görün.</p>
+          </Reveal>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 md:gap-8">
-            {/* Harita Bölümü */}
-            <div className="bg-white rounded-3xl shadow-lg overflow-hidden" style={{ boxShadow: '0 8px 30px -8px rgba(164, 88, 90, 0.12), 0 4px 12px -4px rgba(164, 88, 90, 0.08)' }}>
-              <div className="h-64 sm:h-80 md:h-96">
-                <iframe
-                  src="https://www.google.com/maps?q=1439.+Sokak+Rose+Wedding+Hall+İvedik&output=embed&zoom=17&markers=color:red|Rose+Wedding+Hall+İvedik"
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0 }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  title="Batıkent Şubesi Konumu"
-                ></iframe>
-              </div>
-              <div className="p-4 sm:p-5 md:p-6">
-                <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-2">Batıkent Şubesi</h3>
-                <p className="text-sm sm:text-base text-gray-600 mb-3 sm:mb-4 break-words">İvedik OSB, 1439. Sk. No: 1 İç Kapı: 121, 06378 Yenimahalle/Ankara</p>
+          <div className="grid grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 gap-3 sm:gap-4 lg:h-[560px]">
+            <Reveal yon="left" className="col-span-2 lg:row-span-2 aspect-[3/2] lg:aspect-auto">
+              <GorselKart g={salonGorselleri[1]} onAc={() => setSecili(1)} sizes="(min-width:1024px) 50vw, 100vw" eager />
+            </Reveal>
+            <Reveal yon="right" className="col-span-2 aspect-[3/2] lg:aspect-auto">
+              <GorselKart g={salonGorselleri[2]} onAc={() => setSecili(2)} sizes="(min-width:1024px) 50vw, 100vw" />
+            </Reveal>
+            <Reveal yon="up" className="aspect-square lg:aspect-auto">
+              <GorselKart g={salonGorselleri[0]} onAc={() => setSecili(0)} sizes="(min-width:1024px) 25vw, 50vw" />
+            </Reveal>
+            <Reveal yon="up" gecikme={120} className="aspect-square lg:aspect-auto">
+              <GorselKart g={salonGorselleri[3]} onAc={() => setSecili(3)} sizes="(min-width:1024px) 25vw, 50vw" />
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* Süit gelin damat odası */}
+      <section className="py-12 lg:py-20 bg-gradient-to-b from-[#f7ece6] via-rose-50/60 to-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal className="mb-8 lg:mb-10 max-w-2xl">
+            <span className="text-xs font-medium uppercase tracking-[0.2em] text-gray-500">VIP Süit</span>
+            <h2 className="mt-2 text-3xl sm:text-4xl font-display font-medium text-gradient">Gelin Damat Odası</h2>
+            <p className="mt-3 text-gray-600">Büyük anın öncesinde nefes alacağınız, hazırlanacağınız ve sevdiklerinizle baş başa kalacağınız size özel alan.</p>
+          </Reveal>
+
+          <div className="-mx-4 px-4 sm:mx-0 sm:px-0 flex sm:grid sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 overflow-x-auto sm:overflow-visible snap-x snap-mandatory pb-2">
+            {gelinOdasiGorselleri.map((g, i) => (
+              <Reveal key={g.ad} yon="up" gecikme={i * 90} className="flex-shrink-0 w-[70%] sm:w-auto snap-center aspect-[3/4]">
+                <GorselKart g={g} onAc={() => setSecili(salonGorselleri.length + i)} sizes="(min-width:1024px) 20vw, (min-width:640px) 33vw, 70vw" />
+              </Reveal>
+            ))}
+          </div>
+          <p className="sm:hidden mt-2 text-xs text-gray-400 text-center">Diğer görseller için kaydırın →</p>
+        </div>
+      </section>
+
+      {/* Hizmetlerimiz */}
+      <section className="py-12 lg:py-16 bg-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <Reveal>
+            <span className="text-xs font-medium uppercase tracking-[0.2em] text-gray-500">Hizmetlerimiz</span>
+            <h2 className="mt-2 text-3xl sm:text-4xl font-display font-medium text-gradient mb-8">Her güzel başlangıç için</h2>
+          </Reveal>
+          <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
+            {hizmetler.map((h, i) => (
+              <Reveal key={h} yon="zoom" gecikme={i * 80}>
+                <span className="inline-flex items-center gap-2 rounded-full px-5 py-3 bg-gradient-to-r from-primary to-[#c47a7d] text-white text-sm sm:text-base font-medium shadow-md shadow-primary/25">
+                  <Ikon d="M12 21s-7-4.35-7-10a4 4 0 017-2.65A4 4 0 0119 11c0 5.65-7 10-7 10z" className="w-4 h-4" />
+                  {h}
+                </span>
+              </Reveal>
+            ))}
+          </div>
+          <Reveal className="mt-6">
+            <div className="inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-3 rounded-2xl bg-rose-50/70 ring-1 ring-rose-100 px-5 py-4 text-sm text-gray-700">
+              <span className="font-semibold text-primary-700">Kurumsal Etkinlikler</span>
+              <span className="hidden sm:inline text-rose-300">•</span>
+              <span>Toplantı, seminer ve lansmanlarınız için de kapılarımız açık.</span>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Konum ve iletişim (tek yer) */}
+      <section className="py-12 lg:py-20 bg-gradient-to-br from-rose-50/70 via-white to-[#f7ece6]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal className="grid lg:grid-cols-5 rounded-3xl overflow-hidden bg-white shadow-xl shadow-rose-900/10 ring-1 ring-rose-100">
+            <div className="lg:col-span-2 p-6 sm:p-8 lg:p-10 flex flex-col">
+              <span className="text-xs font-medium uppercase tracking-[0.2em] text-gray-500">Konum ve iletişim</span>
+              <h2 className="mt-2 text-2xl sm:text-3xl font-display font-medium text-gradient mb-6">Sizi salonumuzda ağırlayalım</h2>
+              <ul className="space-y-4 text-gray-700">
+                <li className="flex gap-3">
+                  <span className="flex-shrink-0 w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+                    <Ikon d="M17.66 16.66L13.41 20.9a2 2 0 01-2.83 0l-4.24-4.24a8 8 0 1111.32 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z" className="w-5 h-5" />
+                  </span>
+                  <span className="text-sm sm:text-base pt-2">{ADRES}</span>
+                </li>
+                <li className="flex gap-3 items-center">
+                  <span className="flex-shrink-0 w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+                    <Ikon d="M3 5a2 2 0 012-2h3.28a1 1 0 01.95.68l1.5 4.5a1 1 0 01-.5 1.2l-2.26 1.13a11 11 0 005.52 5.52l1.13-2.26a1 1 0 011.2-.5l4.5 1.5a1 1 0 01.68.95V19a2 2 0 01-2 2h-1C9.72 21 3 14.28 3 6V5z" className="w-5 h-5" />
+                  </span>
+                  <a href="tel:+905533949200" className="text-sm sm:text-base hover:text-primary transition-colors">{TELEFON}</a>
+                </li>
+                <li className="flex gap-3 items-center">
+                  <span className="flex-shrink-0 w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+                    <Ikon d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" className="w-5 h-5" />
+                  </span>
+                  <a href={`mailto:${EPOSTA}`} className="text-sm sm:text-base break-all hover:text-primary transition-colors">{EPOSTA}</a>
+                </li>
+              </ul>
+              <div className="mt-8 flex flex-wrap gap-3">
                 <a
                   href="https://share.google/UXXnXgOAlStYZRLgc"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center bg-primary text-white px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-lg text-sm sm:text-base font-semibold hover:bg-primary-700 transition-colors duration-300"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary text-white text-sm font-semibold hover:bg-primary-700 transition-colors"
                 >
-                  <svg className="w-4 h-4 sm:w-5 sm:h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
-                    <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />
-                    <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05" />
-                    <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" />
-                  </svg>
-                  Google Maps'te Gör
+                  <Ikon d="M17.66 16.66L13.41 20.9a2 2 0 01-2.83 0l-4.24-4.24a8 8 0 1111.32 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z" className="w-4 h-4" />
+                  YOL TARİFİ AL
+                </a>
+                <a
+                  href={whatsappLink(TELEFON)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#25D366] text-white text-sm font-semibold hover:bg-[#1ebe5b] transition-colors"
+                >
+                  <WhatsAppIcon className="w-4 h-4" />
+                  WHATSAPP
                 </a>
               </div>
             </div>
-
-            {/* İletişim Bölümü */}
-            <div className="bg-white rounded-lg shadow-lg p-4 sm:p-6 md:p-8">
-              <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4 sm:mb-5 md:mb-6 text-center">İletişim Bilgileri</h3>
-              <div className="space-y-4 sm:space-y-5 md:space-y-6">
-                <div className="text-center">
-                  <div className="bg-primary/10 p-4 sm:p-5 md:p-6 rounded-full w-16 h-16 sm:w-18 sm:h-18 md:w-20 md:h-20 mx-auto mb-3 sm:mb-4 flex items-center justify-center">
-                    <svg className="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                    </svg>
-                  </div>
-                  <h4 className="text-base sm:text-lg font-semibold text-gray-900 mb-1 sm:mb-2">Telefon</h4>
-                  <a href="tel:+905533949200" className="text-sm sm:text-base text-gray-600 hover:text-primary transition-colors break-all">
-                    +90 553 394 92 00
-                  </a>
-                </div>
-
-                <div className="text-center">
-                  <div className="bg-primary/10 p-4 sm:p-5 md:p-6 rounded-full w-16 h-16 sm:w-18 sm:h-18 md:w-20 md:h-20 mx-auto mb-3 sm:mb-4 flex items-center justify-center">
-                    <svg className="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                    </svg>
-                  </div>
-                  <h4 className="text-base sm:text-lg font-semibold text-gray-900 mb-1 sm:mb-2">E-posta</h4>
-                  <a href="mailto:roseweddingivedik@gmail.com" className="text-sm sm:text-base text-gray-600 hover:text-primary transition-colors break-all">
-                    roseweddingivedik@gmail.com
-                  </a>
-                </div>
-
-                <div className="text-center">
-                  <div className="bg-primary/10 p-6 rounded-full w-20 h-20 mx-auto mb-4 flex items-center justify-center">
-                    <svg className="w-10 h-10 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
-                  </div>
-                  <h4 className="text-lg font-semibold text-gray-900 mb-2">Adres</h4>
-                  <p className="text-gray-600">İvedik OSB, 1439. Sk. No: 1 İç Kapı: 121, 06378 Yenimahalle/Ankara</p>
-                </div>
-              </div>
+            <div className="lg:col-span-3 h-72 sm:h-96 lg:h-auto lg:min-h-[420px]">
+              <iframe
+                src="https://www.google.com/maps?q=1439.+Sokak+Rose+Wedding+Hall+İvedik&output=embed&zoom=17"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Batıkent Şubesi Konumu"
+              />
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
+      {/* Büyük görsel görüntüleyici */}
+      {aktif && (
+        <div className="fixed inset-0 z-[9999] bg-black/95 flex items-center justify-center p-4" onClick={kapat} role="dialog" aria-modal="true">
+          <button type="button" onClick={kapat} className="absolute top-4 right-4 w-11 h-11 flex items-center justify-center rounded-full border border-white/20 text-white hover:bg-white/10" aria-label="Kapat">
+            <Ikon d="M6 18L18 6M6 6l12 12" className="w-5 h-5" />
+          </button>
+          <button
+            type="button"
+            onClick={(e) => { e.stopPropagation(); onceki(); }}
+            className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-black/40 border border-white/20 text-white hover:bg-white/10"
+            aria-label="Önceki görsel"
+          >
+            <Ikon d="M15 19l-7-7 7-7" className="w-5 h-5" />
+          </button>
+          <button
+            type="button"
+            onClick={(e) => { e.stopPropagation(); sonraki(); }}
+            className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-black/40 border border-white/20 text-white hover:bg-white/10"
+            aria-label="Sonraki görsel"
+          >
+            <Ikon d="M9 5l7 7-7 7" className="w-5 h-5" />
+          </button>
+          <figure className="max-w-6xl w-full flex flex-col items-center" onClick={(e) => e.stopPropagation()}>
+            <img
+              key={aktif.ad}
+              src={yol(aktif.ad, 'b')}
+              alt={`Rose Wedding Hall - ${aktif.aciklama}`}
+              className="max-w-full max-h-[85vh] w-auto h-auto object-contain rounded-lg"
+              style={{ backgroundImage: `url(${yol(aktif.ad, 'k')})`, backgroundSize: 'contain', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }}
+            />
+            <figcaption className="mt-3 text-white/80 text-sm">
+              {aktif.aciklama} · {secili! + 1} / {tumGorseller.length}
+            </figcaption>
+          </figure>
+        </div>
+      )}
     </div>
   );
 };
