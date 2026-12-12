@@ -52,7 +52,6 @@ const YorumKarti: React.FC<{ yorum: Yorum; index: number }> = ({ yorum, index })
             </svg>
           ))}
         </div>
-        <span className="text-xs text-gray-500">Google yorumu</span>
       </div>
 
       <p className="text-gray-700 text-[15px] leading-relaxed whitespace-pre-line">{gosterilen}</p>

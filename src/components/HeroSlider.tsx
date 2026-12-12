@@ -99,7 +99,7 @@ const HeroSlider: React.FC<HeroSliderProps> = ({
   if (slides.length === 0) return null;
 
   return (
-    <div className="relative w-full h-full min-h-[400px] overflow-hidden rounded-lg border border-iso-border">
+    <div className="relative w-full h-full min-h-[400px] overflow-hidden rounded-lg border border-rose-100 shadow-[0_24px_60px_-14px_rgba(164,88,90,0.45),0_8px_24px_-8px_rgba(164,88,90,0.25)]">
       {/* Slides */}
       {slides.map((slide, index) => (
         <div

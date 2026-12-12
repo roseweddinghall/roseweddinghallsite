@@ -178,7 +178,7 @@ const Home: React.FC = () => {
                     Etimesgut
                   </span>
                 </div>
-                <h3 className="text-2xl lg:text-3xl font-display font-medium mb-3 text-gradient transition-all duration-300">
+                <h3 className="inline-block text-2xl sm:text-3xl md:text-4xl font-display font-medium tracking-wide mb-3 text-gradient">
                   ERYAMAN
                 </h3>
                 <p className="text-gray-600 mb-4">
@@ -213,7 +213,7 @@ const Home: React.FC = () => {
                     Yenimahalle
                   </span>
                 </div>
-                <h3 className="text-2xl lg:text-3xl font-display font-medium mb-3 text-gradient transition-all duration-300">
+                <h3 className="inline-block text-2xl sm:text-3xl md:text-4xl font-display font-medium tracking-wide mb-3 text-gradient">
                   BATIKENT
                 </h3>
                 <p className="text-gray-600 mb-4">
