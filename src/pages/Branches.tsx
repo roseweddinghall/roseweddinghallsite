@@ -2,7 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { subeler } from '../data/subeler';
 import { Ikon, ikonlar, Reveal } from '../components/SubeSayfasi';
-import { WhatsAppIcon, whatsappLink } from '../components/WhatsAppButton';
 
 const Branches: React.FC = () => {
   return (
@@ -47,13 +46,6 @@ const Branches: React.FC = () => {
                       className="absolute inset-0 w-full h-full object-cover transition-transform duration-[2000ms] ease-out group-hover:scale-110"
                     />
                     <span className="absolute inset-0 bg-gradient-to-t from-[#3d1f22]/85 via-[#572c30]/25 to-transparent" />
-                    <span className="absolute top-4 left-4 sm:top-6 sm:left-6 flex flex-wrap gap-2">
-                      {sube.salonlar.map((s) => (
-                        <span key={s.ad} className="rounded-full bg-white/20 backdrop-blur-md ring-1 ring-white/40 text-white text-xs sm:text-sm font-medium px-3 py-1.5">
-                          {s.ad} · {s.kapasite} kişi
-                        </span>
-                      ))}
-                    </span>
                     <span className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
                       <span className="block text-xs sm:text-sm uppercase tracking-[0.25em] text-rose-100/90 mb-1">{sube.ilce}</span>
                       <span className="block text-4xl sm:text-5xl font-display font-medium text-white leading-tight">{sube.ad}</span>
@@ -66,7 +58,16 @@ const Branches: React.FC = () => {
 
                   {/* Bilgiler */}
                   <div className="p-6 sm:p-8 lg:p-10 flex flex-col">
-                    <p className="font-classic italic text-xl sm:text-2xl text-primary-700 leading-snug mb-6">{sube.tanitim}</p>
+                    <div className="grid grid-cols-2 gap-3 mb-6">
+                      {sube.salonlar.map((s) => (
+                        <div key={s.ad} className="rounded-2xl bg-gradient-to-br from-rose-50 to-white ring-1 ring-rose-100 shadow-sm px-4 py-3 text-center">
+                          <div className="text-2xl sm:text-3xl font-display font-semibold text-primary leading-none">
+                            {s.kapasite} <span className="text-sm sm:text-base font-medium text-primary/70">kişilik</span>
+                          </div>
+                          <div className="mt-1.5 text-xs sm:text-sm uppercase tracking-wider text-gray-600">{s.ad}</div>
+                        </div>
+                      ))}
+                    </div>
 
                     <div className="grid grid-cols-2 gap-2 sm:gap-2.5 mb-6">
                       {sube.ozellikler.map((o, i) => (
@@ -95,7 +96,7 @@ const Branches: React.FC = () => {
                           title={`${sube.ad} Konumu`}
                         />
                       </div>
-                      <div className="sm:col-span-2 flex flex-col justify-center gap-1 text-sm text-gray-600">
+                      <div className="sm:col-span-2 flex flex-col justify-center gap-1.5 text-[15px] sm:text-base text-gray-700">
                         <span className="leading-snug">{sube.adres}</span>
                         <a href={`tel:${sube.telefon.replace(/\s/g, '')}`} className="font-medium text-gray-900 hover:text-primary transition-colors">
                           {sube.telefon}
@@ -111,24 +112,6 @@ const Branches: React.FC = () => {
                         DETAYLARI İNCELE
                         <Ikon d="M5 12h14M13 6l6 6-6 6" className="w-4 h-4" />
                       </Link>
-                      <a
-                        href={sube.haritaLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border-2 border-primary/70 text-primary text-sm font-semibold hover:bg-rose-50 transition-colors"
-                      >
-                        YOL TARİFİ
-                      </a>
-                      <a
-                        href={whatsappLink(sube.telefon)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${sube.ad} WhatsApp`}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#25D366] text-white text-sm font-semibold hover:bg-[#1ebe5b] transition-colors"
-                      >
-                        <WhatsAppIcon className="w-4 h-4" />
-                        WHATSAPP
-                      </a>
                     </div>
                   </div>
                 </article>

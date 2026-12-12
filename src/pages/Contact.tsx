@@ -1,5 +1,4 @@
 import React from 'react';
-import IsoButton from '../components/IsoButton';
 import { WhatsAppIcon, whatsappLink } from '../components/WhatsAppButton';
 
 const Contact: React.FC = () => {
@@ -40,8 +39,8 @@ const Contact: React.FC = () => {
               Sizinle iletişime geçmek için sabırsızlanıyoruz.
             </h1>
             <p className="text-lg text-gray-600 leading-relaxed">
-              Düğününüzle ilgili tüm sorularınız için bizimle iletişime geçebilir,
-              randevu alabilir ve rezervasyon yapabilirsiniz.
+              Düğününüzle ilgili tüm sorularınız için bizimle telefon veya WhatsApp üzerinden
+              iletişime geçebilirsiniz.
             </p>
           </div>
         </div>
@@ -61,8 +60,8 @@ const Contact: React.FC = () => {
                       ŞUBE
                     </span>
                   </div>
-                  <h2 className="text-2xl lg:text-3xl font-display font-medium text-gray-900 mb-6">
-                    {branch.name}
+                  <h2 className="inline-block text-2xl sm:text-3xl md:text-4xl font-display font-medium tracking-wide text-gradient mb-6">
+                    {branch.name.replace(' Şubesi', '').toLocaleUpperCase('tr-TR')}
                   </h2>
 
                   <div className="space-y-4">
@@ -110,9 +109,6 @@ const Contact: React.FC = () => {
                       <WhatsAppIcon className="w-5 h-5" />
                       WHATSAPP'TAN YAZIN
                     </a>
-                    <IsoButton to="/rezervasyon" size="sm" className="btn-white-gradient text-gradient">
-                      RANDEVU AL
-                    </IsoButton>
                   </div>
                 </div>
 

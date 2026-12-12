@@ -4,11 +4,12 @@ import { Link } from 'react-router-dom';
 const Footer: React.FC = () => {
   const quickLinks = [
     { path: '/', label: 'Ana Sayfa' },
-    { path: '/hakkimizda', label: 'Hakkımızda' },
     { path: '/subelerimiz', label: 'Şubelerimiz' },
     { path: '/galeri', label: 'Galeri' },
-    { path: '/yorumlar', label: 'Yorumlar' },
     { path: '/is-birlikleri', label: 'İş Birlikleri' },
+    { path: '/yorumlar', label: 'Yorumlar' },
+    { path: '/sikca-sorulan-sorular', label: 'Sıkça Sorulan Sorular' },
+    { path: '/hakkimizda', label: 'Hakkımızda' },
     { path: '/iletisim', label: 'İletişim' },
   ];
 
