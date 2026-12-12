@@ -69,7 +69,30 @@ const YorumKarti: React.FC<{ yorum: Yorum; index: number }> = ({ yorum, index })
   );
 };
 
+type Sube = NonNullable<Yorum['sube']>;
+
+const SUBE_BUTONLARI: { sube: Sube; etiket: string }[] = [
+  { sube: 'Eryaman Şubesi', etiket: 'ERYAMAN' },
+  { sube: 'Batıkent Şubesi', etiket: 'BATIKENT' },
+];
+
+// Sayfa ilk açıldığında yorumlar şubelere göre karışık görünsün
+const karistir = (liste: Yorum[]): Yorum[] => {
+  const kopya = [...liste];
+  for (let i = kopya.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [kopya[i], kopya[j]] = [kopya[j], kopya[i]];
+  }
+  return kopya;
+};
+
 const Reviews: React.FC = () => {
+  const [karisikYorumlar] = useState<Yorum[]>(() => karistir(yorumlar));
+  const [seciliSube, setSeciliSube] = useState<Sube | null>(null);
+  const gosterilen = seciliSube
+    ? karisikYorumlar.filter((y) => y.sube === seciliSube)
+    : karisikYorumlar;
+
   const [stats, setStats] = useState({
     rating: 0,
     reviews: 0,
@@ -193,8 +216,28 @@ const Reviews: React.FC = () => {
       {/* Yorumlar */}
       <section className="py-10 bg-gradient-to-b from-white via-rose-50/30 to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="columns-1 md:columns-2 lg:columns-3 gap-6">
-            {yorumlar.map((yorum, index) => (
+          <div className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-10">
+            {SUBE_BUTONLARI.map(({ sube, etiket }) => {
+              const aktif = seciliSube === sube;
+              return (
+                <button
+                  key={sube}
+                  type="button"
+                  aria-pressed={aktif}
+                  onClick={() => setSeciliSube(aktif ? null : sube)}
+                  className={`px-7 sm:px-9 py-2.5 rounded-full border text-sm sm:text-base font-display font-medium tracking-[0.15em] transition-all duration-300 ${
+                    aktif
+                      ? 'bg-gradient-to-r from-[#a4585a] to-[#d9a0a0] text-white border-transparent shadow-lg shadow-rose-200'
+                      : 'bg-white text-[#a4585a] border-[#a4585a]/40 hover:border-[#a4585a] hover:shadow-md'
+                  }`}
+                >
+                  {etiket}
+                </button>
+              );
+            })}
+          </div>
+          <div key={seciliSube ?? 'hepsi'} className="columns-1 md:columns-2 lg:columns-3 gap-6">
+            {gosterilen.map((yorum, index) => (
               <YorumKarti key={yorum.ad} yorum={yorum} index={index} />
             ))}
           </div>
