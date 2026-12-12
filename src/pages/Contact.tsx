@@ -60,8 +60,8 @@ const Contact: React.FC = () => {
                       ŞUBE
                     </span>
                   </div>
-                  <h2 className="text-2xl lg:text-3xl font-display font-medium text-gray-900 mb-6">
-                    {branch.name}
+                  <h2 className="inline-block text-2xl sm:text-3xl md:text-4xl font-display font-medium tracking-wide text-gradient mb-6">
+                    {branch.name.replace(' Şubesi', '').toLocaleUpperCase('tr-TR')}
                   </h2>
 
                   <div className="space-y-4">

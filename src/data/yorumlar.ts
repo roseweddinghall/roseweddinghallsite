@@ -197,6 +197,116 @@ Başta Ömür Şef, Şeyma Hanım ve Yaren Hanım olmak üzere tüm ekibe sonsuz
 
 Pelin & Talha`,
   },
+  {
+    ad: 'Pınar Keskin',
+    sube: 'Batıkent Şubesi',
+    metin: `O kadar güzel bir salon ki gerçekten her şey çok ince düşünülmüş. Salon şefimiz Hüseyin abi ile nedimem Nurcan ablaya çok teşekkürler ilgileri alakaları çok güzeldi çok memnun kaldık. Servis hızlıydı yemekleri sıcaktı. Güler yüzleri ile bizi ve herkesi hoş karşıladılar. Misafirlerimiz de memnun kalmış daha da mutlu olduk. Teşekkür ederiz her şey için :)`,
+  },
+  {
+    ad: 'Rabia Ulutürk',
+    sube: 'Batıkent Şubesi',
+    metin: `Düğünümüzde rose wedding hall ivedik tercih ettik. Nedimemden müziklere kadar her şey harikaydı. 🥰✨ Tüm süreç boyunca gösterdiğiniz ilgi, emek ve enerjiniz için çok teşekkür ederiz. Sayenizde düğünümüz tam hayal ettiğimiz gibi, hatta daha da güzel oldu. Her şey için emeğinize sağlık, iyi ki sizi tercih etmişiz. ❤️`,
+  },
+  {
+    ad: 'Samet Bgc',
+    sube: 'Batıkent Şubesi',
+    metin: `Çok kısa zaman önce düğünümüzü gerçekleştirdik.
+İlk görüşmeden düğünümüzün son anına kadar her konuda ilgi, alaka ve güler yüz gördük. Salonun şıklığı, temizliği, düzeni, müzikler, organizasyon ve çalışanların profesyonelliği gerçekten harikaydı. Her şey tam istediğimiz gibi, hatta beklentimizin de üzerinde gerçekleşti. Bu arada gelin hanımla ilgilenen düğünün başından sonuna kadar gelinin her anında yardımcı olan Nurcan hanıma ve Salon şefi Hüseyin abiye tüm organizasyona hakimliği her durumda yanımda olmasından dolayı çok teşekkürlerimi sunarım.`,
+  },
+  {
+    ad: 'Savaş Ağarlı',
+    sube: 'Batıkent Şubesi',
+    metin: `09.09.2026 da gerçekleşen düğünümüzde bizleri o kadar çok rahatlattılar ki uzun zamandır böyle bir salon ilgisi görmedim. Her şey kusursuz şekilde ilerledi. Gelen misafirlerimizin hepsi son derece memnun kaldılar. Özellikle salonun güzelliği ve garsonların hizmeti süperdi. Ayrıca nedimenin gelinle ilgisi anlatamam yani o kadar harikaydı ki kendisine çok teşekkür ediyoruz. Kısa lafın kısası biz düğün sahibi ve gelen misafirlerimiz herkes memnun kaldık. Düğünü olacak bütün herkese kesinlikle tavsiye ederim.`,
+  },
+  {
+    ad: 'Sebre Özdamar',
+    sube: 'Batıkent Şubesi',
+    metin: `Salon arayışımız sırasında karşıma çıktığı için şanslı hissettiğim yerdir burası. Salonun ferahlığı tavan yüksekliği kolonsuz oluşu aksesuar ışıklandırmalar gibi ince detaylar seçimdeki büyük etkenlerdendi bunların yanı sıra Yaren hanımın ilgisi aklıma o an gelmeyen şeylerin bile önceden düşünülmüş olup anlatması güvenilir bir ekiple birlikte bu yolculuğu tamamlayacağımı düşündürdü. Diğer salonlarda ücretli sunulan bazı hizmetlerin burda hizmete dahil edilmesi çok büyük artılardan. Kesinlikle öneririm 👍🏻
+19.09.26 olan düğünümün sabahı Tayland yolunda
+5 ay önce yazdığım yorumu sonunda güncelleyebiliyorum 😇 herşeyi ile içimize sinen bizim ve misafirlerimizin memnuniyet ile ayrıldığı bir gece geçirdik. öncelikle geçen bu süreçte her konuda yardımcı olan gelinlerine müzik listesi örnekleri bile hazırlayan Yaren hanıma, muhteşem eğlenceli bir dış çekim geçirdiğimiz harika fotoğraflar yakalayan ve düğünümüzde bizi yalnız bırakmayan Batuhan beye, o gün her imdadımıza yetişen sevgili nedimem Nurcan hanıma ve bizi şakinleştiren çılgın sağdıcımızı her türlü idare eden Hüseyin şefe ve tüm Rose Wedding İvedik ailesine çok ama çok teşekkür ediyorum.`,
+  },
+  {
+    ad: 'Selenay Yiğit',
+    sube: 'Batıkent Şubesi',
+    metin: `23.08.26 düğün gerçekleştik gerçekten mükemmel ilgililerdi. Özellikle Nedimem Nurcan Hanıma çok ama çok minnettarım kendisi olabilecek bütün aksiliklerin önüne geçti o olmasaydı bir çok şeyde çok zorlanırdım Hüseyin bey ve diğer ekip arkadaşlarına da teşekkür ederim birlikte koordine ederek çok güzel bir organizasyon hazırladılar. Nurcan hanım harika bir nedimesiniz❤️❤️`,
+  },
+  {
+    ad: 'Selin Yurttaş',
+    sube: 'Batıkent Şubesi',
+    metin: `12 eylülde angel salonda düğünümüz oldu. Her şey istediğimiz gibiydi. Başından beri her isteğimizi yerine getiren Yaren hanıma, düğün günü için Şeyma hanım, serdar bey ve ömür beye teşekkür ederiz. Misafirlerimiz memnun ayrıldı. Herkes eğlendi, yemekler gayet iyiydi. Emekleriniz için teşekkürler 😊`,
+  },
+  {
+    ad: 'Mehmet Ali',
+    sube: 'Batıkent Şubesi',
+    metin: `İlgi alaka üst düzey tüm yakınlarıma önerdim, Düğün yapacak çiftlere tavsiyemdir. Düğünde gelinle damatla ne kadar ilgileniliyorsa, misafirlerle de aynı şekilde ilgileniliyor. Savaş bey ve ekibine teşekkürler.`,
+  },
+  {
+    ad: 'Sema Nur Macit',
+    sube: 'Batıkent Şubesi',
+    metin: `Rose Wedding Hall'da düğünümüzü 9 Ağustos'ta gerçekleştirdik. Hayal etsem bu kadar güzel olacağını düşünemezdim.
+
+Her şeyi tamamen akışına bıraktık ve iyi ki de bırakmışız. Başta Savaş Bey, Şeyma Hanım, Hüseyin Bey ve Ömür Bey olmak üzere emeği geçen herkese sonsuz teşekkür ederiz. Gerçekten müthiş bir düğün planladılar ve bizim için her şeyi en ince ayrıntısına kadar düşündüler.
+
+İsimlerini yazamadığım, emeği geçen diğer herkesten de ayrıca özür dilerim; o günün heyecanıyla aklımda kalan isimleri yazabiliyorum. 🙏🏻
+
+Düğünümüz yemekliydi. Düğün sonrasında hem bizim hem de misafirlerimizin en çok dile getirdiği şeylerden biri yemeklerin lezzetiydi. Gelen misafirlerimizden yemeklerin çok lezzetli olduğunu duymak bizi ayrıca mutlu etti. 🥰
+🤍 Düğünümüzü bu kadar güzel ve unutulmaz hale getiren tüm ekibe çok teşekkür ederiz. Her şey tam anlamıyla hayalimizdekinin de ötesindeydi. ✨`,
+  },
+  {
+    ad: 'Serap Öztürk',
+    sube: 'Batıkent Şubesi',
+    metin: `2.08.2026 tarihinde düğünümüzü burada oldu. Yemekler, servis, çalışanların ilgisi hepsinden çok memnun kaldık. Sürecin başından beri güler yüzleriyle bizi ağırlayan Savaş bey ve Yaren hanıma çok teşekkür ederiz. Özellikle nedimem Nurcan hanımın gelin arabasından inip gelin arabasına binene kadar her anımda yanımda olması beni çok ama çok rahatlattı. Emeği için çok teşekkür ederiz. Salonun atmosferi ferahlığı yüksek tavan olması ve havalandırması çok çok iyiydi. Emeklerinize sağlık.`,
+  },
+  {
+    ad: 'Sultan Ardıç',
+    sube: 'Batıkent Şubesi',
+    metin: `Düğünümüz için bu salonu tercih ettiğimiz için gerçekten çok mutluyuz. Baştan sona her şeyle büyük bir özen ve ilgiyle ilgilendiler. Özellikle nedimemiz Şeyma Hanım'a, düğün sürecimizin en başından beri bizimle ilgilenen Yaren Hanım'a ve Şef Ömür Bey'e ayrıca teşekkür etmek istiyoruz. Her konuda çok ilgili, güler yüzlü ve çözüm odaklıydılar. Düğün günü hiçbir şeyi düşünmeden, tamamen anın tadını çıkarabilmemizde emekleri çok büyük. 🤍 Orkestraya da ayrıca değinmeden geçemeyeceğim; gerçekten çok güzel çaldılar, müzikler ve performansları sayesinde düğün boyunca çok eğlendik. 🎶💃
+
+Tüm ekibe emekleri ve güzel ilgileri için çok teşekkür ederiz. İyi ki bu özel günümüzde sizleri tercih etmişiz. Herkese gönül rahatlığıyla tavsiye ederiz. 🥰`,
+  },
+  {
+    ad: 'Süheyla Tırpancı',
+    sube: 'Batıkent Şubesi',
+    metin: `Rose Wedding Hall'da gerçekleştirdiğimiz düğünümüzden çok memnun kaldık. ❤️ Özellikle nedimemiz Şeyma Hanım'ın ilgisi, güler yüzü ve her detayla yakından ilgilenmesi bizim için çok kıymetliydi. Seçeceğimz şarkıları bile düğün salonumuz kendileri bizler için dosyalar ilettiler. Salon şefimize, Şeyma Hanım( mükemmel ilgi bir saniye bile yalnız bırakmadı) , Yaren Hanım ve tüm ekibe de emekleri için çok teşekkür ederiz. Sayelerinde en özel günümüzü gönül rahatlığıyla ve mutlulukla geçirdik. Her şey için teşekkürler, iyi ki Rose Wedding Hall'u tercih etmişiz.`,
+  },
+  {
+    ad: 'Eray Kılıç',
+    sube: 'Batıkent Şubesi',
+    metin: `Düğünümüz için Rose Wedding Hall'u tercih ettiğimiz için çok mutluyuz. ❤️ Başından sonuna kadar her şeyle büyük bir özenle ilgilenen başta Yaren Hanım olmak üzere herkese çok teşekkür ederiz. Özellikle nedimemiz Şeyma Hanım'ın güler yüzü ve desteği bize kendimizi çok özel hissettirdi. Salon şefimize ve tüm ekibe de ayrıca teşekkür ederiz. En güzel günümüzü daha da güzelleştirdiler. Emeğinize sağlık, iyi ki varsınız.`,
+  },
+  {
+    ad: 'Şule Gizlice',
+    sube: 'Batıkent Şubesi',
+    metin: `Hayatımızın en özel gününü rose wedding hall ivedik de gerçekleştirdiğimiz için çok şanslıyız. 13 Eylül de bu güzel günümüz sizlerin sayesinde mükemmelleşti. Salonun genişliği ve yüksekliği sayesinde gayet ferah bir ortam vardı. Tüm ekip gayet ilgililerdi. Ailelerimiz ve misafirlerimiz de memnun kaldılar. En önemlisi gelin ve damat olarak aylardır hazırlandığımız bu özel günümüz de biz mutlu ve memnun şekilde ayrıldık salonumuzdan. Öncelikle ilk günden bu güne detayları beraber planladığımız Yaren Hanım'a, düğün günümüzde bizimle ilgilenen Şef Hüseyin Bey'e, her an yanımda olup çıkan ufacık problemleri bile halleden Nedime Nurcan Hanım'a ve diğer geri kalan tüm ekibe özel teşekkürlerimi iletiyorum. Düğün süreci planlayan herkesin buraya bir şans vermesini isterimm🌸`,
+  },
+  {
+    ad: 'Yağmur Önay',
+    sube: 'Batıkent Şubesi',
+    metin: `29.08.2026 tarihinde angela salonda düğünümüz gerçekleşti. Her şey o kadar muazzam oldu ki herhangi bir ufak aksaklık bile yaşanmadı. Resmen hayallerimin ötesinde bir düğün gerçekleştirildi. Benimde diğer gelinler gibi endişelerim vardı. Fakat daha salona girer girmez herkes o kadar samimi ve güler yüzlü yaklaştı ki tüm endişelerim sona erdi. Tüm Rose Wedding çalışanlarına sonsuz teşekkür ediyorum. Fotoğrafçı Osman Beye, Şefimize, DJye, Gelin koçuma ve Yaren hanıma düğün sürecinde bize gösterdikleri özen ve güler yüzlülükleri için ayrıca teşekkür ediyorum.`,
+  },
+  {
+    ad: 'Zehra A',
+    sube: 'Batıkent Şubesi',
+    metin: `09.08.2026 tarihinde düğünümüz oldu ve her şey o kadar güzeldi ki tam istediğimiz gibi oldu her şey başta Savaş bey, Yaren hanım ve bütün çalışanlara çok teşekkür ederiz her zaman yanımızda oldular. Nedime Şeyma hanımda çok ilgili ve alakalıydı düğün süreci boyunca hep yanımdaydı ve çok güler yüzlüydü. Ekstradan kına ekibimine de çok teşekkür ederim. Tereddüt etmeden tercih edebileceğiniz mükemmel bir düğün salonu.`,
+  },
+  {
+    ad: 'Zekiye Demirtepe',
+    sube: 'Batıkent Şubesi',
+    metin: `16 Ağustos'ta düğünümüzü burada gerçekleştirdik ve iyi ki tercih etmişiz. 🤍
+Daha ilk görüşmemizden itibaren bizimle ilgilenen Yaren Hanım'a çok teşekkür ederiz. Bizi güler yüzle karşılayıp salonu gezdirdi, tüm sorularımızı sabırla cevapladı ve anlaşma sürecinden düğün günümüze kadar her zaman çok ilgiliydi. 🌸
+Düğün günü ise Nurcan Hanım'ın ilgisi ve desteği sayesinde kendimizi çok güvende hissettik. Her detayla ilgilendi, bizi hiç yalnız bırakmadı ve en heyecanlı anlarımızda hep yanımızda oldu. 🤍
+Salonun düzeni, çalışanların ilgisi ve organizasyonun kusursuz ilerlemesi de ayrıca çok güzeldi. En özel günümüzü güzelleştiren başta Yaren Hanım ve Nurcan Hanım olmak üzere tüm ekibe çok teşekkür ederiz. Gönül rahatlığıyla tavsiye ederiz. ✨`,
+  },
+  {
+    ad: 'Zeynep Yıldırım',
+    sube: 'Batıkent Şubesi',
+    metin: `08.11.2026 günü, Hayatımızın en özel gününü kusursuz kılan düğün salonuna ve tüm ekibe sonsuz teşekkürler! Özellikle nedimemiz Nurcan Hanım; muhteşem enerjisi, güler yüzü, süreci en ince detayına kadar takibi ve kusursuz hizmetiyle bizi adeta bir prens/prenses gibi ağırladı. Yaren hanım sürekli takipteydi süreci. Fotoğrafçısından, Dj, şef, görevlilere kadar hepsi çok güler yüzlüydü. Yemekler çok lezzetliydi. Düğün salonu arayışındaysanız buraya gözünüz kapalı güvenebilirsiniz.`,
+  },
+  {
+    ad: 'Zeynep Özdemir',
+    sube: 'Batıkent Şubesi',
+    metin: `Çalışanların gülen yüzü ve ilgileri için çok teşekkür ederim özellikle nedime hanım bir dakika olsun yanımdan ayrılmadı, ayrıca önceki planlamalarımızda ve bilgilendirmede kafamızda hiçbir soru işareti bırakmayan yönetime de çok teşekkürler biz salondan ve hizmetinden çok memnun kaldık.. ❤️`,
+  },
 ];
 
 export default yorumlar;
