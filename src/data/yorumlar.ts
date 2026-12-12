@@ -538,6 +538,59 @@ Bu özel günümüzün bu kadar güzel geçmesinde emeği olan herkese teşekkü
     sube: 'Batıkent Şubesi',
     metin: `Selamlar merhabalar dün 13.09.2026 imge&Mustafa tarihinde yaptığımız düğünümüzde tümmmm katkılarından dolayı Rose weeding Hall tüm çalışanlarına teşekkür ederiz en başından itibaren bizimle yakından ilginen ve ilgisini hiç eksik etmeyen şeyma hanıma sonsuz teşekkürlerimizi sunuyoruz salona geldiğimiz andan itibaren herşeyimize çok büyük destek oldular herşey düzenli sistemli ve düşündüğümüzden çok çok profesyonel ilerledi ayrıca dış çekimimiz yapan Batuhan bey ve ekibinede sonsuz teşekkür ederiz bizleri sürekli rahatlattı harika unutulmayacak anlar çekti merakla bekliyoruz 🙏salonun temizliği yemeklerimizin jelatinler içinde gelmesi misafirlere gösterilen özen bizleri ayrıca mest etti 😊🙏iyiki burada yapmışız düğünümüzü 🤩🤩🤩🤩❤️❤️❤️❤️`,
   },
+  {
+    ad: 'Burak Aydın',
+    sube: 'Eryaman Şubesi',
+    metin: `Aslında düğün yapmak isteyen biri değildim, ama bu yola çıktıktan sonra gördüm ki iyi ki yapmışız. Düğün bittiğinde üzerimden kocaman bir yük kalktı ve kendimi inanılmaz mutlu, huzurlu hissettim. O gün bizimle birlikte düşünen, her detayı tek tek planlayan, yanımızda olan harika bir ekip vardı.
+
+Esra Hanım çoğu zaman sanki aklımızdan geçenleri okuyup o an neye ihtiyacımız varsa onu yaptı. Ömür Bey aynı şekilde, en ufak anı bile güzelleştiren desteğiyle hep yanımızdaydı. Orkestra ise bambaşkaydı; enerjisiyle, anlık akışlara uyumuyla düğünü unutulmaz bir hale getirdi.
+
+Ve tabii ki en başından beri her aşamada yanımızda olan, bizi özel hissettiren Yunus Bey'e ayrı bir teşekkür borçluyuz.
+
+Kısacası hiç düğün istemeyerek çıktığım bu yolda, düğün günü hayallerimizin bile ötesinde bir mutluluk yaşadık.`,
+  },
+  {
+    ad: 'Mehmet Ali Usta',
+    sube: 'Eryaman Şubesi',
+    metin: `16.08.2025 tarihinde düğünümüzü gerçekleştirdik. Gelen tüm yorumları düğün olana dek okuduk. Tüm yorumların pozitif olması bizleri şaşırtmıştı. Düğün salonuna girmeden Esra Hanımın bizleri karşılayacağı için aramasıyla her şey güzel şekilde başladı. Tüm düğün boyunca yanımızdaydı ve bize düşünecek stres yapacak hiç bir şey bırakmadı sağolsun. Düğünün akışı, her an bizleri gözleriyle takip edip oynarken su dahi getirdi. Bütün çalışanlar çok çok nazik ve kibar insanlar. Kimseye bir şey anlatmak zorunda kalmıyorsunuz orkestra dahil herkes sizin gözünüzün içine bakarak tepkinize göre istediklerinizi yapıyor. Bütün misafirler ve anne babalarımız dahil herkes çok memnun olduğunu dile getirdi. Eminim akrabalarım arasından burada düğününü yapacak çok insan olacaktır. Kendilerine bizlere olan ilgileri ve bu güzel gün için çok teşekkür ediyorum tekrardan. Bu kadar güzel bir işletmenin ve nazik yetkin çalışanların kendileri gibi insanlarla karşılacağına eminim.`,
+  },
+  {
+    ad: 'Ferhan Özkan',
+    sube: 'Eryaman Şubesi',
+    metin: `20 ağustosta hem kına hem düğün merasimimizi bu salonda gerçekleştirdik. Salon ilk görüşmeye gittiğimiz andan başlayıp düğün bitip çıktığımız an dahil ilgi alaka olarak olağan üstü idi. Ekip çalışmaları ve profesyonellikleri her hallerinden belliydi. Hem hiç bir isteğimizi kırmadılar hem de vakitleri büyük bir özenle ayarlayarak hem düğün hem kınamızın çok güzel geçmesini sağladılar. Profesyonelleği hep çözüm odaklı olması, ekibi çok düzgün bir şekilde yönetmesinden dolayı Ömür Bey'e, tüm süreç boyunca destek olan Sevda Hanıma çok teşekkür ederiz. Nedimem Esra Hanıma ayrıca teşekkürü bir borç bilirim. Süreç boyunca başımı her çevirdiğimde yanımda olması, sakinliği, süreç yönetimi harika idi. Orda tüm stresimi şuan ne olacak telaşımı aklımdan tamamen sildi. Düğünü kendi düğünü gibi benimsedi sanki çok önceden tanıdığım biri gibiydi. Gönül rahatlığı ile tercih edebilirsiniz. Tüm ekibe sevgiler`,
+  },
+  {
+    ad: 'Mehmet',
+    sube: 'Eryaman Şubesi',
+    metin: `Geçtiğimiz ay düğünümüzü böylesine Efsane bir Salonda yapmış olmaktan mutluluk duyduğumuzu belirterek yorumuma başlamak isterim :)
+En özel günümüzde bu kadar iyi bi tercih daha olamazdı. Esra hanım Ömür bey sizlere milyonlarca kez teşekkür ederim kendi adıma. Muazzam ilgilendiler, hiçbişeyimizi eksik etmediler ve ne zaman arkamıza baksak hep ordalardı, bizi hiç yalnız bırakmadılar. Gelin & damat olarak bizi bu kadar evimizde hissettirdikleri için çok teşekkür ederiz. İyi ki varlar. Acaba mı diyen bütün çiftlere şiddetle tavsiye ederiz, tarihinizi alın hazırlanıp gelin gerisini onlara bırakın rüya gibi bir gece yaşayacaklarını o kadar eminizki 🙏✨✨✨`,
+  },
+  {
+    ad: 'Engin Karakuş',
+    sube: 'Eryaman Şubesi',
+    metin: `Düğünümüzü burada 20 Eylül de Angel salonda yaptık. Salon geniş ve ferahtı. İçeriye girince insanın içi açılıyor ve görünümü gayet şık. Pist ortada yer alıyor ve bu sayede tüm konuklar pisti rahatça görebiliyor. Kolonsuz olması da avantajdı. Bizimle ilk olarak Oktay Bey ilgilendi. Her detayı teker teker anlattı. Düğünden önce provalarda detayların üstünden tekrar geçtiler ve aklımızdaki tüm soru işaretlerini çözdüler. Bu zorlu ve karmaşık süreçte böyle bir ekiple çalışmak bizi rahatlattı. Düğün günü kapıda bizi karşıladığı andan salondan ayrılış anımıza kadar yanımızda bulunup bize her konuda yardımcı olan Yunus beye ve eşimin nedimesi Şeyma hanıma çok çok teşekkür ederiz. Heyecanımıza gerçekten ortak olup bizi sakinleştirdiler ve kontrolü her zaman ellerinde tuttular. İkramlık olarak ordövr tabağı tercih etmiştik. İkramlıklardan gelen misafirlerimizin memnun kaldığı dönütünü aldık. Pasta da taze ve lezzetliydi. Sınırsız içecek ikramı mevcuttu. Orkestra konusunda sorun yaşamadık. Orkestra şefi sürekli bizimle göz irtibatı kurdu ve kontrolü sağladı. Fotoğrafçımız her anı yakaladı. Tüm ekibe bu özel ve güzel günümüzde bize ellerinden geleni yaptıkları için çok teşekkür ederiz. Salonu ve ekibi herkese öneriyoruz :)`,
+  },
+  {
+    ad: 'Murat Ergün',
+    sube: 'Eryaman Şubesi',
+    metin: `Düğünümüzü 25.10.2025 tarihinde yemekli olarak Amor salonda yaptık. Ve iyi ki burada yaptık... Herşey Beklentimizin üzerindeydi. Salon ambiansı, dekorları, masa düzeni ve konseptleri, servisler, yemek lezzetleri (aşçı ve mutfak özellikle mükemmeldi), temizlik ve hijyen olarak çok itinalı ve özenliydi bütün personeller.. Müzisyen arkadaşlarımızın repertuarı çok iyidi, hiçbir isteğimizi geri çevirmediler.. Karşılama ve servis personelleri çok tecrübeliler. İlgi, alaka ve gösterdikleri nezaket için sonsuz teşekkürler 🙏 Düğünün en başından, salondan çıkana kadar, (keşke bu olmasaydı ya da keşke şu da olsaydı dediğimiz bir tek birşey yaşamadık) Hem ailemiz, hem de misafirlerimiz olarak çok memnun kaldık ve çok güzel uğurlandık... Öncelikle böyle güzel, tecrübeli ve profesyonel bir ekip kurduğu için, ve bize gösterdiği samimi ilgi alakadan dolayı Oktay Bey ve Yunus Emre Bey'e, bizi ve misafirlerimizi çok samimi, nezaketle kabul edip ve uğurlayan organizatörümüz Sevda Hanım ve Buse Hanım'a, her saniye yanıbaşımızda bulunan, adeta gölgemiz olan ve elimizi birşeye değdirmeyen Ebru Hanım ve Orhan Bey'e, her halimizi, anımızı yakalamaya çalışan fotoğrafçımız Ceren Hanım'a, Hasan Bey'e, hiçbir isteğimizi geri çevirmeyen sahne sanatçılarımıza sonsuz teşekkürler.. 🙏🙏💐
+Emeği geçen bütün çalışan arkadaşlarımıza sonsuz teşekkürler...🙏💐😊 Hayatınızın en mutlu gününü Rose Wedding Hall ve Ekibi ile taçlandırın... Asla pişman olmayacaksınız..`,
+  },
+  {
+    ad: 'Zehra Kurt',
+    sube: 'Eryaman Şubesi',
+    metin: `08.08.2025 tarihinde hem düğünümüz hem kınamızı Rose Wedding Angel Salonunda gerçekleştirdik. Öncelikle tüm gün bizimle ilgilenen, her anımızı kolaylaştıran, günümüzün güzel geçmesini sağlayan güler yüzlü Esra hanıma çok teşekkür ederiz, her anımızda yanımızda olup mükemmel bir gün geçirmemizi sağladı. Orkestra şefi Murat bey, ömür bey ve tüm ekip o kadar ilgili ve o kadar güler yüz ile karşılayıp tüm isteklerimizi hayallerimizden de öteye taşıdılar. Atmosfer, mekan, orkestra, yemekler, organizasyon her şey mükemmeldi beklentimizden çok daha fazlasıydı. Kına organizasyonu sevda hanım ve nedimeler ise çok ilgili ve çok güler yüzlülerdi, heyecanımıza ortak olup tüm anlarımızı en keyifli şekilde geçirmemizi sağladılar. Her şey mükemmeldi. Yunus beye de taşıdığı vizyona, gösterdiği ilgi ve güler yüze ve harika ekibine çok teşekkür ederiz. Bize ve misafirlerimize verilen hizmet ve sınırsız eğlence sağlayan tüm ekibe teşekkür ederiz. Kesinlikle Rose Wedding Ailesi farkı.`,
+  },
+  {
+    ad: 'Amine Dilan Çelik',
+    sube: 'Eryaman Şubesi',
+    metin: `5 Aralıkta düğünümüzü Rose Wedding Hall'da yaptık. Başlangıçtan sonuna kadar gerek verdikleri emekler, bize gösterilen özen, sahip oldukları enerji mükemmeldi. Düğün hakkında çok kesin bilgi ve fikirlerimiz olmamasına rağmen bize o kadar güzel rehberlik edildi ki tek bir şeyden bile endişe etmedik düğün öncesi ve sırasında. Hem düğün sürecinde hem de afterparty'de misafirlerimiz inanılmaz güzel ağırlandı. Herkes hizmetten, yemeklerden, düğünden çok memnun kaldıklarını söylediler. Fotoğrafçımıza heyecanı ve profesyonelliği için, nedimem Şeyma hanıma benim stresime, heyecanıma rağmen mükemmel bir şekilde yardımcı olduğu için çok teşekkür ederim. Bize çok yardımcı olan Djimize, düğün sürecimizi eksiksiz bir şekilde planlayan ve yöneten Buse Hanım ve Yunus Bey'e ve diğer emeği geçen bütün herkese de teşekkürler bize inanılmaz bir düğün yaşattıkları için. ❤️`,
+  },
+  {
+    ad: 'Ayşe Demiral Köktürk',
+    sube: 'Eryaman Şubesi',
+    metin: `Düğünümüz için salon bakmaktan yorulduğumuz bir anda tevafuk eseri girip fiyat alalım demiştik. İlk girdiğimiz andan itibaren profesyonel yaklaşım ve salonun güzelliğine hayran kaldık ve düğünümüzü burada yaptık. Düğün günü her şey su gibi aktı. Düğünden haftalar öncesinde düğün provasına çağrıldık. Düğün gününe kadar bütün detaylar çok özenli bir şekilde planlandı. Düğün günü misafirleri karşılamak için erken giden ailelerimize kahvaltı yaptınız mı hemen getirelim diye teklif edilmesi de çok hoştu gerçekten. Gelin odasında bizimle çok güzel ilgilenildi. Özellikle nedimem Şeyma hanım o kadar kibar ve tatlı bir insan ki o gün ailemden biri gibi benimle ilgilendi. Fotoğrafçı arkadaşlar harika çekimler yaptı. Misafirlerimiz bile ilk defa bi düğün salonundaki fotoğrafların bu kadar kaliteli ve güzel olmasına şaşırdılar. Yemeklerimiz ve servis zaten çok güzeldi. Biz baştan sona çok memnun kaldık. Bu zorlu düğün sürecinde mekan arayan herkese tavsiye ederim. Emekleri için ve en güzel günümüzü güzel hatırlamamıza vesile oldukları için bütün Rose Wedding Hall ailesine teşekkür ederim.`,
+  },
 ];
 
 export default yorumlar;
