@@ -5,21 +5,16 @@ import React, { useState } from 'react';
 export const TANITIM_VIDEOSU = 'UeSJsmfYbIU';
 
 interface Props {
-  /** Video oynatılmadan önce görünen kapak görseli */
-  kapak?: string;
-  kapakMobil?: string;
   className?: string;
 }
 
 /**
- * Önce kapak görseli ve oynat düğmesi gösterilir; YouTube oynatıcısı ancak tıklanınca yüklenir.
+ * Önce YouTube'un kendi kapak görseli ve oynat düğmesi gösterilir; oynatıcı ancak tıklanınca yüklenir.
  * Böylece sayfa hızlı açılır ve video kendiliğinden sesli başlamaz.
  */
-const TanitimVideosu: React.FC<Props> = ({
-  kapak = '/images/galeri/batikent2-b.webp',
-  kapakMobil = '/images/galeri/batikent2-m.webp',
-  className = '',
-}) => {
+const TanitimVideosu: React.FC<Props> = ({ className = '' }) => {
+  // YouTube kapağı: en yüksek çözünürlük yoksa daha küçüğüne geçilir
+  const [kapak, setKapak] = useState(`https://i.ytimg.com/vi/${TANITIM_VIDEOSU}/maxresdefault.jpg`);
   const [oynat, setOynat] = useState(false);
 
   return (
@@ -44,14 +39,17 @@ const TanitimVideosu: React.FC<Props> = ({
         >
           <img
             src={kapak}
-            srcSet={`${kapakMobil} 1200w, ${kapak} 2560w`}
-            sizes="(max-width: 1024px) 100vw, 1024px"
-            alt="Rose Wedding Hall Batıkent Şubesi"
+            onLoad={(e) => {
+              // maxresdefault yoksa YouTube 120px genişliğinde gri bir görsel döndürür
+              if (e.currentTarget.naturalWidth <= 120) setKapak(`https://i.ytimg.com/vi/${TANITIM_VIDEOSU}/hqdefault.jpg`);
+            }}
+            onError={() => setKapak(`https://i.ytimg.com/vi/${TANITIM_VIDEOSU}/hqdefault.jpg`)}
+            alt="Rose Wedding Hall Batıkent Şubesi tanıtım videosu"
             loading="lazy"
             decoding="async"
             className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1500ms] group-hover:scale-105"
           />
-          <span className="absolute inset-0 bg-gradient-to-t from-[#572c30]/70 via-black/10 to-black/10" />
+          <span className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
           <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">
             <span className="absolute w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white/40 animate-ping" />
             <span className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white/95 text-[#a4585a] flex items-center justify-center shadow-2xl transition-transform duration-300 group-hover:scale-110">
@@ -62,7 +60,7 @@ const TanitimVideosu: React.FC<Props> = ({
           </span>
           <span className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 text-left text-white">
             <span className="block text-[11px] sm:text-xs uppercase tracking-[0.25em] text-white/80">Tanıtım Videosu</span>
-            <span className="block mt-1 text-lg sm:text-2xl font-display font-medium">Batıkent Şubemizi İzleyin</span>
+            <span className="block mt-1 text-lg sm:text-2xl font-display font-medium">Batıkent Şubemizi Birlikte Keşfedelim</span>
           </span>
         </button>
       )}

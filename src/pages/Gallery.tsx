@@ -156,11 +156,6 @@ const Gallery: React.FC = () => {
       {/* Gallery Section */}
       <section className="py-8 lg:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {seciliSube !== 'Eryaman Şubesi' && (
-            <div className="max-w-5xl mx-auto mb-10 lg:mb-14">
-              <TanitimVideosu />
-            </div>
-          )}
           <div className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-10">
             {SUBE_BUTONLARI.map(({ sube, etiket }) => {
               const aktifButon = seciliSube === sube;
@@ -211,6 +206,15 @@ const Gallery: React.FC = () => {
             ))}
           </div>
         </div>
+      {/* Tanıtım videosu (Batıkent) */}
+      {seciliSube !== 'Eryaman Şubesi' && (
+        <section className="pb-12 lg:pb-20">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <TanitimVideosu />
+          </div>
+        </section>
+      )}
+
       </section>
 
       {/* Lightbox */}

@@ -128,15 +128,6 @@ const Home: React.FC = () => {
       </section>
 
 
-      {/* Tanıtım videosu */}
-      <section className="pt-12 lg:pt-20 bg-white">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="reveal reveal-up" ref={videoRef}>
-            <TanitimVideosu />
-          </div>
-        </div>
-      </section>
-
       {/* Gallery Section */}
       <section className="py-8 lg:py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -240,6 +231,15 @@ const Home: React.FC = () => {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Tanıtım videosu */}
+      <section className="pt-10 lg:pt-16 bg-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="reveal reveal-up" ref={videoRef}>
+            <TanitimVideosu />
           </div>
         </div>
       </section>

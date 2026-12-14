@@ -99,6 +99,8 @@ const Reviews: React.FC = () => {
   const gosterilen = seciliSube
     ? karisikYorumlar.filter((y) => y.sube === seciliSube)
     : karisikYorumlar;
+  const sabitler = gosterilen.filter((y) => SABIT_YORUMLAR.includes(y.ad));
+  const digerleri = gosterilen.filter((y) => !SABIT_YORUMLAR.includes(y.ad));
 
   const [stats, setStats] = useState({
     rating: 0,
@@ -243,9 +245,17 @@ const Reviews: React.FC = () => {
               );
             })}
           </div>
+          {/* Sabit yorumlar en üstte yan yana */}
+          {sabitler.length > 0 && (
+            <div key={`sabit-${seciliSube ?? 'hepsi'}`} className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+              {sabitler.map((yorum, index) => (
+                <YorumKarti key={yorum.ad} yorum={yorum} index={index} />
+              ))}
+            </div>
+          )}
           <div key={seciliSube ?? 'hepsi'} className="columns-1 md:columns-2 lg:columns-3 gap-6">
-            {gosterilen.map((yorum, index) => (
-              <YorumKarti key={yorum.ad} yorum={yorum} index={index} />
+            {digerleri.map((yorum, index) => (
+              <YorumKarti key={yorum.ad} yorum={yorum} index={index + sabitler.length} />
             ))}
           </div>
         </div>
