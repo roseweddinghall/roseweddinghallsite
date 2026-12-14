@@ -607,7 +607,7 @@ Düğünümüzü burada yaptığımız için çok mutluyuz. Emeği geçen herkes
   {
     ad: 'Cansu & Emre',
     sube: 'Batıkent Şubesi',
-    metin: `Mekanın tavan yüksekliği ve ferahlığı içeri girer girmez etkiliyor insanı. Yeni yapıldığı için dekorasyonu da çok modern. Fotoğraflarda çok güzel çıkacağına eminiz.`,
+    metin: `Mekanın tavan yüksekliği ve ferahlığı içeri girer girmez etkiliyor insanı. Basık, karanlık düğün salonlarından değil. Yeni yapıldığı için dekorasyonu da çok modern, demode durmuyor. Fotoğraflarda çok güzel çıkacağına eminiz.`,
   },
   {
     ad: 'Berfin Karagözoğlu',
@@ -617,7 +617,7 @@ Düğünümüzü burada yaptığımız için çok mutluyuz. Emeği geçen herkes
   {
     ad: 'Ayşenur D.',
     sube: 'Batıkent Şubesi',
-    metin: `Kahkaha dolu bir dış çekim ile başlayan günümüze sizin, ekibinizin ve güler yüzlü nedimeniz ile devam eden harika bir gündü. Kapıda karşılamanız, misafirlerimize olan ilginiz, servisinizin eksiksiz ve hızlı olması, düğün salonu sahiplerinin bile düğün esnasında her şey yolunda olsun diye salonda bulunmaları, nedimenin her an yanımda olması, heyecanımı yatıştırması, orkestranın gözünün sürekli üzerimizde olması, bir göz hareketimizden bile ne demek istediğimizi anlaması, yemeklerin tatlarının güzelliği... Daha söylenecek o kadar çok şey var ki yazsam buraya sığması imkansız. Bu mutlu günümüzün musmutlu bir gün olmasını sağlayan Batuhan Ağca Photographer'a ve siz değerli Rose Wedding Hall ekibine teşekkür ederiz.`,
+    metin: `Kahkaha dolu bir dış çekim ile başlayan günümüze sizin, ekibinizin ve güler yüzlü nedimeniz ile devam eden harika bir gündü. Kapıda karşılamanız, misafirlerimize olan ilginiz, servisinizin eksiksiz ve hızlı olması, düğün salonu sahiplerinin bile düğün esnasında bir eksiklik olmasın diye salonda bulunmaları, nedimenin her an yanımda olması, heyecanımı yatıştırması, orkestranın gözünün sürekli üzerimizde olması, bir göz hareketimizden bile ne demek istediğimizi anlaması, yemeklerin tatlarının güzelliği... Daha söylenecek o kadar çok şey var ki yazsam buraya sığması imkansız. Bu mutlu günümüzün musmutlu bir gün olmasını sağlayan Batuhan Ağca Photographer'a ve siz değerli Rose Wedding Hall ekibine teşekkür ederiz.`,
   },
 ];
 
