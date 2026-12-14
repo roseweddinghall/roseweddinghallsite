@@ -49,7 +49,7 @@ const TanitimVideosu: React.FC<Props> = ({ className = '' }) => {
             decoding="async"
             className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1500ms] group-hover:scale-105"
           />
-          <span className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+          <span className="absolute inset-0 bg-gradient-to-bl from-black/60 via-transparent to-transparent" />
           <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">
             <span className="absolute w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white/40 animate-ping" />
             <span className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white/95 text-[#a4585a] flex items-center justify-center shadow-2xl transition-transform duration-300 group-hover:scale-110">
@@ -58,9 +58,9 @@ const TanitimVideosu: React.FC<Props> = ({ className = '' }) => {
               </svg>
             </span>
           </span>
-          <span className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 text-left text-white">
+          <span className="absolute top-3 right-4 left-4 sm:top-5 sm:right-6 text-right text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]">
             <span className="block text-[11px] sm:text-xs uppercase tracking-[0.25em] text-white/80">Tanıtım Videosu</span>
-            <span className="block mt-1 text-lg sm:text-2xl font-display font-medium">Batıkent Şubemizi Birlikte Keşfedelim</span>
+            <span className="block mt-1 text-base sm:text-2xl font-display font-medium">Batıkent Şubemizi Birlikte Keşfedelim</span>
           </span>
         </button>
       )}
