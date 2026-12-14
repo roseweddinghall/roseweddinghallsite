@@ -591,6 +591,34 @@ Emeği geçen bütün çalışan arkadaşlarımıza sonsuz teşekkürler...🙏�
     sube: 'Eryaman Şubesi',
     metin: `Düğünümüz için salon bakmaktan yorulduğumuz bir anda tevafuk eseri girip fiyat alalım demiştik. İlk girdiğimiz andan itibaren profesyonel yaklaşım ve salonun güzelliğine hayran kaldık ve düğünümüzü burada yaptık. Düğün günü her şey su gibi aktı. Düğünden haftalar öncesinde düğün provasına çağrıldık. Düğün gününe kadar bütün detaylar çok özenli bir şekilde planlandı. Düğün günü misafirleri karşılamak için erken giden ailelerimize kahvaltı yaptınız mı hemen getirelim diye teklif edilmesi de çok hoştu gerçekten. Gelin odasında bizimle çok güzel ilgilenildi. Özellikle nedimem Şeyma hanım o kadar kibar ve tatlı bir insan ki o gün ailemden biri gibi benimle ilgilendi. Fotoğrafçı arkadaşlar harika çekimler yaptı. Misafirlerimiz bile ilk defa bi düğün salonundaki fotoğrafların bu kadar kaliteli ve güzel olmasına şaşırdılar. Yemeklerimiz ve servis zaten çok güzeldi. Biz baştan sona çok memnun kaldık. Bu zorlu düğün sürecinde mekan arayan herkese tavsiye ederim. Emekleri için ve en güzel günümüzü güzel hatırlamamıza vesile oldukları için bütün Rose Wedding Hall ailesine teşekkür ederim.`,
   },
+  {
+    ad: 'Aysu',
+    sube: 'Batıkent Şubesi',
+    metin: `18 Temmuz'daki düğünümüz için bu mekanı tercih ettik ve iyi ki de tercih etmişiz! Öncelikle Savaş Bey'e ve Yaren Hanım'a tüm ilgi ve alakaları için çok teşekkür ederiz. Nedimemiz Şeyma Hanım ise gerçekten çok profesyonel, güler yüzlü ve her konuda ilgiliydi. Sayesinde düğün günü hiçbir şeyi düşünmek zorunda kalmadım; her şeyle özenle ilgilendi ve kendimi çok rahat hissettim.
+Salonun yeni açılmış olması nedeniyle başlangıçta bazı tereddütlerimiz vardı ancak hem biz hem de tüm misafirlerimiz mekandan çok memnun ayrıldık. Her şey harikaydı, çok eğlendik ve hayal ettiğimizden de güzel bir gün geçirdik.
+Salonun konsepti de gerçekten çok güzel. Özellikle kolon olmaması ve tavanın yüksekliği mekanı oldukça ferah gösteriyor ve çok büyük bir avantaj sağlıyor.
+Düğünümüzü burada yaptığımız için çok mutluyuz. Emeği geçen herkese tekrar teşekkür ederiz. Gönül rahatlığıyla herkese tavsiye ediyoruz!`,
+  },
+  {
+    ad: 'Can Değirmencioğlu',
+    sube: 'Batıkent Şubesi',
+    metin: `Bu özel günümüzü kusursuz kıldığınız için hepinize çok teşekkür ederiz. Özellikle nedime Nurcan Hanım'ın ilgi ve güler yüzü ile salon şefi Hüseyin Bey'in profesyonel ve titiz yönetimi bizi ve misafirlerimizi çok memnun etti. Her şey harikaydı, emeklerinize sağlık!`,
+  },
+  {
+    ad: 'Cansu & Emre',
+    sube: 'Batıkent Şubesi',
+    metin: `Mekanın tavan yüksekliği ve ferahlığı içeri girer girmez etkiliyor insanı. Basık, karanlık düğün salonlarından değil. Yeni yapıldığı için dekorasyonu da çok modern, demode durmuyor. Fotoğraflarda çok güzel çıkacağına eminiz.`,
+  },
+  {
+    ad: 'Berfin Karagözoğlu',
+    sube: 'Batıkent Şubesi',
+    metin: `4 Nisan cumartesi günü kardeşimin düğünüyle ilk açılışı yapan ama en ufak bir kusuru olmayan hizmeti, güler yüzü, tatlı dilleriyle tüm misafirlerimizin mutlu bir düğün geçirmesini sağlayan, mutfağından oyun alanına, gelin karşılamasından gelin uğurlamasına kadar her şeyde bizi yüzde yüz memnun eden Rose Wedding Hall İvedik ailesine sonsuz teşekkür ediyoruz. Oktay Bey'in her şeyin kusursuz olması için çabalamasına, kına organizasyonunun mükemmel kızlarına, kostümlerine ve gösterilerine, nedimemizin güler yüzüne, her şeyi bizim istediğimiz gibi yapmasına, garson arkadaşların hızına ve güler yüzüne hayran kaldık. İyi ki güvenmişiz, iyi ki burası olması için ısrar etmişiz, her şey dört dörtlüktü. Her şey için çok teşekkür ederiz; oyun ablası, orkestra ve daha sayamadığım herkese sonsuz teşekkür ederiz.`,
+  },
+  {
+    ad: 'Ayşenur D.',
+    sube: 'Batıkent Şubesi',
+    metin: `Kahkaha dolu bir dış çekim ile başlayan günümüze sizin, ekibinizin ve güler yüzlü nedimeniz ile devam eden harika bir gündü. Kapıda karşılamanız, misafirlerimize olan ilginiz, servisinizin eksiksiz ve hızlı olması, düğün salonu sahiplerinin bile düğün esnasında bir eksiklik olmasın diye salonda bulunmaları, nedimenin her an yanımda olması, heyecanımı yatıştırması, orkestranın gözünün sürekli üzerimizde olması, bir göz hareketimizden bile ne demek istediğimizi anlaması, yemeklerin tatlarının güzelliği... Daha söylenecek o kadar çok şey var ki yazsam buraya sığması imkansız. Bu mutlu günümüzün musmutlu bir gün olmasını sağlayan Batuhan Ağca Photographer'a ve siz değerli Rose Wedding Hall ekibine teşekkür ederiz.`,
+  },
 ];
 
 export default yorumlar;

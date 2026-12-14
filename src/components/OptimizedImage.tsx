@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { acquireImageSlot } from '../utils/imageQueue';
 
 interface OptimizedImageProps {
   src: string;
@@ -31,146 +30,27 @@ const OptimizedImage: React.FC<OptimizedImageProps> = ({
   srcSet,
   sizes,
 }) => {
-  const shouldLoadImmediately = priority || loading === 'eager';
-  const [isLoaded, setIsLoaded] = useState(shouldLoadImmediately ? false : false); // Priority görseller için hemen yükleme başlat
+  // Görsel doğrudan <img> ile yüklenir; ekrana yaklaşınca yüklemeyi tarayıcının kendi
+  // "lazy" özelliği yönetir. (Eski sıra/slot sistemi bazı görsellerin hiç yüklenmemesine yol açıyordu.)
+  const [isLoaded, setIsLoaded] = useState(false);
   const [hasError, setHasError] = useState(false);
-  const [isInView, setIsInView] = useState(shouldLoadImmediately); // Priority görseller hemen yüklenir
-  const [canStartLoading, setCanStartLoading] = useState(shouldLoadImmediately); // Priority görseller hemen yüklenmeye başlar
+  const imgRef = useRef<HTMLImageElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const observerRef = useRef<IntersectionObserver | null>(null);
-  const releaseSlotRef = useRef<(() => void) | null>(null);
-  const hasStartedLoadingRef = useRef(false);
 
   useEffect(() => {
-    // src değiştiğinde state'i sıfırla
-    setIsLoaded(false);
     setHasError(false);
-    setIsInView(shouldLoadImmediately);
-    setCanStartLoading(shouldLoadImmediately);
-    hasStartedLoadingRef.current = false;
-    if (releaseSlotRef.current) {
-      releaseSlotRef.current();
-      releaseSlotRef.current = null;
-    }
-  }, [src, shouldLoadImmediately]);
-
-  // Intersection Observer ile görsel viewport'a girdiğinde yükle
-  useEffect(() => {
-    if (shouldLoadImmediately) {
-      setIsInView(true);
-      setCanStartLoading(true);
-      return;
-    }
-
-    if (!containerRef.current) return;
-
-    // Intersection Observer oluştur - daha erken yükleme için rootMargin artırıldı
-    observerRef.current = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setIsInView(true);
-            observerRef.current?.disconnect();
-          }
-        });
-      },
-      {
-        rootMargin: '500px 0px', // Viewport'tan 500px önce yüklemeye başla (çok daha erken)
-        threshold: 0.01,
-      }
-    );
-
-    observerRef.current.observe(containerRef.current);
-
-    return () => {
-      if (observerRef.current) {
-        observerRef.current.disconnect();
-      }
-    };
-  }, [shouldLoadImmediately]);
-
-  // Preload kritik görseller - hemen yükle
-  useEffect(() => {
-    // srcSet varsa tarayıcı ekrana uygun sürümü kendisi seçer; büyük sürümü ayrıca indirmeyelim
-    if (priority && !isLoaded && !srcSet) {
-      // Preload link oluştur
-      const link = document.createElement('link');
-      link.rel = 'preload';
-      link.as = 'image';
-      link.href = src;
-      // fetchPriority özelliği bazı tarayıcılarda destekleniyor
-      if ('fetchPriority' in link) {
-        (link as any).fetchPriority = 'high';
-      }
-      document.head.appendChild(link);
-
-      // Hemen yüklemeyi başlat ve decode et
-      const img = new Image();
-      img.src = src;
-      // Decode işlemini başlat (görsel hazır olur)
-      img.decode()
-        .then(() => {
-          // Decode başarılı, görsel hazır
-        })
-        .catch(() => {
-          // Decode hatası olsa bile devam et
-        });
-
-      // fetchPriority attribute ekle (tarayıcı desteği varsa)
-      if ('fetchPriority' in img) {
-        (img as any).fetchPriority = 'high';
-      }
-
-      return () => {
-        if (document.head.contains(link)) {
-          document.head.removeChild(link);
-        }
-      };
-    }
-  }, [priority, src, isLoaded, srcSet]);
-
-  useEffect(() => {
-    // Priority görseller için slot'a gerek yok, hemen yükle
-    if (shouldLoadImmediately) {
-      hasStartedLoadingRef.current = true;
-      setCanStartLoading(true);
-      return;
-    }
-
-    if (!isInView || canStartLoading) {
-      return;
-    }
-
-    releaseSlotRef.current = acquireImageSlot(() => {
-      hasStartedLoadingRef.current = true;
-      setCanStartLoading(true);
-    });
-
-    return () => {
-      if (!hasStartedLoadingRef.current && releaseSlotRef.current) {
-        releaseSlotRef.current();
-        releaseSlotRef.current = null;
-      }
-    };
-  }, [isInView, canStartLoading, shouldLoadImmediately]);
-
-  const releaseSlot = () => {
-    if (releaseSlotRef.current) {
-      releaseSlotRef.current();
-      releaseSlotRef.current = null;
-    }
-    hasStartedLoadingRef.current = false;
-  };
+    // Önbellekten anında gelen görsellerde onLoad kaçabilir; tamamlanmışsa hemen göster
+    const img = imgRef.current;
+    setIsLoaded(!!img && img.complete && img.naturalWidth > 0);
+  }, [src]);
 
   const handleLoad = () => {
     setIsLoaded(true);
-    releaseSlot();
     onLoad?.();
   };
 
-  const handleError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
+  const handleError = () => {
     setHasError(true);
-    releaseSlot();
     onError?.();
   };
 
@@ -186,8 +66,9 @@ const OptimizedImage: React.FC<OptimizedImageProps> = ({
       )}
 
       {/* Actual Image */}
-      {isInView && canStartLoading && (
+      {!hasError && (
         <img
+          ref={imgRef}
           src={src}
           srcSet={srcSet}
           sizes={sizes}

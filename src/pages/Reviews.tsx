@@ -86,12 +86,21 @@ const karistir = (liste: Yorum[]): Yorum[] => {
   return kopya;
 };
 
+// Bu yorumlar her zaman en başta (bu sırayla) görünür; diğerleri karışık gelir
+const SABIT_YORUMLAR = ['Deniz Beytaş', 'Özlem Kelalioğlu', 'Tuba Alphan'];
+const siraliYorumlar = (): Yorum[] => [
+  ...SABIT_YORUMLAR.map((ad) => yorumlar.find((y) => y.ad === ad)).filter((y): y is Yorum => !!y),
+  ...karistir(yorumlar.filter((y) => !SABIT_YORUMLAR.includes(y.ad))),
+];
+
 const Reviews: React.FC = () => {
-  const [karisikYorumlar] = useState<Yorum[]>(() => karistir(yorumlar));
+  const [karisikYorumlar] = useState<Yorum[]>(siraliYorumlar);
   const [seciliSube, setSeciliSube] = useState<Sube | null>(null);
   const gosterilen = seciliSube
     ? karisikYorumlar.filter((y) => y.sube === seciliSube)
     : karisikYorumlar;
+  const sabitler = gosterilen.filter((y) => SABIT_YORUMLAR.includes(y.ad));
+  const digerleri = gosterilen.filter((y) => !SABIT_YORUMLAR.includes(y.ad));
 
   const [stats, setStats] = useState({
     rating: 0,
@@ -236,9 +245,17 @@ const Reviews: React.FC = () => {
               );
             })}
           </div>
+          {/* Sabit yorumlar en üstte yan yana */}
+          {sabitler.length > 0 && (
+            <div key={`sabit-${seciliSube ?? 'hepsi'}`} className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+              {sabitler.map((yorum, index) => (
+                <YorumKarti key={yorum.ad} yorum={yorum} index={index} />
+              ))}
+            </div>
+          )}
           <div key={seciliSube ?? 'hepsi'} className="columns-1 md:columns-2 lg:columns-3 gap-6">
-            {gosterilen.map((yorum, index) => (
-              <YorumKarti key={yorum.ad} yorum={yorum} index={index} />
+            {digerleri.map((yorum, index) => (
+              <YorumKarti key={yorum.ad} yorum={yorum} index={index + sabitler.length} />
             ))}
           </div>
         </div>
