@@ -86,8 +86,15 @@ const karistir = (liste: Yorum[]): Yorum[] => {
   return kopya;
 };
 
+// Bu yorumlar her zaman en başta (bu sırayla) görünür; diğerleri karışık gelir
+const SABIT_YORUMLAR = ['Deniz Beytaş', 'Özlem Kelalioğlu', 'Tuba Alphan'];
+const siraliYorumlar = (): Yorum[] => [
+  ...SABIT_YORUMLAR.map((ad) => yorumlar.find((y) => y.ad === ad)).filter((y): y is Yorum => !!y),
+  ...karistir(yorumlar.filter((y) => !SABIT_YORUMLAR.includes(y.ad))),
+];
+
 const Reviews: React.FC = () => {
-  const [karisikYorumlar] = useState<Yorum[]>(() => karistir(yorumlar));
+  const [karisikYorumlar] = useState<Yorum[]>(siraliYorumlar);
   const [seciliSube, setSeciliSube] = useState<Sube | null>(null);
   const gosterilen = seciliSube
     ? karisikYorumlar.filter((y) => y.sube === seciliSube)
