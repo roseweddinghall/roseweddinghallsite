@@ -2,11 +2,8 @@ import React, { useCallback, useEffect, useState } from 'react';
 import galeri from '../data/galeri.json';
 import { batikent as sube } from '../data/subeler';
 import { Ikon, Reveal, SubeGiris, SubeHizmetler, SubeKonum } from '../components/SubeSayfasi';
+import TanitimVideosu from '../components/TanitimVideosu';
 
-
-// YouTube tanıtım videosu (https://www.youtube.com/watch?v=UeSJsmfYbIU)
-// Video değişirse sadece bu kimliği güncellemek yeterli.
-const TANITIM_VIDEOSU = 'UeSJsmfYbIU';
 
 type Gorsel = { ad: string; aciklama: string; w: number; h: number };
 const yol = (ad: string, boy: 'k' | 'm' | 'b') => `/images/galeri/${ad}-${boy}.webp`;
@@ -85,6 +82,15 @@ const Batikent: React.FC = () => {
     <div className="min-h-screen bg-white font-iso">
       <SubeGiris sube={sube} />
 
+      {/* Tanıtım videosu */}
+      <section className="pt-10 lg:pt-14 bg-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal yon="up">
+            <TanitimVideosu />
+          </Reveal>
+        </div>
+      </section>
+
       {/* Salon görselleri */}
       <section className="py-10 lg:py-14 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -114,29 +120,6 @@ const Batikent: React.FC = () => {
               );
             })}
           </div>
-        </div>
-      </section>
-
-      {/* Tanıtım videosu */}
-      <section className="py-10 lg:py-14 bg-white">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal className="mb-6 lg:mb-8 max-w-2xl">
-            <span className="text-xs font-medium uppercase tracking-[0.2em] text-gray-500">Tanıtım Videosu</span>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-display font-medium text-gradient leading-snug pb-1">Batıkent şubemizi yakından tanıyın</h2>
-          </Reveal>
-          <Reveal yon="up">
-            <div className="relative w-full aspect-video overflow-hidden rounded-2xl shadow-xl shadow-rose-900/10 ring-1 ring-rose-100 bg-black">
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${TANITIM_VIDEOSU}?rel=0`}
-                title="Rose Wedding Hall Batıkent Şubesi Tanıtım Videosu"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-                className="absolute inset-0 w-full h-full border-0"
-              />
-            </div>
-          </Reveal>
         </div>
       </section>
 

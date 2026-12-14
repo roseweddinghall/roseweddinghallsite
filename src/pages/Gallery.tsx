@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import galeri from '../data/galeri.json';
+import TanitimVideosu from '../components/TanitimVideosu';
 
 type GaleriKaydi = { k: string; b: string; w: number; h: number };
 const kayitlar = galeri as Record<string, GaleriKaydi>;
@@ -53,6 +54,11 @@ const ERYAMAN_SIRA: [string, string][] = [
   ['eryaman-3', 'Gelin ve Damat'],
   ['eryaman-4', 'Gelin'],
   ['eryaman-8', 'Gelin'],
+  ['eryaman-5', 'Gelin Damat Girişi'],
+  ['eryaman-2', 'Gelin ve Damat'],
+  ['eryaman-1', 'İlk Dans'],
+  ['eryaman-6', 'Gelin'],
+  ['eryaman-7', 'Eğlence'],
 ];
 
 const tumGorseller = [
@@ -150,6 +156,11 @@ const Gallery: React.FC = () => {
       {/* Gallery Section */}
       <section className="py-8 lg:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {seciliSube !== 'Eryaman Şubesi' && (
+            <div className="max-w-5xl mx-auto mb-10 lg:mb-14">
+              <TanitimVideosu />
+            </div>
+          )}
           <div className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-10">
             {SUBE_BUTONLARI.map(({ sube, etiket }) => {
               const aktifButon = seciliSube === sube;

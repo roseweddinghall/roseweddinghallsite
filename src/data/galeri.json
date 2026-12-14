@@ -364,5 +364,35 @@
   "b": "/images/galeri/eryaman-9-b.webp",
   "w": 900,
   "h": 600
+ },
+ "eryaman-1": {
+  "k": "/images/galeri/eryaman-1-k.webp",
+  "b": "/images/galeri/eryaman-1-b.webp",
+  "w": 900,
+  "h": 600
+ },
+ "eryaman-2": {
+  "k": "/images/galeri/eryaman-2-k.webp",
+  "b": "/images/galeri/eryaman-2-b.webp",
+  "w": 900,
+  "h": 600
+ },
+ "eryaman-5": {
+  "k": "/images/galeri/eryaman-5-k.webp",
+  "b": "/images/galeri/eryaman-5-b.webp",
+  "w": 900,
+  "h": 600
+ },
+ "eryaman-6": {
+  "k": "/images/galeri/eryaman-6-k.webp",
+  "b": "/images/galeri/eryaman-6-b.webp",
+  "w": 900,
+  "h": 600
+ },
+ "eryaman-7": {
+  "k": "/images/galeri/eryaman-7-k.webp",
+  "b": "/images/galeri/eryaman-7-b.webp",
+  "w": 900,
+  "h": 600
  }
 }
