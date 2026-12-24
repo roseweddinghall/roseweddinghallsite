@@ -10,6 +10,9 @@ interface Partnership {
   website: string;
   instagram: string | null;
   logo?: string;
+  // Yatay (geniş) logolar dairenin içine kırpılmadan sığdırılır
+  logoSigdir?: boolean;
+  logoZemin?: string;
 }
 
 const Partnerships: React.FC = () => {
@@ -85,6 +88,28 @@ const Partnerships: React.FC = () => {
       website: "",
       instagram: "@duygugelinlikmodaevi",
       logo: "/images/partners/duygugelinlik.jpg.jpg"
+    },
+    {
+      id: 15,
+      name: "Düğün.com",
+      category: "Düğün Mekanı Arama",
+      description: "Düğün mekanı arayan çiftlerin ilk durağı! Salonları fotoğraflarıyla incelemek, fiyatları karşılaştırmak ve gerçek çiftlerin yorumlarını okumak için en çok başvurulan adreslerden biri. Rose Wedding Hall'u da burada keşfedebilir, düğününüz için hemen bilgi alabilirsiniz.",
+      website: "https://www.dugun.com",
+      instagram: null,
+      logo: "/images/partners/dugun-com.png",
+      logoSigdir: true,
+      logoZemin: "#ffffff"
+    },
+    {
+      id: 16,
+      name: "Düğünhepsi",
+      category: "Düğün Planlama",
+      description: "Dijital davetiyenizi oluşturmaktan düğün öncesi hazırlıkları ve düğün gününü adım adım planlamaya, düğün alışverişinizi tek yerden yapmaya kadar... Hayalinizdeki düğünü zahmetsizce organize etmeniz için ihtiyacınız olan her şey bir arada.",
+      website: "https://www.dugunhepsi.com",
+      instagram: null,
+      logo: "/images/partners/dugunhepsi.png",
+      logoSigdir: true,
+      logoZemin: "#111111"
     },
     {
       id: 8,
@@ -181,13 +206,16 @@ const Partnerships: React.FC = () => {
               >
                 {/* Logo */}
                 <div className="flex justify-center mb-3 sm:mb-4">
-                  <div className="w-16 h-16 sm:w-18 sm:h-18 md:w-20 md:h-20 rounded-full bg-gray-100 border-2 border-primary/20 overflow-hidden flex items-center justify-center relative">
+                  <div
+                    className={`w-16 h-16 sm:w-18 sm:h-18 md:w-20 md:h-20 rounded-full bg-gray-100 border-2 border-primary/20 overflow-hidden flex items-center justify-center relative ${partner.logoSigdir ? 'p-1' : ''}`}
+                    style={partner.logoZemin ? { backgroundColor: partner.logoZemin } : undefined}
+                  >
                     {partner.logo ? (
                       <OptimizedImage
                         src={partner.logo}
                         alt={partner.name}
                         className="w-full h-full"
-                        objectFit="cover"
+                        objectFit={partner.logoSigdir ? 'contain' : 'cover'}
                         loading="lazy"
                         placeholder="empty"
                         renderError={() => (
