@@ -8,6 +8,7 @@ interface Partnership {
   description: string;
   phone?: string;
   website: string;
+  websiteEtiket?: string; // Bağlantıda görünecek yazı (verilmezse adresin kendisi)
   instagram: string | null;
   logo?: string;
   // Yatay (geniş) logolar dairenin içine kırpılmadan sığdırılır
@@ -93,8 +94,9 @@ const Partnerships: React.FC = () => {
       id: 15,
       name: "Düğün.com",
       category: "Düğün Mekanı Arama",
-      description: "Düğün mekanı arayan çiftlerin ilk durağı! Salonları fotoğraflarıyla incelemek, fiyatları karşılaştırmak ve gerçek çiftlerin yorumlarını okumak için en çok başvurulan adreslerden biri. Rose Wedding Hall'u da burada keşfedebilir, düğününüz için hemen bilgi alabilirsiniz.",
-      website: "https://www.dugun.com",
+      description: "Düğün mekanı arayan çiftlerin ilk durağı olan Düğün.com'da Rose Wedding Hall, aramalarda ilk sıralarda yer alıyor.",
+      website: "https://dugun.com/dugun-salonlari/ankara/rose-wedding-hall-ivedik",
+      websiteEtiket: "dugun.com",
       instagram: null,
       logo: "/images/partners/dugun-com.png",
       logoSigdir: true,
@@ -257,7 +259,7 @@ const Partnerships: React.FC = () => {
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.5 12h15M12 4.5c1.657 2.167 2.5 4.833 2.5 7.5s-.843 5.333-2.5 7.5c-1.657-2.167-2.5-4.833-2.5-7.5s.843-5.333 2.5-7.5z" />
                       </svg>
                       <a href={partner.website} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
-                        {partner.website.replace(/^https?:\/\//, '')}
+                        {partner.websiteEtiket ?? partner.website.replace(/^https?:\/\//, '')}
                       </a>
                     </div>
                   )}
