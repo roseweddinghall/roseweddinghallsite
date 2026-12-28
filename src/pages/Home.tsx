@@ -4,9 +4,12 @@ import HeroSlider from '../components/HeroSlider';
 import IsoButton from '../components/IsoButton';
 import IsoCard from '../components/IsoCard';
 import CreativeGallery from '../components/CreativeGallery';
+import TanitimVideosu from '../components/TanitimVideosu';
+import useReveal from '../hooks/useReveal';
 
 const Home: React.FC = () => {
   const salonSectionRef = useRef<HTMLDivElement>(null);
+  const videoRef = useReveal<HTMLDivElement>(0.15);
   const statsSectionRef = useRef<HTMLDivElement>(null);
   const cardsSectionRef = useRef<HTMLDivElement>(null);
 
@@ -87,8 +90,8 @@ const Home: React.FC = () => {
     { src: "/images/galeri/kina1-pembe-b.webp", srcMobile: "/images/galeri/kina1-pembe-m.webp", alt: "Kına gecesi gösterisi", layout: 'small' as const, overlap: 'none' as const },
     { src: "/images/galeri/lazer-show-b.webp", srcMobile: "/images/galeri/lazer-show-m.webp", alt: "Lazer show", layout: 'small' as const, overlap: 'none' as const },
     { src: "/images/galeri/pasta2-b.webp", srcMobile: "/images/galeri/pasta2-m.webp", alt: "Pasta kesimi", layout: 'small' as const, overlap: 'none' as const },
-    { src: "/images/opt/images1.webp", srcMobile: "/images/opt/images1-m.webp", alt: "Düğün görseli 1", layout: 'wide' as const, overlap: 'none' as const },
-    { src: "/images/opt/images2.webp", srcMobile: "/images/opt/images2-m.webp", alt: "Düğün görseli 2", layout: 'wide' as const, overlap: 'none' as const },
+    { src: "/images/galeri/eryaman-5-b.webp", srcMobile: "/images/galeri/eryaman-5-m.webp", alt: "Eryaman şubesi gelin damat girişi", layout: 'wide' as const, overlap: 'none' as const },
+    { src: "/images/galeri/eryaman-16-b.webp", srcMobile: "/images/galeri/eryaman-16-m.webp", alt: "Eryaman şubesi kuru buz eşliğinde ilk dans", layout: 'wide' as const, overlap: 'none' as const },
   ];
 
   const stats = [
@@ -228,6 +231,15 @@ const Home: React.FC = () => {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Tanıtım videosu */}
+      <section className="pt-10 lg:pt-16 bg-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="reveal reveal-up" ref={videoRef}>
+            <TanitimVideosu />
           </div>
         </div>
       </section>

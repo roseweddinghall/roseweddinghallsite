@@ -1,12 +1,19 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import galeri from '../data/galeri.json';
+import TanitimVideosu from '../components/TanitimVideosu';
 
 type GaleriKaydi = { k: string; b: string; w: number; h: number };
 const kayitlar = galeri as Record<string, GaleriKaydi>;
 
-// Görsellerin galerideki sırası ve açıklaması (dosya adı -> açıklama)
+type Sube = 'Eryaman Şubesi' | 'Batıkent Şubesi';
+const SUBE_BUTONLARI: { sube: Sube; etiket: string }[] = [
+  { sube: 'Eryaman Şubesi', etiket: 'ERYAMAN' },
+  { sube: 'Batıkent Şubesi', etiket: 'BATIKENT' },
+];
+
+// Batıkent şubesine ait görsellerin sırası ve açıklaması (dosya adı -> açıklama)
 // NOT: Yeni eklenen görseller her zaman listenin SONUNA eklenir.
-const SIRA: [string, string][] = [
+const BATIKENT_SIRA: [string, string][] = [
   // 1) İlk dans ve girişler
   ['giris', 'Gelin Damat Girişi'],
   ['ilk-dans-kuru-buz', 'İlk Dans'],
@@ -32,23 +39,57 @@ const SIRA: [string, string][] = [
   ...[1, 2, 3, 4, 5].map((i) => [`gelin-odasi-${i}`, 'Batıkent Şube Gelin Odası'] as [string, string]),
 ];
 
-const galleryImages = SIRA.filter(([ad]) => kayitlar[ad]).map(([ad, aciklama]) => ({
-  ...kayitlar[ad],
-  alt: `Rose Wedding Hall - ${aciklama}`,
-  aciklama,
-}));
+// Eryaman şubesine ait görseller (Aralık 2026)
+const ERYAMAN_SIRA: [string, string][] = [
+  ['eryaman-12', 'Gelin Damat Girişi'],
+  ['eryaman-14', 'Gelin Damat Girişi'],
+  ['eryaman-10', 'Gelin ve Damat'],
+  ['eryaman-11', 'Gelin ve Damat'],
+  ['eryaman-13', 'Gelin ve Damat'],
+  ['eryaman-15', 'İlk Dans'],
+  ['eryaman-16', 'İlk Dans'],
+  ['eryaman-17', 'İlk Dans'],
+  ['eryaman-18', 'İlk Dans'],
+  ['eryaman-9', 'Dans'],
+  ['eryaman-3', 'Gelin ve Damat'],
+  ['eryaman-4', 'Gelin'],
+  ['eryaman-8', 'Gelin'],
+  ['eryaman-5', 'Gelin Damat Girişi'],
+  ['eryaman-2', 'Gelin ve Damat'],
+  ['eryaman-1', 'İlk Dans'],
+  ['eryaman-6', 'Gelin'],
+  ['eryaman-7', 'Eğlence'],
+];
+
+const tumGorseller = [
+  ...BATIKENT_SIRA.map(([ad, aciklama]) => ({ ad, aciklama, sube: 'Batıkent Şubesi' as Sube })),
+  ...ERYAMAN_SIRA.map(([ad, aciklama]) => ({ ad, aciklama, sube: 'Eryaman Şubesi' as Sube })),
+]
+  .filter(({ ad }) => kayitlar[ad])
+  .map(({ ad, aciklama, sube }) => ({
+    ...kayitlar[ad],
+    alt: `Rose Wedding Hall ${sube} - ${aciklama}`,
+    aciklama,
+    sube,
+  }));
 
 const Gallery: React.FC = () => {
   const [secili, setSecili] = useState<number | null>(null);
+  const [seciliSube, setSeciliSube] = useState<Sube | null>(null);
+  const galleryImages = useMemo(
+    () => (seciliSube ? tumGorseller.filter((g) => g.sube === seciliSube) : tumGorseller),
+    [seciliSube]
+  );
+  const adet = galleryImages.length;
 
   const kapat = useCallback(() => setSecili(null), []);
   const onceki = useCallback(
-    () => setSecili((i) => (i === null ? i : (i - 1 + galleryImages.length) % galleryImages.length)),
-    []
+    () => setSecili((i) => (i === null ? i : (i - 1 + adet) % adet)),
+    [adet]
   );
   const sonraki = useCallback(
-    () => setSecili((i) => (i === null ? i : (i + 1) % galleryImages.length)),
-    []
+    () => setSecili((i) => (i === null ? i : (i + 1) % adet)),
+    [adet]
   );
 
   useEffect(() => {
@@ -86,7 +127,7 @@ const Gallery: React.FC = () => {
       yukseklik[hedef] += image.h / image.w;
     });
     return cols;
-  }, [sutunSayisi]);
+  }, [sutunSayisi, galleryImages]);
 
   const aktif = secili !== null ? galleryImages[secili] : null;
 
@@ -115,7 +156,27 @@ const Gallery: React.FC = () => {
       {/* Gallery Section */}
       <section className="py-8 lg:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex gap-4 lg:gap-6 items-start">
+          <div className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-10">
+            {SUBE_BUTONLARI.map(({ sube, etiket }) => {
+              const aktifButon = seciliSube === sube;
+              return (
+                <button
+                  key={sube}
+                  type="button"
+                  aria-pressed={aktifButon}
+                  onClick={() => setSeciliSube(aktifButon ? null : sube)}
+                  className={`px-7 sm:px-9 py-2.5 rounded-full border text-sm sm:text-base font-display font-medium tracking-[0.15em] transition-all duration-300 ${
+                    aktifButon
+                      ? 'bg-gradient-to-r from-[#a4585a] to-[#d9a0a0] text-white border-transparent shadow-lg shadow-rose-200'
+                      : 'bg-white text-[#a4585a] border-[#a4585a]/40 hover:border-[#a4585a] hover:shadow-md'
+                  }`}
+                >
+                  {etiket}
+                </button>
+              );
+            })}
+          </div>
+          <div key={seciliSube ?? 'hepsi'} className="flex gap-4 lg:gap-6 items-start">
             {sutunlar.map((sutun, si) => (
               <div key={si} className="flex-1 min-w-0 flex flex-col gap-4 lg:gap-6">
                 {sutun.map(({ image, index }) => (
@@ -145,6 +206,15 @@ const Gallery: React.FC = () => {
             ))}
           </div>
         </div>
+      {/* Tanıtım videosu (Batıkent) */}
+      {seciliSube !== 'Eryaman Şubesi' && (
+        <section className="pb-12 lg:pb-20">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <TanitimVideosu />
+          </div>
+        </section>
+      )}
+
       </section>
 
       {/* Lightbox */}

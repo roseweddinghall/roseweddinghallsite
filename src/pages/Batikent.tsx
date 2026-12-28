@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import galeri from '../data/galeri.json';
 import { batikent as sube } from '../data/subeler';
 import { Ikon, Reveal, SubeGiris, SubeHizmetler, SubeKonum } from '../components/SubeSayfasi';
+import TanitimVideosu from '../components/TanitimVideosu';
 
 
 type Gorsel = { ad: string; aciklama: string; w: number; h: number };
@@ -80,6 +81,15 @@ const Batikent: React.FC = () => {
   return (
     <div className="min-h-screen bg-white font-iso">
       <SubeGiris sube={sube} />
+
+      {/* Tanıtım videosu */}
+      <section className="pt-10 lg:pt-14 bg-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal yon="up">
+            <TanitimVideosu />
+          </Reveal>
+        </div>
+      </section>
 
       {/* Salon görselleri */}
       <section className="py-10 lg:py-14 bg-white">

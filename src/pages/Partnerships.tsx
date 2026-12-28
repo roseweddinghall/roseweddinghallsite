@@ -8,8 +8,12 @@ interface Partnership {
   description: string;
   phone?: string;
   website: string;
+  websiteEtiket?: string; // Bağlantıda görünecek yazı (verilmezse adresin kendisi)
   instagram: string | null;
   logo?: string;
+  // Yatay (geniş) logolar dairenin içine kırpılmadan sığdırılır
+  logoSigdir?: boolean;
+  logoZemin?: string;
 }
 
 const Partnerships: React.FC = () => {
@@ -85,6 +89,30 @@ const Partnerships: React.FC = () => {
       website: "",
       instagram: "@duygugelinlikmodaevi",
       logo: "/images/partners/duygugelinlik.jpg.jpg"
+    },
+    {
+      id: 15,
+      name: "Düğün.com",
+      category: "Düğün Mekanı Arama",
+      description: "Düğün mekanı arayan çiftlerin ilk durağı olan Düğün.com'da Rose Wedding Hall, aramalarda ilk sıralarda yer alıyor.",
+      website: "https://dugun.com/dugun-salonlari/ankara/rose-wedding-hall-ivedik",
+      websiteEtiket: "dugun.com",
+      instagram: null,
+      logo: "/images/partners/dugun-com.png",
+      logoSigdir: true,
+      logoZemin: "#ffffff"
+    },
+    {
+      id: 16,
+      name: "Düğünhepsi",
+      category: "Düğün Planlama",
+      description: "Dijital davetiyenizi oluşturmaktan düğün öncesi hazırlıkları ve düğün gününü adım adım planlamaya, düğün alışverişinizi tek yerden yapmaya kadar... Hayalinizdeki düğünü zahmetsizce organize etmeniz için ihtiyacınız olan her şey bir arada.",
+      website: "https://dugunhepsi.com/gelin-damat",
+      websiteEtiket: "dugunhepsi.com",
+      instagram: null,
+      logo: "/images/partners/dugunhepsi.png",
+      logoSigdir: true,
+      logoZemin: "#111111"
     },
     {
       id: 8,
@@ -181,13 +209,16 @@ const Partnerships: React.FC = () => {
               >
                 {/* Logo */}
                 <div className="flex justify-center mb-3 sm:mb-4">
-                  <div className="w-16 h-16 sm:w-18 sm:h-18 md:w-20 md:h-20 rounded-full bg-gray-100 border-2 border-primary/20 overflow-hidden flex items-center justify-center relative">
+                  <div
+                    className={`w-16 h-16 sm:w-18 sm:h-18 md:w-20 md:h-20 rounded-full bg-gray-100 border-2 border-primary/20 overflow-hidden flex items-center justify-center relative ${partner.logoSigdir ? 'p-1' : ''}`}
+                    style={partner.logoZemin ? { backgroundColor: partner.logoZemin } : undefined}
+                  >
                     {partner.logo ? (
                       <OptimizedImage
                         src={partner.logo}
                         alt={partner.name}
                         className="w-full h-full"
-                        objectFit="cover"
+                        objectFit={partner.logoSigdir ? 'contain' : 'cover'}
                         loading="lazy"
                         placeholder="empty"
                         renderError={() => (
@@ -229,7 +260,7 @@ const Partnerships: React.FC = () => {
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.5 12h15M12 4.5c1.657 2.167 2.5 4.833 2.5 7.5s-.843 5.333-2.5 7.5c-1.657-2.167-2.5-4.833-2.5-7.5s.843-5.333 2.5-7.5z" />
                       </svg>
                       <a href={partner.website} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
-                        {partner.website.replace(/^https?:\/\//, '')}
+                        {partner.websiteEtiket ?? partner.website.replace(/^https?:\/\//, '')}
                       </a>
                     </div>
                   )}
